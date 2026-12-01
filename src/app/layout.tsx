@@ -7,8 +7,6 @@ import "@fontsource/orbitron/800.css";
 import "@fontsource/orbitron/900.css";
 import "@fontsource/oswald/700.css";
 import "./globals.css";
-import { LangProvider } from "@/lib/i18n";
-import { DemoMenu } from "@/components/nav";
 
 export const metadata: Metadata = {
   title: "e-kosi · Learn it. Earn from it.",
@@ -19,12 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full">
-        <LangProvider>
-          {children}
-          <DemoMenu />
-        </LangProvider>
-      </body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

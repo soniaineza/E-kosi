@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronUp, ChevronDown, X, ArrowUp, Plus } from "lucide-react";
 import { BlockView } from "@/components/blocks";
-import { Cat } from "@/components/brand";
 import type { Block, Project } from "@/lib/data";
 import { NEW_SLUG, saveNewProject } from "@/lib/new-project";
 import { useQueryFlag } from "@/lib/store";
@@ -36,7 +35,6 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
   const [comments, setComments] = useState(true);
   const [pdfDl, setPdfDl] = useState(false);
   const [drag, setDrag] = useState(false);
-  const [publishing, setPublishing] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const addFiles = (files: FileList | null) => {
@@ -70,9 +68,9 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
       tone: "navy",
       category,
       tags,
-      madeIn: madeIn === "Not from a course" ? undefined : madeIn,
-      views: 0,
-      appreciations: 0,
+      madeIn: madeIn === "None" ? undefined : madeIn,
+      views: "[00]",
+      appreciations: "[00]",
       blocks,
       cover: cover ?? undefined,
       allowComments: comments,
@@ -86,17 +84,8 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
       router.push(`/projects/${NEW_SLUG}`);
       return;
     }
-    setPublishing(true);
-    setTimeout(() => router.push(`/projects/${NEW_SLUG}?published=1`), 1400);
+    router.push(`/projects/${NEW_SLUG}`);
   };
-
-  if (publishing)
-    return (
-      <div className="fade-in flex min-h-screen flex-col items-center justify-center bg-mist">
-        <Cat mood="thinking" size={130} />
-        <h2 className="mt-6 text-[20px] font-semibold">Publishing your project...</h2>
-      </div>
-    );
 
   return (
     <div className="min-h-screen bg-[#eef2ea] pb-24">
@@ -156,7 +145,7 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
                   value={b.text}
                   onChange={(e) => setBlocks((bs) => bs.map((x) => (x.id === b.id ? { ...x, text: e.target.value } : x)))}
                   rows={3}
-                  placeholder="Write about your project"
+                  placeholder="Text"
                   className="w-full resize-none rounded-xl bg-mist p-4 text-[14px] leading-relaxed outline-none focus:ring-2 focus:ring-green/30"
                 />
               ) : (
@@ -223,7 +212,7 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
           <label className="block">
             <span className="text-[12px] font-semibold text-ink-muted">Category</span>
             <select value={category} onChange={(e) => setCategory(e.target.value)} className="input mt-1.5">
-              {["Video editing", "Graphic design", "Spreadsheets", "Social media", "Tailoring", "Photography"].map((c) => (
+              {["Video editing"].map((c) => (
                 <option key={c}>{c}</option>
               ))}
             </select>
@@ -231,7 +220,7 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
           <label className="block">
             <span className="text-[12px] font-semibold text-ink-muted">Made in a course? (optional)</span>
             <select value={madeIn} onChange={(e) => setMadeIn(e.target.value)} className="input mt-1.5">
-              {["Edit your first video · Task 2", "Excel and Canva for the office · Task 5", "Not from a course"].map((c) => (
+              {["Edit your first video · Task 2", "None"].map((c) => (
                 <option key={c}>{c}</option>
               ))}
             </select>

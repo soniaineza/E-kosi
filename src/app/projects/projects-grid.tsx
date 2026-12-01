@@ -55,7 +55,7 @@ export function ProjectsGrid() {
             </Link>
             {list.map((p) => (
               <Link key={p.slug} href={`/projects/${p.slug}`} className="pop-in overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-0.5 hover:shadow-lg">
-                <Media tone={p.tone} icon={p.type === "Video" ? "play" : p.type === "PDF" ? "pdf" : "image"} className="h-[200px]" />
+                <Media tone={p.tone} label="Cover" className="h-[200px]" />
                 <div className="p-4">
                   <div className="text-[15px] font-semibold">{p.title}</div>
                   <div className="text-[12px] text-ink-muted">

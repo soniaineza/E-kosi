@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Play, Pause, ChevronLeft, ChevronRight, Upload, Check, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
 import { AppNav } from "@/components/nav";
-import { Avatar, Progress } from "@/components/media";
+import { Avatar, Media, Progress } from "@/components/media";
 import { DEMO_CONFIG, FEEDBACK, FPS, frameToTime, type FeedbackComment } from "@/lib/data";
 
 type Version = { n: number; label: string; status: "needs" | "review" | "approved" };
@@ -70,7 +70,7 @@ export default function FeedbackPage() {
       if (p >= 100) {
         clearInterval(id);
         setUploadPct(null);
-        setVersions((vs) => [...vs, { n: 2, label: "Version 2 · just now", status: "review" }]);
+        setVersions((vs) => [...vs, { n: 2, label: "Version 2 · today", status: "review" }]);
         setViewing(2);
         setFrame(0);
         setTimeout(() => setVersions((vs) => vs.map((v) => (v.n === 2 ? { ...v, status: "approved" } : v))), 3500);
@@ -96,10 +96,10 @@ export default function FeedbackPage() {
                 <span className="h-2 w-2 rounded-full bg-yellow" /> {toFix} {toFix === 1 ? "thing" : "things"} to fix
               </span>
             )}
-            {latest.status === "review" && <span className="rounded-full bg-sage px-3 py-1.5 text-[12px] font-semibold text-navy-soft">Waiting for teacher review</span>}
+            {latest.status === "review" && <span className="rounded-full bg-sage px-3 py-1.5 text-[12px] font-semibold text-navy-soft">Waiting for review</span>}
             {latest.status === "approved" && (
               <span className="pop-in flex items-center gap-1.5 rounded-full bg-green px-3 py-1.5 text-[12px] font-semibold text-white">
-                <CheckCircle2 size={14} /> Approved by your teacher
+                <CheckCircle2 size={14} /> Approved
               </span>
             )}
             {versions.length === 1 && uploadPct === null && (
@@ -117,7 +117,7 @@ export default function FeedbackPage() {
         {uploadPct !== null && (
           <div className="mt-4 max-w-[420px] rounded-xl border border-line bg-white p-3">
             <div className="flex justify-between text-[12px]">
-              <span>intro-edit-v2.mp4</span>
+              <span>Version 2</span>
               <span>{Math.round(uploadPct)}%</span>
             </div>
             <Progress value={uploadPct} className="mt-2" />
@@ -128,10 +128,7 @@ export default function FeedbackPage() {
           <div>
             <div className="overflow-hidden rounded-2xl bg-player">
               <div className="relative aspect-video w-full cursor-crosshair select-none" onClick={pinAt}>
-                <FrameArt frame={frame} version={viewing} />
-                <span className="absolute left-3 top-3 rounded-md bg-black/40 px-2 py-1 text-[11px] text-white/80">
-                  {v1 ? "Your intro edit · version 1" : "Your intro edit · version 2"}
-                </span>
+                <Media tone="navy" label={`Student's edit · ${isPlaying ? "playing" : `paused at ${frameToTime(frame)}`}`} corner className="absolute inset-0" />
                 {!isPlaying &&
                   onFrame.map((c) => (
                     <button
@@ -192,7 +189,7 @@ export default function FeedbackPage() {
                   <span className="tabular-nums">
                     {frameToTime(frame)} · frame {frame} / {total}
                   </span>
-                  <span className="ml-auto hidden text-white/60 sm:inline">{v1 ? "Click the video to pin a comment" : "Comments on version 2 will appear here"}</span>
+                  {v1 && <span className="ml-auto hidden text-white/60 sm:inline">Click the video to pin a comment</span>}
                 </div>
               </div>
             </div>
@@ -206,9 +203,6 @@ export default function FeedbackPage() {
               {versions.length === 1 && <span className="rounded-full border border-dashed border-line-strong px-4 py-2 text-[12px] text-ink-muted">Version 2 · not uploaded</span>}
             </div>
 
-            <div className="mt-6 rounded-2xl border border-line bg-white p-5 text-[13px] text-navy-soft">
-              <b className="text-navy">How this works:</b> every comment is tied to an exact frame. Click a number on the timeline to jump to it, step frame by frame, fix it in your edit, then upload the next version. When your teacher approves it, add it to your portfolio in one click.
-            </div>
           </div>
 
           {/* Comments */}
@@ -239,7 +233,7 @@ export default function FeedbackPage() {
                       <span className={`mt-2 inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold ${active === c.id ? "bg-yellow text-navy" : "bg-green-tint text-green-dark"}`}>
                         {c.id} · {frameToTime(c.frame)} · frame {c.frame}
                       </span>
-                      <p className={`mt-2 text-[13px] leading-relaxed ${c.resolved ? "text-ink-muted line-through decoration-1" : ""}`}>{c.text}</p>
+                      <p className="mt-2 text-[13px] leading-relaxed">{c.text}</p>
                       {c.replies?.map((r, k) => (
                         <div key={k} className="mt-2 rounded-lg bg-mist px-3 py-2 text-[12px]">
                           <b>{r.author}:</b> {r.text}
@@ -260,13 +254,13 @@ export default function FeedbackPage() {
                           <input autoFocus className="input py-2 text-[12px]" value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Write a reply" />
                           <button className="btn btn-green px-3 py-2 text-[12px]">Send</button>
                         </form>
-                      ) : (
+                      ) : c.resolved ? null : (
                         <div className="mt-2 flex gap-4 text-[12px]" onClick={(e) => e.stopPropagation()}>
                           <button onClick={() => setReplyTo(c.id)} className="font-semibold text-green">
                             Reply
                           </button>
                           <button onClick={() => setComments((cs) => cs.map((x) => (x.id === c.id ? { ...x, resolved: !x.resolved } : x)))} className="text-ink-muted hover:text-navy">
-                            {c.resolved ? "Reopen" : "Mark as fixed"}
+                            Mark as fixed
                           </button>
                         </div>
                       )}
@@ -290,14 +284,14 @@ export default function FeedbackPage() {
                 {latest.status === "approved" ? (
                   <div className="pop-in">
                     <CheckCircle2 size={36} className="mx-auto text-green" />
-                    <p className="mt-3 font-semibold text-navy">Eric approved version 2</p>
-                    <p className="mt-1">&quot;Timing on the drop is spot on now and the skin tones look natural. Great work.&quot;</p>
+                    <p className="mt-3 font-semibold text-navy">Approved</p>
+                    <p className="mt-1">[Teacher&apos;s summary]</p>
                     <Link href="/projects/new?from=task" className="btn btn-green mt-5">
                       Add to my portfolio <ArrowRight size={14} />
                     </Link>
                   </div>
                 ) : (
-                  <p>Eric has been told your new version is ready. You&apos;ll get an SMS when he replies.</p>
+                  <p>[Teacher name] · Waiting for review</p>
                 )}
               </div>
             )}
@@ -305,48 +299,5 @@ export default function FeedbackPage() {
         </div>
       </main>
     </div>
-  );
-}
-
-/** Placeholder frame of the learner's edit; changes as you scrub so frame stepping is visible. */
-function FrameArt({ frame, version }: { frame: number; version: number }) {
-  const shot = frame < 120 ? 0 : frame < 300 ? 1 : 2;
-  const warm = version === 2;
-  const bgs = [warm ? "#2b2a3d" : "#1b2c44", warm ? "#5a3e2b" : "#3b4a3a", "#13233A"];
-  const t = frame / FPS;
-  return (
-    <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Learner's edit placeholder">
-      <rect width="1600" height="900" fill={bgs[shot]} />
-      {shot === 0 && (
-        <>
-          <rect x={200 + (frame % 120) * 2} y="300" width="520" height="340" rx="20" fill="#FFC531" opacity="0.9" />
-          <circle cx="1100" cy="380" r="140" fill="#1E7A4C" />
-          <text x="460" y="490" textAnchor="middle" fill="#13233A" fontFamily="Poppins" fontWeight="600" fontSize="54">
-            CAFÉ
-          </text>
-        </>
-      )}
-      {shot === 1 && (
-        <>
-          <circle cx="800" cy="360" r="150" fill={warm ? "#c98a63" : "#9aa77a"} />
-          <rect x="560" y="520" width="480" height="380" rx="200" fill={warm ? "#e0b48f" : "#b6bf91"} />
-          <text x="800" y="820" textAnchor="middle" fill="#fff" opacity="0.5" fontFamily="Poppins" fontSize="30">
-            interview shot
-          </text>
-        </>
-      )}
-      {shot === 2 && (
-        <>
-          <rect x="560" y="300" width="480" height="300" rx="40" fill="#1E7A4C" />
-          <path d="M760 380 L880 450 L760 520Z" fill="#FFC531" />
-          <text x="800" y="680" textAnchor="middle" fill="#fff" fontFamily="Poppins" fontWeight="600" fontSize="44">
-            Inzu Café · Kigali
-          </text>
-        </>
-      )}
-      <text x="1560" y="870" textAnchor="end" fill="#fff" opacity="0.4" fontFamily="monospace" fontSize="26">
-        {String(Math.floor(t / 60)).padStart(2, "0")}:{String(Math.floor(t % 60)).padStart(2, "0")}:{String(frame % FPS).padStart(2, "0")}
-      </text>
-    </svg>
   );
 }

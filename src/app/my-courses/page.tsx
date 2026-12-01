@@ -1,31 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { Play, Check, Upload } from "lucide-react";
 import { AppNav } from "@/components/nav";
 import { Media, Progress } from "@/components/media";
-import { useLang } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
 import { courseBySlug, COURSES, DEMO_CONFIG, lessonCount } from "@/lib/data";
 
 const MY = ["edit-your-first-video", "excel-and-canva", "sell-on-whatsapp"];
 
 export default function MyCourses() {
-  const { t } = useLang();
-  const [tab, setTab] = useState<"progress" | "done" | "saved">("progress");
   const video = courseBySlug("edit-your-first-video")!;
   const total = lessonCount(video);
 
-  const list =
-    tab === "progress"
-      ? MY.map((s) => courseBySlug(s)!)
-      : tab === "done"
-        ? [{ ...courseBySlug("excel-and-canva")!, title: "Canva design basics", progress: 8 }]
-        : [courseBySlug("colour-grading-basics")!, courseBySlug("tailoring-side-business")!];
+  const list = MY.map((s) => courseBySlug(s)!);
 
   return (
     <div className="min-h-screen bg-mist pb-24">
-      <AppNav />
+      <AppNav search />
       <main className="mx-auto max-w-[1440px] px-4 py-10 md:px-8 lg:px-20">
         <h1 className="font-display text-[30px] text-navy md:text-[34px]">
           {t("hello")}, {DEMO_CONFIG.learner.firstName}
@@ -35,7 +27,7 @@ export default function MyCourses() {
         {/* Resume card */}
         <div className="mt-7 grid overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-[1fr_1fr]">
           <Link href={`/learn/${video.slug}`} className="group relative block">
-            <Media tone="navy" icon={null} className="h-[230px]">
+            <Media tone="navy" label="Lesson thumbnail" corner className="h-[230px]">
               <span className="absolute inset-0 flex items-center justify-center">
                 <span className="flex h-16 w-16 items-center justify-center rounded-full bg-yellow text-navy shadow-lg transition group-hover:scale-110">
                   <Play size={24} fill="currentColor" />
@@ -70,16 +62,10 @@ export default function MyCourses() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-[20px] font-semibold">My paths</h2>
               <div className="flex rounded-xl bg-sage p-1 text-[12px]">
-                {(
-                  [
-                    ["progress", "In progress (3)"],
-                    ["done", "Completed (1)"],
-                    ["saved", "Saved (2)"],
-                  ] as const
-                ).map(([k, label]) => (
-                  <button key={k} onClick={() => setTab(k)} className={`rounded-lg px-3 py-1.5 ${tab === k ? "bg-white font-semibold shadow-sm" : "text-ink-muted"}`}>
+                {["In progress (3)", "Completed (1)", "Saved (2)"].map((label, k) => (
+                  <span key={label} className={`rounded-lg px-3 py-1.5 ${k === 0 ? "bg-white font-semibold shadow-sm" : "text-ink-muted"}`}>
                     {label}
-                  </button>
+                  </span>
                 ))}
               </div>
             </div>
@@ -88,14 +74,14 @@ export default function MyCourses() {
                 const n = lessonCount(c);
                 const pct = Math.round((c.progress / n) * 100);
                 return (
-                  <Link key={c.slug + tab} href={`/learn/${c.slug}`} className="pop-in overflow-hidden rounded-2xl border border-line bg-white transition hover:shadow-md">
-                    <Media tone={i === 0 && tab === "progress" ? "yellow" : "sage"} icon={c.slug as never} className="h-[120px]" />
+                  <Link key={c.slug} href={`/learn/${c.slug}`} className="pop-in overflow-hidden rounded-2xl border border-line bg-white transition hover:shadow-md">
+                    <Media tone={i === 0 ? "yellow" : "sage"} label="Course image" className="h-[120px]" />
                     <div className="p-4">
                       <div className="eyebrow">{c.category}</div>
                       <div className="mt-1 text-[14px] font-semibold">{c.title}</div>
-                      <Progress value={tab === "done" ? 100 : pct} className="mt-3" />
+                      <Progress value={pct} className="mt-3" />
                       <div className="mt-2 text-[11px] text-ink-muted">
-                        {tab === "done" ? "Finished · certificate on your profile" : c.progress ? `${c.progress} of ${n} lessons · ${pct}%` : `Not started · ${n} lessons`}
+                        {c.progress ? `${c.progress} of ${n} lessons · ${pct}%` : `Not started · ${n} lessons`}
                       </div>
                     </div>
                   </Link>
@@ -113,7 +99,7 @@ export default function MyCourses() {
                 const course = c as (typeof COURSES)[number];
                 return (
                   <Link key={course.slug} href={`/learn/${course.slug}`} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3 transition hover:shadow-md">
-                    <Media tone="sage" icon={course.slug as never} className="h-14 w-14 shrink-0 rounded-xl" hills={false} />
+                    <Media tone="sage" className="h-14 w-14 shrink-0 rounded-xl" />
                     <div>
                       <div className="eyebrow">{course.category}</div>
                       <div className="text-[14px] font-semibold leading-tight">{course.title}</div>
@@ -142,7 +128,7 @@ export default function MyCourses() {
                 <span className="rounded-full bg-yellow-soft px-2.5 py-0.5 text-[11px] font-semibold text-yellow-ink">2 new</span>
               </div>
               <div className="mt-3 flex items-center gap-3">
-                <Media tone="navy" icon={null} className="h-10 w-16 shrink-0 rounded-lg" hills={false} />
+                <Media tone="navy" className="h-10 w-16 shrink-0 rounded-lg" />
                 <div>
                   <div className="text-[13px] font-semibold">Your intro edit · Task 2</div>
                   <div className="text-[11px] text-ink-muted">3 comments · 2 to fix</div>
@@ -156,8 +142,8 @@ export default function MyCourses() {
                 <span className="text-[12px] font-semibold text-green">Manage</span>
               </div>
               {[
-                ["3 · Cutting on the beat", "Edit your first video · 212 MB"],
-                ["7 · Pivot tables", "Excel and Canva · 148 MB"],
+                ["3 · Cutting on the beat", "Edit your first video · [size]"],
+                ["7 · Pivot tables", "Excel and Canva · [size]"],
               ].map(([a, b]) => (
                 <div key={a} className="mt-3 flex items-center justify-between border-t border-line pt-3 first-of-type:border-0">
                   <div>
@@ -171,10 +157,8 @@ export default function MyCourses() {
 
             <div className="rounded-2xl border border-line bg-white p-5">
               <div className="text-[14px] font-semibold">Monthly plan</div>
-              <div className="mt-1 text-[12px] text-ink-muted">Every course included · renews 1 January</div>
-              <Link href="/checkout" className="mt-3 inline-block text-[13px] font-semibold text-green">
-                Manage plan
-              </Link>
+              <div className="mt-1 text-[12px] text-ink-muted">Every course included · renews [date]</div>
+              <span className="mt-3 inline-block text-[13px] font-semibold text-green">Manage plan</span>
             </div>
           </aside>
         </div>

@@ -12,26 +12,19 @@ const MONTHS = ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "
 export default function Profile() {
   const me = DEMO_CONFIG.learner;
   const [isPublic, setPublic] = useState(true);
-  const [toast, setToast] = useState<string | null>(null);
   const grid = useMemo(() => activityGrid(), []);
-  const days = grid.flat().filter(Boolean).length;
-
-  const flash = (m: string) => {
-    setToast(m);
-    setTimeout(() => setToast(null), 2400);
-  };
 
   return (
     <div className="min-h-screen bg-mist pb-24">
       <AppNav />
       <main className="mx-auto max-w-[1440px] px-4 py-6 md:px-8 lg:px-20">
         <div className="flex items-center justify-between gap-3 rounded-xl border border-yellow/60 bg-yellow-soft px-4 py-3 text-[13px]">
-          <span>{isPublic ? "This is how your profile looks to clients and employers." : "Your profile is private. Only you can see it."}</span>
+          <span>This is how your profile looks to clients and employers.</span>
           <button onClick={() => setPublic(!isPublic)} className="flex items-center gap-2 font-semibold" aria-pressed={isPublic}>
             <span className={`relative h-5 w-9 rounded-full transition ${isPublic ? "bg-green" : "bg-line-strong"}`}>
               <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition ${isPublic ? "left-[18px]" : "left-0.5"}`} />
             </span>
-            {isPublic ? "Public profile" : "Private"}
+            Public profile
           </button>
         </div>
 
@@ -43,35 +36,29 @@ export default function Profile() {
               <path d="M0 90 C250 60 500 60 700 85 C900 60 1050 62 1200 80 V120 H0Z" fill="#1E7A4C" />
               <path d="M0 108 C300 92 600 92 900 104 C1000 98 1100 98 1200 102 V120 H0Z" fill="#155C39" />
             </svg>
-            <button onClick={() => flash("Cover picker opens here (demo)")} className="btn btn-ghost absolute right-4 top-4 py-2 text-[12px]">
+            <button className="btn btn-ghost absolute right-4 top-4 py-2 text-[12px]">
               Change cover
             </button>
           </div>
           <div className="relative flex flex-col gap-4 px-6 pb-6 md:flex-row md:items-end md:px-8">
-            <div className="-mt-16 flex h-[132px] w-[132px] shrink-0 items-center justify-center rounded-full border-[6px] border-white bg-green-tint font-display text-[36px] text-green">{me.initials}</div>
+            <div className="-mt-16 flex h-[132px] w-[132px] shrink-0 items-center justify-center rounded-full border-[6px] border-white bg-sage text-[11px] text-ink-muted">[Photo]</div>
             <div className="flex-1">
               <h1 className="font-display text-[26px] text-navy">{me.name}</h1>
               <div className="text-[14px] text-navy-soft">
                 {me.role} · {me.city}
               </div>
               <div className="mt-1 text-[12px] text-ink-muted">
-                e-kosi.rw/{me.username} · Learning since {me.since}
+                e-kosi/{me.username} · Learning since {me.since}
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
               <Link href="/projects" className="btn btn-green">
                 <LayoutGrid size={15} /> My Projects
               </Link>
-              <button onClick={() => flash("Edit profile is next on the design list")} className="btn btn-ghost">
+              <button className="btn btn-ghost">
                 Edit profile
               </button>
-              <button
-                onClick={() => {
-                  navigator.clipboard?.writeText(`https://e-kosi.rw/${me.username}`).catch(() => {});
-                  flash("Profile link copied");
-                }}
-                className="btn btn-yellow"
-              >
+              <button className="btn btn-yellow">
                 <ExternalLink size={15} /> Share profile link
               </button>
             </div>
@@ -82,7 +69,7 @@ export default function Profile() {
           <aside className="space-y-4">
             <div className="card p-5">
               <h2 className="text-[14px] font-semibold">About</h2>
-              <p className="mt-2 text-[13px] leading-relaxed text-navy-soft">I edit short videos for cafés, shops and events in Kigali. Learning colour grading next. Open to freelance work and a junior editor role.</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-navy-soft">[A short bio: what you make, what you&apos;re learning, and the kind of work you want.]</p>
             </div>
             <div className="card p-5">
               <h2 className="text-[14px] font-semibold">Skills from finished paths</h2>
@@ -152,7 +139,7 @@ export default function Profile() {
 
             <div className="card p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-[15px] font-semibold">{days} learning days in the last year</h2>
+                <h2 className="text-[15px] font-semibold">172 learning days in the last year</h2>
                 <span className="text-[12px] text-ink-muted">Longest streak: 12 days · Current streak: 6 days</span>
               </div>
               <div className="mt-4 overflow-x-auto no-scrollbar">
@@ -210,7 +197,6 @@ export default function Profile() {
           </div>
         </div>
       </main>
-      {toast && <div className="pop-in fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-navy px-5 py-3 text-[13px] text-white shadow-xl">{toast}</div>}
     </div>
   );
 }

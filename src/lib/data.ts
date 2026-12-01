@@ -1,28 +1,25 @@
 /**
- * Sample data for the investor demo. Nothing here is real.
- * Change the placeholders in DEMO_CONFIG when the client confirms them.
+ * Content for the demo, taken from the Figma file and the developer brief.
+ * Bracketed values such as "[PRICE]" are the placeholders used in the Figma file.
  */
 
 export const DEMO_CONFIG = {
-  /** Placeholder until 10 Bitz sets the monthly price. */
-  priceRwf: 5000,
-  paymentMethods: ["MTN MoMo", "Airtel Money", "Visa / Mastercard"],
-  learner: { name: "Uwase Mutoni", firstName: "Uwase", initials: "UM", username: "uwase", role: "Video editor", city: "Kigali, Rwanda", since: "March 2027" },
+  price: "[PRICE]",
+  learner: { name: "[Your name]", firstName: "Kanaka", initials: "UM", username: "[username]", role: "Video editor", city: "Kigali, Rwanda", since: "[month year]" },
 };
-
-export const formatRwf = (n: number) => `${n.toLocaleString("en-GB")} RWF`;
 
 export type Category = "Digital" | "Creative" | "Business" | "Trades";
 export const CATEGORIES: Category[] = ["Digital", "Creative", "Business", "Trades"];
 
 export type Teacher = { id: string; name: string; initials: string; title: string };
+const TN = { name: "[Teacher name]", initials: "TN", title: "Video editor, Kigali" };
 export const TEACHERS: Record<string, Teacher> = {
-  eric: { id: "eric", name: "Eric Habimana", initials: "EH", title: "Video editor, Kigali" },
-  aline: { id: "aline", name: "Aline Uwase", initials: "AU", title: "Office trainer, Huye" },
-  patrick: { id: "patrick", name: "Patrick Nshuti", initials: "PN", title: "Online seller, Kigali" },
-  claudine: { id: "claudine", name: "Claudine Mukamana", initials: "CM", title: "Tailor, Musanze" },
-  divine: { id: "divine", name: "Divine Ingabire", initials: "DI", title: "Colourist, Kigali" },
-  jb: { id: "jb", name: "Jean Bosco Niyonzima", initials: "JN", title: "Freelance consultant, Rubavu" },
+  eric: { id: "eric", ...TN },
+  aline: { id: "aline", ...TN },
+  patrick: { id: "patrick", ...TN },
+  claudine: { id: "claudine", ...TN },
+  divine: { id: "divine", ...TN },
+  jb: { id: "jb", ...TN },
 };
 
 export type Lesson = { id: number; title: string; minutes: number };
@@ -80,7 +77,7 @@ export const COURSES: Course[] = [
     tone: "sage",
     modules: mods(
       [
-        ["Module 1 · Excel basics", "Your first spreadsheet", "Formulas that save time", "Sorting and filters", "Charts"],
+        ["Module 1 · Excel basics", "Your first spreadsheet", "Number formats", "Formulas that save time", "Sorting and filters", "Charts"],
         ["Module 2 · Excel at work", "Budgets and invoices", "Pivot tables", "Sharing files"],
         ["Module 3 · Canva", "Posters and flyers", "Social media posts", "Presentations", "Your office portfolio"],
       ],
@@ -99,7 +96,7 @@ export const COURSES: Course[] = [
     tone: "sage",
     modules: mods(
       [
-        ["Module 1 · Set up shop", "WhatsApp Business", "Your product catalogue", "Product photos with a phone"],
+        ["Module 1 · Set up shop", "WhatsApp Business", "Your product catalogue", "Product photos with a phone", "Writing product descriptions"],
         ["Module 2 · Find customers", "Instagram posts that sell", "Status updates", "Replying fast"],
         ["Module 3 · Get paid", "Pricing", "Taking payments", "Delivery and returns"],
       ],
@@ -139,7 +136,7 @@ export const COURSES: Course[] = [
       [
         ["Module 1 · Seeing colour", "How cameras see colour", "Scopes", "White balance", "Exposure"],
         ["Module 2 · Grading", "Skin tones", "Matching shots", "Creating a look", "LUTs"],
-        ["Module 3 · Delivery", "Grading for phones", "Client notes", "Final grade"],
+        ["Module 3 · Delivery", "Grading for phones", "Client notes", "Exporting", "Final grade"],
       ],
       [10, 12, 9],
     ),
@@ -158,7 +155,7 @@ export const COURSES: Course[] = [
       [
         ["Module 1 · Your costs", "What your time is worth", "Materials and tools", "Hidden costs"],
         ["Module 2 · Your price", "Market rates in Rwanda", "Packages", "Writing a quote"],
-        ["Module 3 · Getting paid", "Deposits", "Invoices", "Chasing late payments"],
+        ["Module 3 · Getting paid", "Deposits", "Invoices", "Chasing late payments", "Keeping records"],
       ],
       [8, 10, 9],
     ),
@@ -182,9 +179,9 @@ export const LESSON_DETAIL = {
     "Learn to find the beat in a music track and place your cuts on it, so your edit feels alive. We'll mark beats on the timeline, cut a short sequence, and fix the cuts that land early or late.",
   bullets: ["Spotting the beat by ear and on the waveform", "Adding markers on the timeline", "Cutting on the beat vs. just before it"],
   files: [
-    { name: "Practice footage", meta: "ZIP · 420 MB" },
-    { name: "Music track", meta: "WAV · 38 MB" },
-    { name: "Shortcut cheat sheet", meta: "PDF · 1.2 MB" },
+    { name: "Practice footage", meta: "ZIP · [size]" },
+    { name: "Music track", meta: "WAV · [size]" },
+    { name: "Shortcut cheat sheet", meta: "PDF · [size]" },
   ],
   chapters: [
     { at: 0, label: "Intro" },
@@ -198,11 +195,6 @@ export const LESSON_DETAIL = {
     title: "Cut a 30-second clip on the beat",
     body: "Use the practice footage and music track. Upload your edit and your teacher and classmates will comment on the exact frames that need work.",
   },
-  questions: [
-    { who: "Jean Paul K.", initials: "JK", text: "Which program should I use if my laptop is slow?", answers: 3 },
-    { who: "Grace I.", initials: "GI", text: "Do I cut on the kick drum or the snare?", answers: 5 },
-    { who: "Moses N.", initials: "MN", text: "Can I follow this lesson on my phone with CapCut?", answers: 4 },
-  ],
 };
 
 export const QUIZ = [
@@ -210,23 +202,11 @@ export const QUIZ = [
     q: "Where should your cut land so it feels on the beat?",
     options: ["Exactly on the beat marker", "A frame or two before the beat", "Halfway between two beats", "Wherever the clip happens to end"],
     correct: 1,
-    explain: "Our eyes take a moment to register a new shot, so cutting a frame or two early makes the change feel like it lands on the beat.",
-    rewatch: "06:40",
+    explain: "[Explanation]",
+    rewatch: "[timestamp]",
   },
-  {
-    q: "What is the quickest way to mark beats while the music plays?",
-    options: ["Write the times on paper", "Tap the marker key on each beat", "Guess from the waveform", "Ask the client"],
-    correct: 1,
-    explain: "Tapping the marker key as the music plays drops a marker on every beat, and you can tidy them up afterwards.",
-    rewatch: "07:05",
-  },
-  {
-    q: "A cut feels late. What do you do?",
-    options: ["Move it later", "Add a transition", "Move it a few frames earlier", "Speed up the music"],
-    correct: 2,
-    explain: "Late cuts are fixed by trimming a few frames earlier, the same fix as comment 1 in the feedback example.",
-    rewatch: "09:12",
-  },
+  { q: "[Question 2]", options: ["[Answer A]", "[Answer B]", "[Answer C]", "[Answer D]"], correct: 0, explain: "[Explanation]", rewatch: "[timestamp]" },
+  { q: "[Question 3]", options: ["[Answer A]", "[Answer B]", "[Answer C]", "[Answer D]"], correct: 0, explain: "[Explanation]", rewatch: "[timestamp]" },
 ];
 
 export type FeedbackComment = {
@@ -249,20 +229,9 @@ export const FEEDBACK = {
   totalFrames: 480,
   summary: "Strong start. The shot order works. Fix the timing on the drop and the colour shift, then send version 2.",
   comments: [
-    { id: 1, author: "Eric Habimana", initials: "EH", role: "Teacher", frame: 97, text: "Cut 4 frames earlier so the drop lands on the clap.", resolved: false, x: 56, y: 38 },
-    { id: 2, author: "Eric Habimana", initials: "EH", role: "Teacher", frame: 264, text: "Skin tones lean green here. Pull the tint toward magenta.", resolved: false, x: 38, y: 46 },
-    {
-      id: 3,
-      author: "Kevin Mugisha",
-      initials: "KM",
-      role: "Classmate",
-      frame: 384,
-      text: "Love this transition! Maybe hold the logo a bit longer.",
-      resolved: true,
-      x: 64,
-      y: 58,
-      replies: [{ author: "Uwase Mutoni", text: "Thanks! Held it for 12 more frames." }],
-    },
+    { id: 1, author: "[Teacher name]", initials: "TN", role: "Teacher", frame: 97, text: "Cut 4 frames earlier so the drop lands on the clap.", resolved: false, x: 56, y: 38 },
+    { id: 2, author: "[Teacher name]", initials: "TN", role: "Teacher", frame: 264, text: "Skin tones lean green here. Pull the tint toward magenta.", resolved: false, x: 38, y: 46 },
+    { id: 3, author: "[Classmate]", initials: "CM", role: "Classmate", frame: 384, text: "Love this transition! Maybe hold the logo a bit longer.", resolved: true, x: 64, y: 58 },
   ] as FeedbackComment[],
 };
 
@@ -272,9 +241,10 @@ export const frameToTime = (f: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
+type BTone = "navy" | "yellow" | "sage" | "green" | "pale";
 export type Block =
-  | { id: string; kind: "video"; name: string; tone: "navy" | "yellow" | "sage" | "green"; src?: string }
-  | { id: string; kind: "image"; name: string; tone: "navy" | "yellow" | "sage" | "green"; src?: string }
+  | { id: string; kind: "video"; name: string; tone: BTone; src?: string }
+  | { id: string; kind: "image"; name: string; tone: BTone; src?: string }
   | { id: string; kind: "pdf"; name: string; pages: number; src?: string }
   | { id: string; kind: "text"; text: string }
   | { id: string; kind: "pair"; names: [string, string] };
@@ -284,12 +254,12 @@ export type Project = {
   title: string;
   type: "Video" | "Image" | "PDF" | "Images";
   status: "Published" | "Draft";
-  tone: "navy" | "yellow" | "sage" | "green";
+  tone: BTone;
   category: string;
   tags: string[];
   madeIn?: string;
-  views: number;
-  appreciations: number;
+  views: string;
+  appreciations: string;
   blocks: Block[];
   cover?: string;
   allowComments?: boolean;
@@ -306,8 +276,8 @@ export const PROJECTS: Project[] = [
     category: "Video editing",
     tags: ["Cutting to music", "Colour"],
     madeIn: "Edit your first video · Task 2",
-    views: 214,
-    appreciations: 37,
+    views: "[00]",
+    appreciations: "[00]",
     blocks: [
       { id: "b1", kind: "video", name: "final-cut-v2.mp4", tone: "navy" },
       { id: "b2", kind: "text", text: "A 20-second intro for a small café in Kigali, cut to the beat of the music. Version two fixed the timing on the drop and warmed up the skin tones." },
@@ -317,50 +287,19 @@ export const PROJECTS: Project[] = [
       { id: "b6", kind: "video", name: "behind-the-scenes.mov", tone: "navy" },
     ],
   },
-  {
-    slug: "cafe-opening-poster",
-    title: "Café opening poster",
-    type: "Image",
-    status: "Published",
-    tone: "yellow",
-    category: "Graphic design",
-    tags: ["Canva", "Print"],
-    madeIn: "Excel and Canva for the office · Task 5",
-    views: 96,
-    appreciations: 18,
-    blocks: [
-      { id: "c1", kind: "image", name: "poster-final.png", tone: "yellow" },
-      { id: "c2", kind: "text", text: "An A3 poster for the café's opening weekend, designed in Canva and printed at a shop in Nyabugogo." },
-      { id: "c3", kind: "image", name: "poster-on-wall.jpeg", tone: "sage" },
-    ],
-  },
-  {
-    slug: "shop-sales-tracker",
-    title: "Shop sales tracker",
-    type: "PDF",
-    status: "Published",
-    tone: "sage",
-    category: "Spreadsheets",
-    tags: ["Excel", "Pivot tables"],
-    madeIn: "Excel and Canva for the office · Task 7",
-    views: 71,
-    appreciations: 12,
-    blocks: [
-      { id: "d1", kind: "text", text: "A monthly sales tracker for my aunt's shop in Kimironko, with a pivot table that shows the best-selling items each week." },
-      { id: "d2", kind: "pdf", name: "sales-tracker.pdf", pages: 3 },
-    ],
-  },
+  { slug: "cafe-opening-poster", title: "Café opening poster", type: "Image", status: "Published", tone: "yellow", category: "[Category]", tags: [], views: "[00]", appreciations: "[00]", blocks: [{ id: "c1", kind: "image", name: "[Image]", tone: "yellow" }, { id: "c2", kind: "image", name: "[Image]", tone: "sage" }] },
+  { slug: "shop-sales-tracker", title: "Shop sales tracker", type: "PDF", status: "Published", tone: "sage", category: "[Category]", tags: [], views: "[00]", appreciations: "[00]", blocks: [1, 2, 3].map((n) => ({ id: `d${n}`, kind: "pdf" as const, name: "[PDF]", pages: 1 })) },
   {
     slug: "instagram-product-post",
     title: "Instagram product post",
     type: "Images",
     status: "Draft",
-    tone: "green",
-    category: "Social media",
-    tags: ["Instagram"],
-    views: 0,
-    appreciations: 0,
-    blocks: [{ id: "e1", kind: "image", name: "post-1.png", tone: "green" }],
+    tone: "pale",
+    category: "[Category]",
+    tags: [],
+    views: "[00]",
+    appreciations: "[00]",
+    blocks: [1, 2, 3, 4].map((n) => ({ id: `e${n}`, kind: "image" as const, name: "[Image]", tone: "pale" as const })),
   },
 ];
 

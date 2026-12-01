@@ -1,62 +1,38 @@
-import { Play, Image as ImageIcon, FileText, Scissors, Sheet, ShoppingBag, Palette, Calculator, Film } from "lucide-react";
+export type Tone = "navy" | "yellow" | "sage" | "green" | "pale" | "white";
 
-export type Tone = "navy" | "yellow" | "sage" | "green" | "white";
-
-const TONES: Record<Tone, { bg: string; fg: string; hill1: string; hill2: string }> = {
-  navy: { bg: "#13233A", fg: "#ffffff", hill1: "#1b3050", hill2: "#20395e" },
-  yellow: { bg: "#FFC531", fg: "#13233A", hill1: "#ffd257", hill2: "#ffdc7a" },
-  sage: { bg: "#E3EBDD", fg: "#46546A", hill1: "#d8e3d0", hill2: "#cddbc3" },
-  green: { bg: "#1E7A4C", fg: "#ffffff", hill1: "#22875a", hill2: "#2a9666" },
-  white: { bg: "#ffffff", fg: "#13233A", hill1: "#f2f5ee", hill2: "#e8eee2" },
+const TONES: Record<Tone, { bg: string; fg: string }> = {
+  navy: { bg: "#13233A", fg: "rgba(255,255,255,0.75)" },
+  yellow: { bg: "#FFC531", fg: "#46546A" },
+  sage: { bg: "#E3EBDD", fg: "#5B6B62" },
+  green: { bg: "#1E7A4C", fg: "rgba(255,255,255,0.8)" },
+  pale: { bg: "#C6E3B8", fg: "#46546A" },
+  white: { bg: "#FFFFFF", fg: "#5B6B62" },
 };
 
-const ICONS = {
-  play: Play,
-  image: ImageIcon,
-  pdf: FileText,
-  "edit-your-first-video": Scissors,
-  "excel-and-canva": Sheet,
-  "sell-on-whatsapp": ShoppingBag,
-  "tailoring-side-business": Scissors,
-  "colour-grading-basics": Palette,
-  "pricing-your-work": Calculator,
-  film: Film,
-} as const;
-
 /**
- * Placeholder artwork in brand colours, used where the real photo or video still will go.
- * Swap for real images by passing `src`.
+ * Placeholder box exactly as in the Figma file: a flat colour with a bracketed label,
+ * e.g. "[Course image]". Real photos and video replace these later.
  */
 export function Media({
   tone = "sage",
-  icon = "image",
   label,
+  corner = false,
   className = "",
-  hills = true,
   children,
 }: {
   tone?: Tone;
-  icon?: keyof typeof ICONS | null;
+  /** Shown in brackets, e.g. "Course image" renders as "[Course image]". */
   label?: string;
+  /** Put the label in the top-left corner instead of the centre (used on video frames). */
+  corner?: boolean;
   className?: string;
-  hills?: boolean;
   children?: React.ReactNode;
 }) {
   const t = TONES[tone];
-  const Icon = icon ? ICONS[icon] : null;
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ background: t.bg, color: t.fg }}>
-      {hills && (
-        <svg className="absolute inset-x-0 bottom-0 w-full" viewBox="0 0 400 80" preserveAspectRatio="none" style={{ height: "38%" }} aria-hidden>
-          <path d="M0 50 C70 20 140 20 200 48 C260 22 330 18 400 44 V80 H0Z" fill={t.hill1} />
-          <path d="M0 64 C80 44 160 46 240 64 C300 52 350 50 400 58 V80 H0Z" fill={t.hill2} />
-        </svg>
-      )}
-      {Icon && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 opacity-80">
-          <Icon size={28} strokeWidth={1.6} />
-          {label && <span className="text-[11px] font-medium opacity-80">{label}</span>}
-        </div>
+    <div className={`${/\b(absolute|fixed)\b/.test(className) ? "" : "relative "}overflow-hidden ${className}`} style={{ background: t.bg, color: t.fg }}>
+      {label && (
+        <span className={`absolute text-[11px] ${corner ? "left-3 top-3" : "inset-0 flex items-center justify-center px-3 text-center"}`}>[{label}]</span>
       )}
       {children}
     </div>
