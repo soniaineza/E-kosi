@@ -49,7 +49,7 @@ export function ProjectView({ slug }: { slug: string }) {
           )}
           {project.status === "Draft" && <span className="rounded-full bg-yellow-soft px-2.5 py-1 text-[12px] font-semibold text-yellow-ink">Draft</span>}
         </div>
-        <h1 className="font-display text-[30px] leading-[1.1] text-navy md:text-[44px]" style={{ fontWeight: 900 }}>
+        <h1 className="font-display text-[30px] leading-[1.1] text-navy md:text-[44px]">
           {project.title}
         </h1>
         <div className="flex flex-wrap items-center justify-between gap-3">

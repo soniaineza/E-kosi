@@ -38,7 +38,7 @@ export default function Landing() {
         {/* Hero */}
         <section className="mx-auto grid max-w-[1304px] items-end gap-10 overflow-hidden px-5 pt-12 md:px-8 lg:grid-cols-[650fr_550fr] lg:pt-[72px]">
           <div className="pb-16">
-            <h1 className="font-hero text-[56px] uppercase leading-[1.05] text-navy sm:text-[76px]">
+            <h1 className="font-hero text-[60px] text-navy sm:text-[88px]">
               Learn it.
               <br />
               <span className="text-green">Earn</span> from it.
@@ -75,12 +75,12 @@ export default function Landing() {
             </svg>
             <div className="absolute left-[420px] top-6 flex w-[130px] flex-col gap-[18px] whitespace-nowrap border-l border-[#c9d3c2] pl-3.5">
               <div>
-                <div className="font-display text-[15px] uppercase text-navy">Up to 4K</div>
+                <div className="font-semibold text-[15px] text-navy">Up to 4K</div>
                 <div className="pt-0.5 text-[11px] text-ink-muted">video quality</div>
               </div>
-              <div className="font-display text-[15px] uppercase text-navy">10+ lessons</div>
+              <div className="font-semibold text-[15px] text-navy">10+ lessons</div>
               <div>
-                <div className="font-display text-[15px] uppercase text-navy">Offline</div>
+                <div className="font-semibold text-[15px] text-navy">Offline</div>
                 <div className="pt-0.5 text-[11px] text-ink-muted">download &amp; watch</div>
               </div>
             </div>
@@ -97,7 +97,7 @@ export default function Landing() {
           ["[000]", "projects", "reviewed"],
         ].map(([n, a, b]) => (
           <div key={a} className="flex items-center gap-3">
-            <span className="font-display text-[30px] leading-none text-navy sm:text-[36px]" style={{ fontWeight: 900 }}>
+            <span className="font-display text-[30px] leading-none text-navy sm:text-[36px]">
               {n}
             </span>
             <span className="text-[13px] leading-[1.3] text-ink-muted">
@@ -113,7 +113,7 @@ export default function Landing() {
       <div style={{ background: FEEDBACK_GLOW }}>
         <section className="mx-auto grid max-w-[1304px] items-center gap-12 overflow-hidden px-5 py-[72px] md:px-8 lg:grid-cols-[616fr_576fr]">
           <div>
-            <h2 className="font-hero text-[40px] uppercase leading-[1.1] text-navy sm:text-[48px]">
+            <h2 className="font-hero text-[44px] text-navy sm:text-[56px]">
               <span className="text-green">Real feedback</span>
               <br />
               on your work
@@ -136,7 +136,7 @@ export default function Landing() {
               <div className="relative mt-2.5 h-1.5 rounded-[3px] bg-[#d5ded0]">
                 <span className="absolute left-[87px] top-[-4px] h-3.5 w-1 rounded-[2px] bg-green" />
               </div>
-              <div className="pt-2.5 font-display text-[13px] uppercase text-navy">Edit your first video</div>
+              <div className="pt-2.5 font-semibold text-[13px] text-navy">Edit your first video</div>
               <div className="pt-0.5 text-[11px] text-navy-soft">Task 3: Cut on the beat</div>
             </div>
             <div className="relative -ml-7 mt-5 h-[235px] w-[258px] rotate-[5deg] rounded-2xl bg-[#f4f7f1] p-3.5" style={{ filter: "drop-shadow(0 24px 24px rgba(19,35,58,0.15))" }}>
@@ -153,7 +153,7 @@ export default function Landing() {
 
       {/* Paths */}
       <section id="paths" className="mx-auto max-w-[1304px] scroll-mt-24 px-5 py-[72px] text-center md:px-8">
-        <h2 className="font-display text-[30px] uppercase leading-[1.15] text-green md:text-[46px]" style={{ fontWeight: 900 }}>
+        <h2 className="font-display text-[30px] leading-[1.15] text-green md:text-[46px]">
           Pick a goal, follow the path
         </h2>
         <p className="mx-auto mt-4 max-w-[620px] text-[16px] leading-[1.6] text-navy-soft">Each path mixes short lessons from different teachers and ends with something you can earn from.</p>
@@ -162,7 +162,7 @@ export default function Landing() {
             <Link key={p.slug} href={`/learn/${p.slug}`} className={`pop-in rounded-[14px] border bg-white p-3 transition-colors hover:border-green ${p.cat === "Creative" ? "border-green" : "border-line-strong"}`}>
               <Media tone="yellow" label="Lesson still" className="h-[150px] rounded-[10px]" />
               <div className="pt-3 text-[12px] font-semibold text-green">{p.cat}</div>
-              <div className="pt-1 font-display text-[15px] text-navy">{p.title}</div>
+              <div className="pt-1 font-semibold text-[15px] text-navy">{p.title}</div>
             </Link>
           ))}
         </div>
@@ -183,7 +183,7 @@ export default function Landing() {
       {/* Pricing */}
       <section id="pricing" className="mx-auto max-w-[1304px] scroll-mt-24 px-5 pb-[72px] md:px-8">
         <div className="rounded-2xl border border-line-strong bg-gradient-to-b from-white to-[#eef4e8] px-8 py-12 text-center">
-          <h2 className="font-display text-[26px] uppercase text-green md:text-[34px]" style={{ fontWeight: 900 }}>
+          <h2 className="font-display text-[26px] text-green md:text-[34px]">
             One price. Every course.
           </h2>
           <p className="pt-3 text-[15px] leading-[1.6] text-navy-soft">{DEMO_CONFIG.price} RWF a month. Cancel anytime.</p>
@@ -197,7 +197,7 @@ export default function Landing() {
       <footer className="border-t border-line-strong">
         <div className="mx-auto flex max-w-[1304px] flex-col items-center gap-6 p-8 md:flex-row md:justify-between">
           <div className="text-center md:w-[272px] md:text-left">
-            <Link href="/" className="font-display text-[24px] text-green" style={{ fontWeight: 900 }}>
+            <Link href="/" className="text-[24px] font-bold tracking-[-0.02em] text-green">
               e-kosi
             </Link>
             <p className="pt-1 text-[12px] text-ink-muted">Iga. Kora. Tera imbere. A 10 Bitz project, Kigali</p>

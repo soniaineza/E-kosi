@@ -91,7 +91,7 @@ export default function FeedbackPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="text-[13px] font-semibold text-green">Task 2, version {viewing}</div>
-            <h1 className="pt-1 font-display text-[24px] leading-[1.2] text-navy md:text-[28px]" style={{ fontWeight: 900 }}>
+            <h1 className="pt-1 font-display text-[24px] leading-[1.2] text-navy md:text-[28px]">
               {FEEDBACK.title}
             </h1>
           </div>

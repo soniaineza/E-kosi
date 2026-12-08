@@ -25,7 +25,7 @@ export function ProjectsGrid() {
             <Link href="/profile" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-green hover:underline">
               <ChevronLeft size={14} /> Back to profile
             </Link>
-            <h1 className="pt-1.5 font-display text-[28px] leading-[1.2] text-navy md:text-[30px]" style={{ fontWeight: 900 }}>
+            <h1 className="pt-1.5 font-display text-[28px] leading-[1.2] text-navy md:text-[30px]">
               My Projects
             </h1>
             <p className="pt-1 text-[14px] text-ink-muted">{list.length ? `${list.length} projects: ${published} published, ${list.length - published} draft` : "0 projects"}</p>

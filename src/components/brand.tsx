@@ -23,7 +23,7 @@ export function Logo({ href = "/", light = false, size = "lg" }: { href?: string
   return (
     <Link href={href} className={`flex shrink-0 items-center ${sm ? "gap-2" : "gap-2.5"}`} aria-label="e-kosi home">
       <LogoIcon size={sm ? 30 : 36} />
-      <span className={`font-display leading-none ${sm ? "text-[18px]" : "text-[22px]"} ${light ? "text-white" : "text-green"}`} style={{ fontWeight: 900 }}>
+      <span className={`font-bold leading-none tracking-[-0.02em] ${sm ? "text-[19px]" : "text-[23px]"} ${light ? "text-white" : "text-green"}`}>
         e-kosi
       </span>
     </Link>

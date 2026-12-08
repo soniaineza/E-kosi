@@ -33,7 +33,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
     <div className="grid min-h-screen bg-mist lg:grid-cols-[600px_1fr]">
       <div className="relative hidden overflow-hidden px-14 py-12 lg:block" style={{ background: SIDEBAR_SUN }}>
         <Logo />
-        <h1 className="pt-16 font-display text-[40px] leading-[1.12] text-navy" style={{ fontWeight: 900 }}>
+        <h1 className="pt-16 font-display text-[40px] leading-[1.12] text-navy">
           Learn it.
           <br />
           <span className="text-green">Earn</span> from it.

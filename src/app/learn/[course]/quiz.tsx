@@ -27,7 +27,7 @@ export function SurpriseQuiz({ lessonTitle, onSkip, onFinish }: { lessonTitle: s
       <div role="dialog" aria-modal="true" aria-label="Surprise quiz" className="pop-in max-h-full w-full max-w-[640px] overflow-auto rounded-3xl bg-white shadow-[0_24px_60px_rgba(19,35,58,0.25)]">
         <div className="px-6 pb-6 pt-7 md:px-8">
           <div className="flex items-center justify-between">
-            <span className="font-display text-[15px] uppercase text-green" style={{ fontWeight: 900 }}>
+            <span className="font-semibold text-[15px] text-green">
               Surprise quiz!
             </span>
             <div className="flex gap-1.5" aria-label={`Question ${i + 1} of ${QUIZ.length}`}>

@@ -20,7 +20,7 @@ export default function MyCourses() {
       <AppNav search />
       <main className="mx-auto flex max-w-[1336px] flex-col gap-8 px-4 pb-14 pt-8 md:px-7">
         <div>
-          <h1 className="font-display text-[28px] text-navy md:text-[32px]" style={{ fontWeight: 900 }}>
+          <h1 className="font-display text-[28px] text-navy md:text-[32px]">
             {t("hello")}, {DEMO_CONFIG.learner.firstName}
           </h1>
           <p className="pt-1.5 text-[15px] text-ink-muted">{t("pickUp")}</p>
@@ -41,7 +41,7 @@ export default function MyCourses() {
           </Link>
           <div className="flex flex-col justify-center gap-2.5 p-7">
             <div className="eyebrow">Continue the creative path</div>
-            <h2 className="font-display text-[22px] leading-[1.2] text-navy md:text-[24px]" style={{ fontWeight: 900 }}>
+            <h2 className="font-display text-[22px] leading-[1.2] text-navy md:text-[24px]">
               {video.title}
             </h2>
             <p className="text-[15px] text-navy-soft">Lesson 3: Cutting on the beat. 8 min left</p>

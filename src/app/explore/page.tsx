@@ -23,7 +23,7 @@ export default function Explore() {
 
       <section style={{ background: "radial-gradient(ellipse 1239px 1242px at 85% 30%, #ffe9a8 0%, #f3f7ec 35%, #f6f8f2 65%)" }}>
         <div className="mx-auto max-w-[1336px] px-4 pb-9 pt-12 md:px-7">
-          <h1 className="font-display text-[32px] leading-[1.1] text-navy md:text-[44px]" style={{ fontWeight: 900 }}>
+          <h1 className="font-display text-[32px] leading-[1.1] text-navy md:text-[44px]">
             What do you want to <span className="text-green">learn</span>?
           </h1>
           <form onSubmit={(e) => e.preventDefault()} className="mt-[22px] flex w-full max-w-[698px] items-center gap-2.5 rounded-[14px] border border-line-strong bg-white p-2" role="search">
@@ -67,7 +67,7 @@ export default function Explore() {
                 return (
                   <Link key={p.slug} href={`/learn/${p.courses[0]}`} className={`pop-in flex min-h-[180px] flex-col gap-1.5 rounded-2xl p-5 transition-transform hover:-translate-y-0.5 ${tone.box}`}>
                     <div className={`text-[12px] font-semibold ${tone.label}`}>Goal</div>
-                    <div className="font-display text-[18px] leading-[1.2]" style={{ fontWeight: 900 }}>
+                    <div className="font-display text-[22px] leading-[1.2]">
                       {p.goal}
                     </div>
                     <div className={`mt-auto text-[13px] ${tone.meta}`}>
@@ -105,7 +105,7 @@ export default function Explore() {
           <div className="flex flex-col items-start justify-between gap-5 rounded-[20px] border border-line-strong bg-white p-8 md:flex-row md:items-center">
             <div>
               <div className="eyebrow">Teach on e-kosi</div>
-              <h3 className="pt-1.5 font-display text-[22px] leading-[1.2] text-navy md:text-[24px]" style={{ fontWeight: 900 }}>
+              <h3 className="pt-1.5 font-display text-[22px] leading-[1.2] text-navy md:text-[24px]">
                 Good at something? Teach it.
               </h3>
               <p className="pt-2 text-[15px] leading-[1.6] text-navy-soft">Send a short sample lesson. Once approved, you earn every month from how much your lessons are watched.</p>

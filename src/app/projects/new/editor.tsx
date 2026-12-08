@@ -118,7 +118,7 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
             <label className="text-[12px] font-semibold text-ink-muted" htmlFor="ptitle">
               Project title
             </label>
-            <input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 h-[46px] w-full border-b-2 border-line-strong bg-transparent font-display text-[22px] text-navy outline-none focus:border-green md:text-[26px]" style={{ fontWeight: 900 }} />
+            <input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 h-[46px] w-full border-b-2 border-line-strong bg-transparent font-display text-[22px] text-navy outline-none focus:border-green md:text-[26px]" />
           </div>
 
           {blocks.map((b, i) => (

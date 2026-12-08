@@ -47,7 +47,7 @@ export default function Profile() {
                 <div className="absolute -top-14 left-0 flex size-32 items-center justify-center rounded-full border-[5px] border-white bg-sage text-[12px] text-ink-muted">[Photo]</div>
               </div>
               <div className="pb-1">
-                <h1 className="font-display text-[26px] leading-[1.2] text-navy md:text-[28px]" style={{ fontWeight: 900 }}>
+                <h1 className="font-display text-[26px] leading-[1.2] text-navy md:text-[28px]">
                   {me.name}
                 </h1>
                 <div className="pt-1 text-[15px] text-navy-soft">
@@ -135,7 +135,7 @@ export default function Profile() {
                 ["18", "Lessons done"],
               ].map(([n, l]) => (
                 <div key={l} className="rounded-[14px] border border-line-strong bg-white px-4 py-3.5">
-                  <div className="font-display text-[24px] leading-[1.2] text-navy" style={{ fontWeight: 900 }}>
+                  <div className="font-display text-[24px] leading-[1.2] text-navy">
                     {n}
                   </div>
                   <div className="pt-0.5 text-[12px] text-ink-muted">{l}</div>

@@ -65,7 +65,7 @@ export default function Brand() {
             </div>
           ))}
           <div className="col-span-2 md:col-span-1">
-            <div className="text-[11px] text-ink-muted">Archivo (headings), Schibsted Grotesk (body)</div>
+            <div className="text-[11px] text-ink-muted">Instrument Serif (headings), Instrument Sans (body)</div>
             <div className="btn btn-green mt-2 w-full">Tangira kwiga →</div>
           </div>
         </div>

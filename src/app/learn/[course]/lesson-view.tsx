@@ -177,7 +177,7 @@ export function LessonView({ slug }: { slug: string }) {
               <div className="text-[13px] font-semibold text-green">
                 Lesson {current} of {total}
               </div>
-              <h1 className="pt-1 font-display text-[26px] leading-[1.15] text-navy md:text-[30px]" style={{ fontWeight: 900 }}>
+              <h1 className="pt-1 font-display text-[26px] leading-[1.15] text-navy md:text-[30px]">
                 {lesson.title}
               </h1>
               <div className="flex items-center gap-2.5 pt-3">
@@ -247,7 +247,7 @@ export function LessonView({ slug }: { slug: string }) {
         {/* Outline: quizzes are never listed */}
         <aside id="outline" className="h-fit scroll-mt-24 rounded-2xl border border-line-strong bg-white p-[18px] lg:sticky lg:top-20">
           <div className="text-[12px] font-semibold text-ink-muted">{course.category} path</div>
-          <div className="pt-1 font-display text-[18px] text-navy" style={{ fontWeight: 900 }}>
+          <div className="pt-1 font-display text-[22px] text-navy">
             {course.title}
           </div>
           <div className="flex items-center gap-2.5 pt-3">

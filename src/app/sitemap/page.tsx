@@ -107,7 +107,7 @@ export default function SiteMap() {
           <div>
             <Logo />
             <div className="pt-6 text-[12px] font-semibold text-green">e-kosi, first version</div>
-            <h1 className="pt-1 font-display text-[30px] leading-[1.1] text-navy md:text-[36px]" style={{ fontWeight: 900 }}>
+            <h1 className="pt-1 font-display text-[30px] leading-[1.1] text-navy md:text-[36px]">
               Must-have pages
             </h1>
             <p className="max-w-[640px] pt-2 text-[14px] text-navy-soft">Every page the first launch needs, grouped by who uses it. Designed pages open when you click them.</p>
@@ -129,7 +129,7 @@ export default function SiteMap() {
             return (
               <section key={g.title}>
                 <div className="h-1 rounded-full" style={{ background: g.bar }} />
-                <h2 className="pt-3 font-display text-[18px] text-navy" style={{ fontWeight: 900 }}>
+                <h2 className="pt-3 font-display text-[22px] text-navy">
                   {g.title}
                 </h2>
                 <p className="text-[12px] text-ink-muted">

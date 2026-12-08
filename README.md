@@ -38,12 +38,12 @@ Open http://localhost:3000. For a production-like run: `npm run build` then `npm
 
 ## Typography
 
-The Figma file uses Oswald, Orbitron and Poppins. The demo keeps every size, weight and spacing from the file but sets them in two typefaces that read as one family and avoid the stock template look:
+The Figma file uses Oswald, Orbitron and Poppins. The demo keeps every layout, size and spacing from the file but uses a more refined pair:
 
-- Archivo (variable, with a width axis) for headings: the condensed cut stands in for Oswald on the tall headlines, the wide cut stands in for Orbitron on section titles, stats and the logo.
-- Schibsted Grotesk for body text, labels and buttons, in place of Poppins.
+- Instrument Serif for headings (hero, page titles, section titles, big numbers). It has one weight, so headings are set in normal case rather than all caps, and `font-size-adjust` keeps them at the Figma's visual size.
+- Instrument Sans for everything else: body text, buttons, labels, small titles and the logo wordmark.
 
-Both load from `@fontsource-variable`, so nothing is fetched from Google at runtime. The font tokens live in `src/app/globals.css`.
+Both load from `@fontsource`, so nothing is fetched from Google at runtime. The font tokens live in `src/app/globals.css`.
 
 ## What works when clicked
 
