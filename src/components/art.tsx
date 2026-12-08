@@ -2,6 +2,9 @@ import { Clapperboard, LayoutGrid, ShoppingBag, Scissors, Palette, Calculator } 
 import type { Category } from "@/lib/data";
 import { PEOPLE, SCENES, px } from "@/lib/photos";
 
+/** "relative" unless the caller already positions the box absolutely. */
+const pos = (className: string) => (/\b(absolute|fixed)\b/.test(className) ? "" : "relative");
+
 /** A cropped photo filling its box. Plain img: Pexels already serves the size we ask for. */
 export function Photo({ id, w, h, alt = "", className = "", position = "center" }: { id: string; w: number; h?: number; alt?: string; className?: string; position?: string }) {
   return (
@@ -39,7 +42,7 @@ export function CourseArt({ category, tone = "sage", icon, compact = false, phot
   const Icon = ICONS[icon ?? (category as string)] ?? Clapperboard;
   if (photo)
     return (
-      <div className={`relative overflow-hidden ${className}`} style={{ background: t.bg }}>
+      <div className={`${pos(className)} overflow-hidden ${className}`} style={{ background: t.bg }}>
         <Photo id={photo} w={compact ? 80 : 400} h={compact ? 80 : 300} />
       </div>
     );
@@ -50,7 +53,7 @@ export function CourseArt({ category, tone = "sage", icon, compact = false, phot
       </div>
     );
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ background: t.bg }} aria-hidden>
+    <div className={`${pos(className)} overflow-hidden ${className}`} style={{ background: t.bg }} aria-hidden>
       <span className="absolute -right-6 -top-10 size-40 rounded-full opacity-70" style={{ background: t.sun }} />
       <svg className="absolute inset-x-0 bottom-0 h-[45%] w-full" viewBox="0 0 300 70" preserveAspectRatio="none">
         <path d="M0 30 C50 8 100 6 150 24 C200 4 250 6 300 22 V70 H0Z" fill={t.hill1} />
@@ -73,7 +76,7 @@ const SHIRTS = ["#1E7A4C", "#FFC531", "#13233A", "#D40046", "#3E9B5F", "#C9901A"
 export function Portrait({ initials, className = "", bg = "#E3EBDD" }: { initials: string; className?: string; bg?: string }) {
   if (PEOPLE[initials])
     return (
-      <div className={`relative overflow-hidden ${className}`} style={{ background: bg }}>
+      <div className={`${pos(className)} overflow-hidden ${className}`} style={{ background: bg }}>
         <Photo id={PEOPLE[initials]} w={240} h={240} position="center 25%" alt={`Portrait of ${initials}`} />
       </div>
     );
@@ -81,7 +84,7 @@ export function Portrait({ initials, className = "", bg = "#E3EBDD" }: { initial
   const skin = SKIN[n % SKIN.length];
   const shirt = SHIRTS[(n >> 1) % SHIRTS.length];
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ background: bg }} role="img" aria-label={`Portrait of ${initials}`}>
+    <div className={`${pos(className)} overflow-hidden ${className}`} style={{ background: bg }} role="img" aria-label={`Portrait of ${initials}`}>
       <svg className="absolute bottom-0 left-1/2 h-[92%] -translate-x-1/2" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet">
         <path d="M14 100 C16 76 32 66 50 66 C68 66 84 76 86 100Z" fill={shirt} />
         <rect x="43" y="52" width="14" height="16" rx="5" fill={skin} />
@@ -96,7 +99,7 @@ export function Portrait({ initials, className = "", bg = "#E3EBDD" }: { initial
 export function Scene({ variant = "dusk", className = "", children }: { variant?: "dusk" | "cafe" | "studio" | "barista"; className?: string; children?: React.ReactNode }) {
   const photo = { dusk: SCENES.kigali, cafe: SCENES.cafe, studio: SCENES.studio, barista: SCENES.barista }[variant];
   return (
-    <div className={`relative overflow-hidden bg-navy ${className}`}>
+    <div className={`${pos(className)} overflow-hidden bg-navy ${className}`}>
       <Photo id={photo} w={1280} h={720} />
       {children}
     </div>
@@ -106,7 +109,7 @@ export function Scene({ variant = "dusk", className = "", children }: { variant?
 /** The illustrated versions, kept as a fallback if a photo cannot be used. */
 export function IllustratedScene({ variant = "dusk", className = "", children }: { variant?: "dusk" | "cafe" | "studio"; className?: string; children?: React.ReactNode }) {
   return (
-    <div className={`relative overflow-hidden ${className}`}>
+    <div className={`${pos(className)} overflow-hidden ${className}`}>
       {variant === "dusk" && (
         <svg className="absolute inset-0 size-full" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden>
           <defs>
@@ -177,7 +180,7 @@ export function ProjectCover({ type, tone, className = "" }: { type: "Video" | "
 /** A page of a document: a heading, a small table and a bar chart. */
 export function DocArt({ className = "", page = 1 }: { className?: string; page?: number }) {
   return (
-    <div className={`relative overflow-hidden bg-[#E3EBDD] ${className}`} aria-hidden>
+    <div className={`${pos(className)} overflow-hidden bg-[#E3EBDD] ${className}`} aria-hidden>
       <div className="absolute inset-x-[14%] bottom-0 top-[12%] rounded-t-md bg-white p-[6%] shadow-sm">
         <div className="h-[6%] w-1/2 rounded-sm bg-navy" />
         <div className="mt-[4%] h-[3%] w-3/4 rounded-sm bg-line-strong" />
