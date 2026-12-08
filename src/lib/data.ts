@@ -1,25 +1,24 @@
 /**
- * Content for the demo, taken from the Figma file and the developer brief.
- * Bracketed values such as "[PRICE]" are the placeholders used in the Figma file.
+ * Sample content for the investor demo. Names, prices and files are realistic stand-ins
+ * written for the demo; swap them for 10 Bitz's real content before launch.
  */
 
 export const DEMO_CONFIG = {
-  price: "[PRICE]",
-  learner: { name: "[Your name]", firstName: "Kanaka", initials: "UM", username: "[username]", role: "Video editor", city: "Kigali, Rwanda", since: "[month year]" },
+  price: "5,000",
+  learner: { name: "Uwase Mutoni", firstName: "Uwase", initials: "UM", username: "uwase.mutoni", role: "Video editor", city: "Kigali, Rwanda", since: "March 2026" },
 };
 
 export type Category = "Digital" | "Creative" | "Business" | "Trades";
 export const CATEGORIES: Category[] = ["Digital", "Creative", "Business", "Trades"];
 
 export type Teacher = { id: string; name: string; initials: string; title: string };
-const TN = { name: "[Teacher name]", initials: "TN", title: "Video editor, Kigali" };
 export const TEACHERS: Record<string, Teacher> = {
-  eric: { id: "eric", ...TN },
-  aline: { id: "aline", ...TN },
-  patrick: { id: "patrick", ...TN },
-  claudine: { id: "claudine", ...TN },
-  divine: { id: "divine", ...TN },
-  jb: { id: "jb", ...TN },
+  eric: { id: "eric", name: "Eric Nshimiyimana", initials: "EN", title: "Video editor, Kigali" },
+  aline: { id: "aline", name: "Aline Uwimana", initials: "AU", title: "Office trainer, Kigali" },
+  patrick: { id: "patrick", name: "Patrick Habimana", initials: "PH", title: "Online seller, Musanze" },
+  claudine: { id: "claudine", name: "Claudine Mukamana", initials: "CM", title: "Tailor, Huye" },
+  divine: { id: "divine", name: "Divine Ishimwe", initials: "DI", title: "Colourist, Kigali" },
+  jb: { id: "jb", name: "Jean-Baptiste Niyonzima", initials: "JN", title: "Business coach, Rubavu" },
 };
 
 export type Lesson = { id: number; title: string; minutes: number };
@@ -179,9 +178,9 @@ export const LESSON_DETAIL = {
     "Learn to find the beat in a music track and place your cuts on it, so your edit feels alive. We'll mark beats on the timeline, cut a short sequence, and fix the cuts that land early or late.",
   bullets: ["Spotting the beat by ear and on the waveform", "Adding markers on the timeline", "Cutting on the beat vs. just before it"],
   files: [
-    { name: "Practice footage", meta: "ZIP, [size]" },
-    { name: "Music track", meta: "WAV, [size]" },
-    { name: "Shortcut cheat sheet", meta: "PDF, [size]" },
+    { name: "Practice footage", meta: "ZIP, 240 MB" },
+    { name: "Music track", meta: "WAV, 8.4 MB" },
+    { name: "Shortcut cheat sheet", meta: "PDF, 1.2 MB" },
   ],
   chapters: [
     { at: 0, label: "Intro" },
@@ -202,11 +201,23 @@ export const QUIZ = [
     q: "Where should your cut land so it feels on the beat?",
     options: ["Exactly on the beat marker", "A frame or two before the beat", "Halfway between two beats", "Wherever the clip happens to end"],
     correct: 1,
-    explain: "[Explanation]",
-    rewatch: "[timestamp]",
+    explain: "The eye needs a moment to register a new shot, so a cut placed a frame or two early feels exactly on the beat.",
+    rewatch: "02:30",
   },
-  { q: "[Question 2]", options: ["[Answer A]", "[Answer B]", "[Answer C]", "[Answer D]"], correct: 0, explain: "[Explanation]", rewatch: "[timestamp]" },
-  { q: "[Question 3]", options: ["[Answer A]", "[Answer B]", "[Answer C]", "[Answer D]"], correct: 0, explain: "[Explanation]", rewatch: "[timestamp]" },
+  {
+    q: "What is the fastest way to find the beats in a track?",
+    options: ["Guess from the song's length", "Tap a marker on each beat while the music plays", "Cut every two seconds", "Only listen with the sound off"],
+    correct: 1,
+    explain: "Tapping a marker on each beat while you listen gives you a map of the music to cut against.",
+    rewatch: "07:00",
+  },
+  {
+    q: "A cut lands half a second late. What do you fix?",
+    options: ["Move the music", "Trim the outgoing clip so the cut moves earlier", "Add a transition to hide it", "Make the clip longer"],
+    correct: 1,
+    explain: "Keep the music where it is and trim the clip, so the cut slides back onto the beat.",
+    rewatch: "10:00",
+  },
 ];
 
 export type FeedbackComment = {
@@ -229,9 +240,9 @@ export const FEEDBACK = {
   totalFrames: 480,
   summary: "Strong start. The shot order works. Fix the timing on the drop and the colour shift, then send version 2.",
   comments: [
-    { id: 1, author: "[Teacher name]", initials: "TN", role: "Teacher", frame: 97, text: "Cut 4 frames earlier so the drop lands on the clap.", resolved: false, x: 56, y: 38 },
-    { id: 2, author: "[Teacher name]", initials: "TN", role: "Teacher", frame: 264, text: "Skin tones lean green here. Pull the tint toward magenta.", resolved: false, x: 38, y: 46 },
-    { id: 3, author: "[Classmate]", initials: "CM", role: "Classmate", frame: 384, text: "Love this transition! Maybe hold the logo a bit longer.", resolved: true, x: 64, y: 58 },
+    { id: 1, author: "Eric Nshimiyimana", initials: "EN", role: "Teacher", frame: 97, text: "Cut 4 frames earlier so the drop lands on the clap.", resolved: false, x: 56, y: 38 },
+    { id: 2, author: "Eric Nshimiyimana", initials: "EN", role: "Teacher", frame: 264, text: "Skin tones lean green here. Pull the tint toward magenta.", resolved: false, x: 38, y: 46 },
+    { id: 3, author: "Grace Iradukunda", initials: "GI", role: "Classmate", frame: 384, text: "Love this transition! Maybe hold the logo a bit longer.", resolved: true, x: 64, y: 58 },
   ] as FeedbackComment[],
 };
 
@@ -276,8 +287,8 @@ export const PROJECTS: Project[] = [
     category: "Video editing",
     tags: ["Cutting to music", "Colour"],
     madeIn: "Edit your first video, task 2",
-    views: "[00]",
-    appreciations: "[00]",
+    views: "412",
+    appreciations: "58",
     blocks: [
       { id: "b1", kind: "video", name: "final-cut-v2.mp4", tone: "navy" },
       { id: "b2", kind: "text", text: "A 20-second intro for a small café in Kigali, cut to the beat of the music. Version two fixed the timing on the drop and warmed up the skin tones." },
@@ -287,19 +298,50 @@ export const PROJECTS: Project[] = [
       { id: "b6", kind: "video", name: "behind-the-scenes.mov", tone: "navy" },
     ],
   },
-  { slug: "cafe-opening-poster", title: "Café opening poster", type: "Image", status: "Published", tone: "yellow", category: "[Category]", tags: [], views: "[00]", appreciations: "[00]", blocks: [{ id: "c1", kind: "image", name: "[Image]", tone: "yellow" }, { id: "c2", kind: "image", name: "[Image]", tone: "sage" }] },
-  { slug: "shop-sales-tracker", title: "Shop sales tracker", type: "PDF", status: "Published", tone: "sage", category: "[Category]", tags: [], views: "[00]", appreciations: "[00]", blocks: [1, 2, 3].map((n) => ({ id: `d${n}`, kind: "pdf" as const, name: "[PDF]", pages: 1 })) },
+  {
+    slug: "cafe-opening-poster",
+    title: "Café opening poster",
+    type: "Image",
+    status: "Published",
+    tone: "yellow",
+    category: "Graphic design",
+    tags: ["Canva", "Print"],
+    madeIn: "Excel and Canva for the office, task 4",
+    views: "236",
+    appreciations: "31",
+    blocks: [
+      { id: "c1", kind: "image", name: "poster-a3.png", tone: "yellow" },
+      { id: "c0", kind: "text", text: "An A3 poster for the café's opening weekend, made in Canva. The brief asked for something you can read from across the street." },
+      { id: "c2", kind: "image", name: "poster-on-the-wall.jpg", tone: "sage" },
+    ],
+  },
+  {
+    slug: "shop-sales-tracker",
+    title: "Shop sales tracker",
+    type: "PDF",
+    status: "Published",
+    tone: "sage",
+    category: "Spreadsheets",
+    tags: ["Excel", "Formulas"],
+    madeIn: "Excel and Canva for the office, task 6",
+    views: "189",
+    appreciations: "22",
+    blocks: [
+      { id: "d0", kind: "text", text: "A monthly sales tracker for a phone accessories shop in Nyabugogo: daily sales, stock that is running low, and a chart the owner can read at a glance." },
+      { id: "d1", kind: "pdf", name: "sales-tracker.pdf", pages: 2 },
+    ],
+  },
   {
     slug: "instagram-product-post",
     title: "Instagram product post",
     type: "Images",
     status: "Draft",
     tone: "pale",
-    category: "[Category]",
-    tags: [],
-    views: "[00]",
-    appreciations: "[00]",
-    blocks: [1, 2, 3, 4].map((n) => ({ id: `e${n}`, kind: "image" as const, name: "[Image]", tone: "pale" as const })),
+    category: "Social media",
+    tags: ["Instagram", "Product photos"],
+    views: "0",
+    appreciations: "0",
+    blocks: [1, 2, 3, 4].map((n) => ({ id: `e${n}`, kind: "image" as const, name: `basket-${n}.jpg`, tone: "pale" as const })),
   },
 ];
 

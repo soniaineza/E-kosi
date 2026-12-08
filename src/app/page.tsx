@@ -4,9 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Camera, PlayCircle, MessageCircle } from "lucide-react";
 import { PublicNav } from "@/components/nav";
-import { Media } from "@/components/media";
+import { CourseArt, Photo, Portrait, Scene } from "@/components/art";
+import { COURSE_PHOTOS, SCENES } from "@/lib/photos";
 import { t } from "@/lib/i18n";
-import { CATEGORIES, DEMO_CONFIG, type Category } from "@/lib/data";
+import { CATEGORIES, DEMO_CONFIG, TEACHERS, courseBySlug, type Category } from "@/lib/data";
+
+const CAT_TONE = { Digital: "navy", Creative: "yellow", Business: "green", Trades: "sage" } as const;
 
 const LAUNCH_PATHS = [
   { cat: "Digital" as Category, title: "Excel & Canva for the office", slug: "excel-and-canva" },
@@ -48,7 +51,7 @@ export default function Landing() {
             <div className="mt-8 grid grid-cols-3 gap-2 sm:flex sm:gap-4">
               {HERO_CARDS.map((c) => (
                 <Link key={c.slug} href={`/learn/${c.slug}`} className="group flex h-[175px] flex-col overflow-hidden rounded-[18px] border-2 border-green bg-navy sm:w-[154px]">
-                  <Media tone="sage" label="Teacher photo" className="h-[120px] shrink-0" />
+                  <Portrait initials={TEACHERS[courseBySlug(c.slug)!.teacher].initials} className="h-[120px] shrink-0" />
                   <div className="flex flex-1 items-center justify-between gap-1.5 px-2.5 sm:gap-2 sm:px-3">
                     <span className="text-[11px] font-semibold leading-[1.3] text-white sm:text-[12px]">{c.label}</span>
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-yellow text-navy transition-transform group-hover:translate-x-0.5">
@@ -66,8 +69,8 @@ export default function Landing() {
           {/* Hero art: the sun rising over the hills, with the photo card */}
           <div className="relative hidden h-[520px] lg:block">
             <div className="absolute left-[65px] top-10 size-[420px] rounded-full" style={{ background: SUN }} />
-            <div className="absolute left-[160px] top-[70px] flex h-[330px] w-[230px] items-center justify-center rounded-[28px] border-[3px] border-yellow bg-white p-5">
-              <p className="text-center text-[13px] text-ink-muted">[Hero photo: a young Rwandan learner with a laptop or phone]</p>
+            <div className="absolute left-[160px] top-[70px] h-[330px] w-[230px] overflow-hidden rounded-[28px] border-[3px] border-yellow bg-white">
+              <Photo id={SCENES.hero} w={230} h={330} alt="A young woman learning on her phone" position="center 30%" />
             </div>
             <svg className="absolute left-0 top-[330px]" width="550" height="190" viewBox="0 0 550 190" aria-hidden>
               <path d="M0 78 C55 22 125 18 185 66 C240 20 315 18 372 64 C425 24 495 24 550 66 V190 H0Z" fill="#1E7A4C" />
@@ -91,10 +94,10 @@ export default function Landing() {
       {/* Numbers */}
       <section className="mx-auto grid max-w-[1304px] grid-cols-2 gap-6 px-5 py-12 md:px-8 lg:grid-cols-4">
         {[
-          ["[00K]", "active", "learners"],
-          ["[00]", "approved", "teachers"],
-          ["4", "learning paths", "at launch"],
-          ["[000]", "projects", "reviewed"],
+          ["6", "courses", "at launch"],
+          ["6", "approved", "teachers"],
+          ["4", "learning paths", "to start with"],
+          ["2", "languages:", "Kinyarwanda, English"],
         ].map(([n, a, b]) => (
           <div key={a} className="flex items-center gap-3">
             <span className="font-display text-[30px] leading-none text-navy sm:text-[36px]">
@@ -129,10 +132,9 @@ export default function Landing() {
 
           <div className="flex min-w-0 justify-center py-5 feedback-art">
             <div className="relative h-[235px] w-[254px] -rotate-6 rounded-2xl bg-[#f4f7f1] p-3" style={{ filter: "drop-shadow(0 24px 24px rgba(19,35,58,0.15))" }}>
-              <div className="relative flex h-[150px] items-center justify-center rounded-[10px] bg-yellow text-[12px] text-yellow-ink">
-                [Student video frame]
+              <Scene variant="cafe" className="h-[150px] rounded-[10px]">
                 <span className="absolute left-[142px] top-[42px] flex size-[22px] items-center justify-center rounded-full bg-mist text-[11px] font-bold text-green">1</span>
-              </div>
+              </Scene>
               <div className="relative mt-2.5 h-1.5 rounded-[3px] bg-[#d5ded0]">
                 <span className="absolute left-[87px] top-[-4px] h-3.5 w-1 rounded-[2px] bg-green" />
               </div>
@@ -160,7 +162,7 @@ export default function Landing() {
         <div className="mt-11 grid gap-[18px] text-left sm:grid-cols-2 lg:grid-cols-4">
           {shown.map((p) => (
             <Link key={p.slug} href={`/learn/${p.slug}`} className={`pop-in rounded-[14px] border bg-white p-3 transition-colors hover:border-green ${p.cat === "Creative" ? "border-green" : "border-line-strong"}`}>
-              <Media tone="yellow" label="Lesson still" className="h-[150px] rounded-[10px]" />
+              <CourseArt category={p.cat} tone={CAT_TONE[p.cat]} photo={COURSE_PHOTOS[p.slug]} className="h-[150px] rounded-[10px]" />
               <div className="pt-3 text-[12px] font-semibold text-green">{p.cat}</div>
               <div className="pt-1 font-semibold text-[15px] text-navy">{p.title}</div>
             </Link>

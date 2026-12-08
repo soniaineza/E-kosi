@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Eye, Heart, Check, ExternalLink } from "lucide-react";
 import { AppNav } from "@/components/nav";
-import { Avatar, Media } from "@/components/media";
+import { ProjectCover, Portrait } from "@/components/art";
 import { BlockView } from "@/components/blocks";
 import { Cat } from "@/components/brand";
 import { DEMO_CONFIG, PROJECTS, projectBySlug } from "@/lib/data";
@@ -54,7 +54,7 @@ export function ProjectView({ slug }: { slug: string }) {
         </h1>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link href="/profile" className="flex items-center gap-2.5">
-            <Avatar initials={me.initials} size={40} />
+            <Portrait initials={me.initials} className="size-10 rounded-full" />
             <div>
               <div className="text-[14px] font-semibold text-navy">{me.name}</div>
               <div className="text-[12px] text-ink-muted">{me.role}, Kigali</div>
@@ -102,7 +102,7 @@ export function ProjectView({ slug }: { slug: string }) {
             <Heart size={34} fill="currentColor" />
           </button>
           <div className="text-[15px] font-semibold text-navy">{liked ? "You appreciated this project" : "Appreciate this project"}</div>
-          <div className="text-[13px] text-ink-muted">Published [date]. Comments are {project.allowComments === false ? "off" : "open"}</div>
+          <div className="text-[13px] text-ink-muted">Published 12 November 2026. Comments are {project.allowComments === false ? "off" : "open"}</div>
         </div>
 
         <div>
@@ -115,9 +115,8 @@ export function ProjectView({ slug }: { slug: string }) {
         <div className="mt-3.5 grid grid-cols-2 gap-3.5 sm:grid-cols-3">
           {more.map((p) => (
             <Link key={p.slug} href={`/projects/${p.slug}`} className="group overflow-hidden rounded-xl">
-              <Media tone={p.tone === "yellow" ? "yellow" : "sage"} className="aspect-[16/10] rounded-xl transition-transform group-hover:scale-[1.02]">
-                <span className="absolute inset-0 flex items-center justify-center text-[12px]">{p.title}</span>
-              </Media>
+              <ProjectCover type={p.type} tone={p.tone} className="aspect-[16/10] rounded-xl transition-transform group-hover:scale-[1.02]" />
+              <div className="pt-2 text-[14px] font-semibold text-navy group-hover:text-green">{p.title}</div>
             </Link>
           ))}
         </div>

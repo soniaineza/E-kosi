@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { LayoutGrid, ExternalLink, Check, Star, MessageSquare, Zap, MessageCircle, Camera, Mail, ArrowRight } from "lucide-react";
 import { AppNav } from "@/components/nav";
+import { Photo, Portrait } from "@/components/art";
+import { SCENES } from "@/lib/photos";
 import { activityGrid, DEMO_CONFIG } from "@/lib/data";
 
 const LEVELS = ["#ebefe6", "#c6e3b8", "#8cc67a", "#3e9b5f", "#155c39"];
@@ -35,16 +37,13 @@ export default function Profile() {
         {/* Cover + header */}
         <div className="overflow-hidden rounded-[20px] border border-line-strong bg-white">
           <div className="relative h-[170px] overflow-hidden" style={{ background: COVER }}>
-            <svg className="absolute bottom-0 left-0 h-[90px] w-full" viewBox="0 0 1278 90" preserveAspectRatio="none" aria-hidden>
-              <path d="M0 40 C180 10 380 6 560 30 C760 0 980 4 1278 26 V90 H0Z" fill="#1E7A4C" />
-              <path d="M0 68 C240 52 480 50 700 62 C900 50 1100 52 1278 60 V90 H0Z" fill="#155C39" />
-            </svg>
+            <Photo id={SCENES.kigali} w={1280} h={170} alt="The hills of Kigali" position="center 60%" />
             <button className="absolute right-3.5 top-3.5 h-9 rounded-lg bg-white/90 px-3.5 text-[13px] font-medium text-navy transition-colors hover:bg-white">Change cover</button>
           </div>
           <div className="flex flex-col gap-4 px-7 pb-[26px] md:flex-row md:items-end md:justify-between">
             <div className="flex flex-col gap-5 md:flex-row md:items-end">
               <div className="relative h-[72px] w-32 shrink-0">
-                <div className="absolute -top-14 left-0 flex size-32 items-center justify-center rounded-full border-[5px] border-white bg-sage text-[12px] text-ink-muted">[Photo]</div>
+                <Portrait initials={me.initials} className="absolute -top-14 left-0 size-32 rounded-full border-[5px] border-white" />
               </div>
               <div className="pb-1">
                 <h1 className="font-display text-[26px] leading-[1.2] text-navy md:text-[28px]">
@@ -74,7 +73,7 @@ export default function Profile() {
           <aside className="flex min-w-0 flex-col gap-4">
             <div className={CARD}>
               <h2 className="text-[15px] font-semibold text-navy">About</h2>
-              <p className="pt-2 text-[14px] leading-[1.6] text-navy-soft">[A short bio: what you make, what you&apos;re learning, and the kind of work you want.]</p>
+              <p className="pt-2 text-[14px] leading-[1.6] text-navy-soft">I edit short videos for cafés, shops and events in Kigali. Right now I&apos;m learning colour grading, and I&apos;m looking for small businesses that need social media content every month.</p>
             </div>
             <div className={CARD}>
               <h2 className="text-[15px] font-semibold text-navy">Skills from finished paths</h2>

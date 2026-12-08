@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { Play, Check, Upload } from "lucide-react";
 import { AppNav } from "@/components/nav";
-import { Media, Progress } from "@/components/media";
+import { Progress } from "@/components/media";
+import { CourseArt, Scene } from "@/components/art";
+import { COURSE_PHOTOS } from "@/lib/photos";
+import { courseIcon, courseTone } from "@/components/course-card";
 import { t } from "@/lib/i18n";
 import { courseBySlug, COURSES, DEMO_CONFIG, lessonCount } from "@/lib/data";
 
@@ -29,15 +32,15 @@ export default function MyCourses() {
         {/* Resume card */}
         <div className="grid overflow-hidden rounded-[20px] border border-line-strong bg-white md:grid-cols-2">
           <Link href={`/learn/${video.slug}`} className="group relative block">
-            <div className="relative flex h-full min-h-[240px] items-center justify-center bg-navy">
-              <span className="absolute left-4 top-3.5 text-[12px] text-[#9fb5a8]">[Lesson thumbnail]</span>
-              <span className="flex size-16 items-center justify-center rounded-full bg-yellow text-navy transition-transform group-hover:scale-105">
+            <Scene variant="studio" className="flex h-full min-h-[240px] items-center justify-center">
+              <span className="absolute left-4 top-3.5 rounded-md bg-black/40 px-2 py-0.5 text-[12px] text-white">3. Cutting on the beat</span>
+              <span className="relative flex size-16 items-center justify-center rounded-full bg-yellow text-navy transition-transform group-hover:scale-105">
                 <Play size={24} fill="currentColor" />
               </span>
               <span className="absolute bottom-0 left-0 h-1.5 w-full bg-[#2e3f37]">
                 <span className="block h-full bg-yellow" style={{ width: "34%" }} />
               </span>
-            </div>
+            </Scene>
           </Link>
           <div className="flex flex-col justify-center gap-2.5 p-7">
             <div className="eyebrow">Continue the creative path</div>
@@ -75,12 +78,12 @@ export default function MyCourses() {
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {list.map((c, i) => {
+              {list.map((c) => {
                 const n = lessonCount(c);
                 const pct = Math.round((c.progress / n) * 100);
                 return (
                   <Link key={c.slug} href={`/learn/${c.slug}`} className="pop-in overflow-hidden rounded-2xl border border-line-strong bg-white transition-colors hover:border-green">
-                    <Media tone={i === 0 ? "yellow" : "sage"} label="Course image" className="h-[130px]" />
+                    <CourseArt category={c.category} icon={courseIcon(c.slug)} tone={courseTone(c)} photo={COURSE_PHOTOS[c.slug]} className="h-[130px]" />
                     <div className="flex flex-col gap-1.5 px-4 pb-4 pt-3.5">
                       <div className="eyebrow">{c.category}</div>
                       <div className="text-[15px] font-semibold leading-[1.35] text-navy">{c.title}</div>
@@ -102,7 +105,7 @@ export default function MyCourses() {
                 const course = c as (typeof COURSES)[number];
                 return (
                   <Link key={course.slug} href={`/learn/${course.slug}`} className="flex items-center gap-3.5 rounded-[14px] border border-line-strong bg-white p-3 transition-colors hover:border-green">
-                    <span className="size-16 shrink-0 rounded-[10px] bg-sage" />
+                    <CourseArt category={course.category} icon={courseIcon(course.slug)} tone={courseTone(course)} photo={COURSE_PHOTOS[course.slug]} compact className="size-16 shrink-0 rounded-[10px]" />
                     <div className="flex flex-col gap-0.5">
                       <div className="eyebrow">{course.category}</div>
                       <div className="text-[14px] font-semibold text-navy">{course.title}</div>
@@ -131,7 +134,7 @@ export default function MyCourses() {
                 <span className="rounded-full bg-yellow-soft px-2.5 py-[3px] text-[12px] font-semibold text-yellow-ink">2 new</span>
               </div>
               <div className="flex items-center gap-3 pt-3">
-                <span className="h-10 w-14 shrink-0 rounded-md bg-navy" />
+                <Scene variant="cafe" className="h-10 w-14 shrink-0 rounded-md" />
                 <div>
                   <div className="text-[13px] font-semibold text-navy">Your intro edit, task 2</div>
                   <div className="text-[12px] text-ink-muted">3 comments, 2 to fix</div>
@@ -146,8 +149,8 @@ export default function MyCourses() {
               </div>
               <div className="pt-2">
                 {[
-                  ["3. Cutting on the beat", "Edit your first video, [size]"],
-                  ["7. Pivot tables", "Excel and Canva, [size]"],
+                  ["3. Cutting on the beat", "Edit your first video, 96 MB"],
+                  ["7. Pivot tables", "Excel and Canva, 74 MB"],
                 ].map(([a, b], k) => (
                   <div key={a} className={`flex items-center justify-between py-2.5 ${k === 0 ? "border-b border-[#eef2ea]" : ""}`}>
                     <div>
@@ -162,7 +165,7 @@ export default function MyCourses() {
 
             <div className="rounded-2xl border border-line-strong bg-white p-[18px]">
               <div className="text-[15px] font-semibold text-navy">Monthly plan</div>
-              <div className="pt-1 text-[13px] text-ink-muted">Every course included. Renews [date]</div>
+              <div className="pt-1 text-[13px] text-ink-muted">Every course included, {DEMO_CONFIG.price} RWF. Renews 8 January 2027</div>
               <a href="#" className="mt-2.5 inline-block text-[13px] font-medium text-green hover:underline">Manage plan</a>
             </div>
           </aside>

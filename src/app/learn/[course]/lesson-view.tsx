@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Play, Pause, Download, Maximize, Check, ArrowRight, Upload } from "lucide-react";
 import { AppNav } from "@/components/nav";
-import { Avatar, Media, Progress } from "@/components/media";
+import { Avatar, Progress } from "@/components/media";
+import { Scene } from "@/components/art";
 import { LoadingCat } from "@/components/loading-cat";
 import { courseBySlug, fmtTime, LESSON_DETAIL, TEACHERS } from "@/lib/data";
 import { SurpriseQuiz } from "./quiz";
@@ -79,7 +80,7 @@ export function LessonView({ slug }: { slug: string }) {
       <div className="bg-player">
         <div ref={playerRef} className="mx-auto max-w-[1280px] bg-player">
           <div className="relative aspect-video w-full cursor-pointer select-none overflow-hidden bg-navy" onClick={() => !quizOpen && setPlaying(!isPlaying)}>
-            <Media tone="navy" label="Lesson video" corner className="absolute inset-0" />
+            <Scene variant="studio" className="absolute inset-0" />
             {!isPlaying && !quizOpen && (
               <span className="absolute inset-0 flex items-center justify-center">
                 <span className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-yellow text-navy shadow-2xl transition hover:scale-110">
@@ -89,7 +90,7 @@ export function LessonView({ slug }: { slug: string }) {
             )}
             {cc !== "off" && (
               <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-md bg-black/70 px-2.5 py-1 text-center text-[11px] text-white sm:bottom-6 sm:text-[14px]">
-                {cc === "rw" ? "[Kinyarwanda subtitle line]" : "[English subtitle line]"}
+                {cc === "rw" ? "Shyira aho ukatira ku njyana y\u2019indirimbo." : "Put your cut on the beat of the song."}
               </span>
             )}
             {quizOpen && (
@@ -225,10 +226,10 @@ export function LessonView({ slug }: { slug: string }) {
             {tab === "overview" && (
               <div className="grid items-start gap-5 md:grid-cols-[557fr_391fr]">
                 <div>
-                  <p className="text-[15px] leading-[1.7] text-navy-soft">{isDesigned ? LESSON_DETAIL.overview : "[Lesson description]"}</p>
+                  <p className="text-[15px] leading-[1.7] text-navy-soft">{isDesigned ? LESSON_DETAIL.overview : `${teacher.name} walks you through ${lesson.title.toLowerCase()}, step by step, with a short task at the end so you can practise it straight away.`}</p>
                   <h3 className="pt-[18px] text-[14px] font-semibold text-navy">In this lesson</h3>
                   <ul className="list-disc pl-5 pt-2 text-[14px] leading-[1.9] text-navy-soft marker:text-navy-soft">
-                    {(isDesigned ? LESSON_DETAIL.bullets : ["[Point 1]", "[Point 2]", "[Point 3]"]).map((b) => (
+                    {(isDesigned ? LESSON_DETAIL.bullets : [`What ${lesson.title.toLowerCase()} means in practice`, "A worked example you can follow along with", "Common mistakes and how to fix them"]).map((b) => (
                       <li key={b}>{b}</li>
                     ))}
                   </ul>
@@ -238,7 +239,7 @@ export function LessonView({ slug }: { slug: string }) {
             )}
             {tab === "resources" && <FilesCard />}
             {tab === "notes" && <Notes time={time} />}
-            {tab === "questions" && <div className="card p-5 text-[13px] text-ink-muted">[Questions from learners and answers from the teacher]</div>}
+            {tab === "questions" && <Questions teacher={teacher.name} />}
           </div>
 
           <TaskCard designed={isDesigned} />
@@ -284,6 +285,31 @@ export function LessonView({ slug }: { slug: string }) {
           </div>
         </aside>
       </main>
+    </div>
+  );
+}
+
+const QUESTIONS = [
+  { who: "Grace Iradukunda", initials: "GI", at: "03:12", q: "My timeline has no waveform. How do I turn it on?", a: "Right-click the audio track and choose Show waveform. In CapCut it is on by default, just zoom in." },
+  { who: "Jean Paul Mugisha", initials: "JM", at: "06:40", q: "Can I place markers on my phone, or only on a laptop?", a: "Both work. On the phone, tap the marker button under the timeline while the music plays." },
+];
+
+function Questions({ teacher }: { teacher: string }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {QUESTIONS.map((x) => (
+        <div key={x.q} className="rounded-[14px] border border-line-strong bg-white p-4">
+          <div className="flex items-center gap-2.5">
+            <Avatar initials={x.initials} size={30} tone="yellow" />
+            <span className="text-[13px] font-semibold text-navy">{x.who}</span>
+            <span className="rounded-md bg-[#eef4e8] px-2 py-0.5 text-[11px] font-semibold text-navy">at {x.at}</span>
+          </div>
+          <p className="pt-2 text-[14px] text-navy">{x.q}</p>
+          <div className="mt-3 rounded-lg bg-mist p-3 text-[13px] leading-[1.55] text-navy-soft">
+            <span className="font-semibold text-green">{teacher}:</span> {x.a}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
@@ -362,8 +388,8 @@ function TaskCard({ designed }: { designed: boolean }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="max-w-[752px] flex-1">
           <div className="eyebrow">Your task</div>
-          <h3 className="pt-1.5 text-[18px] font-semibold text-navy">{designed ? LESSON_DETAIL.task.title : "[Task title]"}</h3>
-          <p className="pt-1.5 text-[14px] leading-[1.6] text-navy-soft">{designed ? LESSON_DETAIL.task.body : "[Task description]"}</p>
+          <h3 className="pt-1.5 text-[18px] font-semibold text-navy">{designed ? LESSON_DETAIL.task.title : "Practise what you just learned"}</h3>
+          <p className="pt-1.5 text-[14px] leading-[1.6] text-navy-soft">{designed ? LESSON_DETAIL.task.body : "Make a short piece using this lesson, upload it, and your teacher will comment on exactly what to improve."}</p>
         </div>
         {stage === "idle" && (
           <>

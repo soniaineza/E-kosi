@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Play, Pause, ChevronLeft, ChevronRight, Upload, Check, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
 import { AppNav } from "@/components/nav";
+import { Scene } from "@/components/art";
 import { Avatar, Progress } from "@/components/media";
 import { DEMO_CONFIG, FEEDBACK, FPS, frameToTime, type FeedbackComment } from "@/lib/data";
 
@@ -132,8 +133,9 @@ export default function FeedbackPage() {
         <div className="grid items-start gap-6 lg:grid-cols-[914fr_342fr]">
           <div className="flex flex-col gap-4">
             <div className="overflow-hidden rounded-2xl bg-player">
-              <div className="relative aspect-video w-full cursor-crosshair select-none bg-navy" onClick={pinAt}>
-                <span className="absolute left-4 top-3.5 text-[12px] text-[#9fb5a8]">[Student&apos;s edit, {isPlaying ? "playing" : `paused at ${frameToTime(frame)}`}]</span>
+              <div className="relative aspect-video w-full cursor-crosshair select-none overflow-hidden" onClick={pinAt}>
+                <Scene variant="cafe" className="absolute inset-0" />
+                <span className="absolute left-4 top-3.5 rounded-md bg-black/40 px-2 py-0.5 text-[12px] text-white">Uwase&apos;s edit, {isPlaying ? "playing" : `paused at ${frameToTime(frame)}`}</span>
                 {!isPlaying &&
                   onFrame.map((c) => (
                     <button
@@ -307,13 +309,13 @@ export default function FeedbackPage() {
                   <div className="pop-in">
                     <CheckCircle2 size={36} className="mx-auto text-green" />
                     <p className="mt-3 font-semibold text-navy">Approved</p>
-                    <p className="mt-1">[Teacher&apos;s summary]</p>
+                    <p className="mt-1">Timing and colour are fixed. This is ready for your portfolio.</p>
                     <Link href="/projects/new?from=task" className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-green px-[18px] text-[14px] font-semibold text-white">
                       Add to my portfolio <ArrowRight size={14} />
                     </Link>
                   </div>
                 ) : (
-                  <p>[Teacher name] is reviewing version 2</p>
+                  <p>Eric Nshimiyimana is reviewing version 2</p>
                 )}
               </div>
             )}

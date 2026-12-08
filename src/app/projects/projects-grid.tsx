@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChevronLeft, Plus } from "lucide-react";
 import { AppNav } from "@/components/nav";
-import { Media } from "@/components/media";
+import { ProjectCover } from "@/components/art";
 import { PROJECTS } from "@/lib/data";
 import { useNewProject } from "@/lib/new-project";
 import { useQueryFlag } from "@/lib/store";
@@ -63,7 +63,7 @@ export function ProjectsGrid() {
             </Link>
             {list.map((p) => (
               <Link key={p.slug} href={`/projects/${p.slug}`} className="pop-in overflow-hidden rounded-2xl border border-line-strong bg-white transition-colors hover:border-green">
-                <Media tone={p.tone} label="Cover" className="aspect-[4/3]" />
+                <ProjectCover type={p.type} tone={p.tone} className="aspect-[4/3]" />
                 <div className="flex flex-col items-start gap-1 px-3.5 pb-3.5 pt-3">
                   <div className="text-[15px] font-semibold text-navy">{p.title}</div>
                   <div className="text-[12px] text-ink-muted">
