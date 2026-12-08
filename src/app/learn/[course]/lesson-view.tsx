@@ -64,20 +64,21 @@ export function LessonView({ slug }: { slug: string }) {
   if (loading) return <LoadingCat />;
 
   return (
-    <div className="min-h-screen bg-mist pb-24">
+    <div className="min-h-screen bg-mist">
       <AppNav
+        wide
         crumbs={[{ label: "My courses", href: "/my-courses" }, { label: course.title, href: `/learn/${slug}` }, { label: lesson.title }]}
         right={
-          <button className="btn btn-ghost hidden py-2 text-[13px] sm:inline-flex">
-            <Download size={15} /> Download course
+          <button className="hidden h-[42px] items-center gap-1.5 rounded-lg border border-line-strong px-3.5 text-[13px] font-medium text-navy transition-colors hover:bg-mist sm:inline-flex">
+            <Download size={16} /> Download course
           </button>
         }
       />
 
       {/* Theatre player */}
       <div className="bg-player">
-        <div ref={playerRef} className="mx-auto max-w-[1300px] bg-player">
-          <div className="relative aspect-video max-h-[72vh] w-full cursor-pointer select-none overflow-hidden bg-navy" onClick={() => !quizOpen && setPlaying(!isPlaying)}>
+        <div ref={playerRef} className="mx-auto max-w-[1280px] bg-player">
+          <div className="relative aspect-video w-full cursor-pointer select-none overflow-hidden bg-navy" onClick={() => !quizOpen && setPlaying(!isPlaying)}>
             <Media tone="navy" label="Lesson video" corner className="absolute inset-0" />
             {!isPlaying && !quizOpen && (
               <span className="absolute inset-0 flex items-center justify-center">
@@ -131,7 +132,7 @@ export function LessonView({ slug }: { slug: string }) {
               </span>
               <div className="ml-auto flex items-center gap-2">
                 <button onClick={() => setCc((c) => (c === "rw" ? "en" : c === "en" ? "off" : "rw"))} className="rounded-md border border-white/30 px-2.5 py-1">
-                  CC · {cc === "rw" ? "Kinyarwanda" : cc === "en" ? "English" : "Off"}
+                  CC: {cc === "rw" ? "Kinyarwanda" : cc === "en" ? "English" : "Off"}
                 </button>
                 <button onClick={() => setSpeed((s) => (s === 1 ? 1.25 : s === 1.25 ? 1.5 : s === 1.5 ? 2 : s === 2 ? 0.75 : 1))} className="w-11 rounded-md border border-white/30 py-1">
                   {speed}×
@@ -169,24 +170,26 @@ export function LessonView({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <main className="mx-auto grid max-w-[1300px] gap-6 px-4 py-7 md:px-6 lg:grid-cols-[1fr_340px]">
+      <main className="mx-auto grid max-w-[1456px] items-start gap-6 px-4 pb-12 pt-6 md:px-7 lg:grid-cols-[1fr_358px]">
         <div>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div className="text-[12px] font-semibold text-green">
+              <div className="text-[13px] font-semibold text-green">
                 Lesson {current} of {total}
               </div>
-              <h1 className="mt-1 font-display text-[26px] text-navy md:text-[30px]">{lesson.title}</h1>
-              <div className="mt-3 flex items-center gap-2.5">
-                <Avatar initials={teacher.initials} size={34} />
+              <h1 className="pt-1 font-display text-[26px] leading-[1.15] text-navy md:text-[30px]" style={{ fontWeight: 900 }}>
+                {lesson.title}
+              </h1>
+              <div className="flex items-center gap-2.5 pt-3">
+                <Avatar initials={teacher.initials} size={36} />
                 <div>
-                  <div className="text-[13px] font-semibold">{teacher.name}</div>
-                  <div className="text-[11px] text-ink-muted">{teacher.title}</div>
+                  <div className="text-[14px] font-semibold text-navy">{teacher.name}</div>
+                  <div className="text-[12px] text-ink-muted">{teacher.title}</div>
                 </div>
               </div>
             </div>
-            <div className="flex gap-2">
-              <button onClick={() => setDone((d) => new Set(d).add(current))} className={`btn btn-ghost ${done.has(current) ? "text-green" : ""}`}>
+            <div className="flex gap-2.5">
+              <button onClick={() => setDone((d) => new Set(d).add(current))} className={`inline-flex h-11 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-[18px] text-[14px] font-medium transition-colors hover:bg-mist ${done.has(current) ? "text-green" : "text-navy"}`}>
                 {done.has(current) ? <Check size={15} /> : null} Mark complete
               </button>
               {current < total && (
@@ -195,7 +198,7 @@ export function LessonView({ slug }: { slug: string }) {
                     setDone((d) => new Set(d).add(current));
                     goTo(current + 1);
                   }}
-                  className="btn btn-yellow"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-yellow px-[18px] text-[14px] font-semibold text-navy transition-colors hover:bg-[#ffd257]"
                 >
                   Next lesson <ArrowRight size={15} />
                 </button>
@@ -203,7 +206,7 @@ export function LessonView({ slug }: { slug: string }) {
             </div>
           </div>
 
-          <div className="mt-6 flex gap-6 overflow-x-auto border-b border-line text-[13px] no-scrollbar">
+          <div className="mt-5 flex gap-1 overflow-x-auto border-b border-line-strong text-[14px] no-scrollbar" role="tablist" aria-label="Lesson sections">
             {(
               [
                 ["overview", "Overview"],
@@ -212,7 +215,7 @@ export function LessonView({ slug }: { slug: string }) {
                 ["questions", "Questions (12)"],
               ] as const
             ).map(([k, label]) => (
-              <button key={k} onClick={() => setTab(k)} className={`-mb-px shrink-0 border-b-2 pb-3 ${tab === k ? "border-green font-semibold text-navy" : "border-transparent text-ink-muted"}`}>
+              <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`-mb-px flex h-11 shrink-0 items-center border-b-[3px] px-4 ${tab === k ? "border-green font-semibold text-navy" : "border-transparent text-ink-muted hover:text-navy"}`}>
                 {label}
               </button>
             ))}
@@ -220,15 +223,13 @@ export function LessonView({ slug }: { slug: string }) {
 
           <div className="mt-5">
             {tab === "overview" && (
-              <div className="grid gap-6 md:grid-cols-[1fr_300px]">
+              <div className="grid items-start gap-5 md:grid-cols-[557fr_391fr]">
                 <div>
-                  <p className="text-[14px] leading-relaxed text-navy-soft">{isDesigned ? LESSON_DETAIL.overview : "[Lesson description]"}</p>
-                  <h3 className="mt-5 text-[14px] font-semibold">In this lesson</h3>
-                  <ul className="mt-2 space-y-1.5 text-[13px] text-navy-soft">
+                  <p className="text-[15px] leading-[1.7] text-navy-soft">{isDesigned ? LESSON_DETAIL.overview : "[Lesson description]"}</p>
+                  <h3 className="pt-[18px] text-[14px] font-semibold text-navy">In this lesson</h3>
+                  <ul className="list-disc pl-5 pt-2 text-[14px] leading-[1.9] text-navy-soft marker:text-navy-soft">
                     {(isDesigned ? LESSON_DETAIL.bullets : ["[Point 1]", "[Point 2]", "[Point 3]"]).map((b) => (
-                      <li key={b} className="flex gap-2">
-                        <span className="text-green">•</span> {b}
-                      </li>
+                      <li key={b}>{b}</li>
                     ))}
                   </ul>
                 </div>
@@ -244,19 +245,21 @@ export function LessonView({ slug }: { slug: string }) {
         </div>
 
         {/* Outline: quizzes are never listed */}
-        <aside id="outline" className="h-fit scroll-mt-24 rounded-2xl border border-line bg-white p-5 lg:sticky lg:top-20">
-          <div className="eyebrow">{course.category} path</div>
-          <div className="mt-1 font-display text-[16px] text-navy">{course.title}</div>
-          <div className="mt-3 flex items-center gap-3">
-            <Progress value={(done.size / total) * 100} />
-            <span className="shrink-0 text-[11px] text-ink-muted">
+        <aside id="outline" className="h-fit scroll-mt-24 rounded-2xl border border-line-strong bg-white p-[18px] lg:sticky lg:top-20">
+          <div className="text-[12px] font-semibold text-ink-muted">{course.category} path</div>
+          <div className="pt-1 font-display text-[18px] text-navy" style={{ fontWeight: 900 }}>
+            {course.title}
+          </div>
+          <div className="flex items-center gap-2.5 pt-3">
+            <Progress value={(done.size / total) * 100} height={8} />
+            <span className="shrink-0 text-[12px] text-ink-muted">
               {done.size} of {total} done
             </span>
           </div>
-          <div className="mt-4 max-h-[60vh] overflow-auto pr-1">
+          <div className="pt-2">
             {course.modules.map((m) => (
               <div key={m.title} className="mb-3">
-                <div className="mb-1.5 text-[12px] font-semibold">{m.title}</div>
+                <div className="mb-2 mt-3 text-[13px] font-semibold text-navy">{m.title}</div>
                 {m.lessons.map((l) => {
                   const isCur = l.id === current;
                   const isDone = done.has(l.id);
@@ -264,15 +267,15 @@ export function LessonView({ slug }: { slug: string }) {
                     <button
                       key={l.id}
                       onClick={() => goTo(l.id)}
-                      className={`mb-1 flex w-full items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left text-[12px] ${isCur ? "border-yellow bg-yellow-soft font-semibold" : "border-transparent hover:bg-mist"}`}
+                      className={`mb-1 flex w-full items-center gap-2.5 rounded-[10px] border p-2.5 text-left text-[13px] text-navy ${isCur ? "border-yellow bg-yellow-soft font-semibold" : "border-transparent hover:bg-mist"}`}
                     >
-                      <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${isCur ? "bg-yellow" : isDone ? "bg-green text-white" : "border-2 border-line-strong"}`}>
-                        {isCur ? <Play size={9} fill="currentColor" /> : isDone ? <Check size={12} strokeWidth={3} /> : null}
+                      <span className={`flex size-6 shrink-0 items-center justify-center rounded-full ${isCur ? "bg-yellow" : isDone ? "bg-green text-white" : "border-2 border-line-strong"}`}>
+                        {isCur ? <Play size={10} fill="currentColor" /> : isDone ? <Check size={12} strokeWidth={3} /> : null}
                       </span>
                       <span className="flex-1">
-                        {l.id} · {l.title}
+                        {l.id}. {l.title}
                       </span>
-                      <span className="text-[11px] font-normal text-ink-muted">{l.minutes} min</span>
+                      <span className={`text-[12px] font-normal ${isCur ? "text-navy-soft" : "text-ink-muted"}`}>{l.minutes} min</span>
                     </button>
                   );
                 })}
@@ -287,16 +290,16 @@ export function LessonView({ slug }: { slug: string }) {
 
 function FilesCard() {
   return (
-    <div className="card h-fit p-4">
-      <div className="mb-2 text-[13px] font-semibold">Lesson files</div>
-      {LESSON_DETAIL.files.map((f) => (
-        <div key={f.name} className="flex items-center gap-3 border-t border-line py-2.5 first-of-type:border-0">
+    <div className="h-fit rounded-[14px] border border-line-strong bg-white p-4">
+      <div className="pb-2.5 text-[14px] font-semibold text-navy">Lesson files</div>
+      {LESSON_DETAIL.files.map((f, i) => (
+        <div key={f.name} className={`flex items-center gap-3 py-2 ${i < LESSON_DETAIL.files.length - 1 ? "border-b border-[#eef2ea]" : ""}`}>
           <div className="flex-1">
-            <div className="text-[13px] font-medium">{f.name}</div>
-            <div className="text-[11px] text-ink-muted">{f.meta}</div>
+            <div className="text-[13px] font-medium text-navy">{f.name}</div>
+            <div className="text-[12px] text-ink-muted">{f.meta}</div>
           </div>
-          <button className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-tint text-green" aria-label={`Download ${f.name}`}>
-            <Download size={14} />
+          <button className="flex size-9 items-center justify-center rounded-lg bg-[#eef4e8] text-green transition-colors hover:bg-green-tint" aria-label={`Download ${f.name}`}>
+            <Download size={16} />
           </button>
         </div>
       ))}
@@ -355,17 +358,17 @@ function TaskCard({ designed }: { designed: boolean }) {
   };
 
   return (
-    <div id="task" className="mt-8 scroll-mt-24 rounded-2xl border border-green-pale bg-[#e8f3e4] p-6">
-      <div className="eyebrow">Your task</div>
-      <div className="mt-1.5 flex flex-wrap items-start justify-between gap-4">
-        <div className="max-w-[560px]">
-          <h3 className="text-[18px] font-semibold">{designed ? LESSON_DETAIL.task.title : "[Task title]"}</h3>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-navy-soft">{designed ? LESSON_DETAIL.task.body : "[Task description]"}</p>
+    <div id="task" className="mt-5 scroll-mt-24 rounded-2xl border border-[#bfddb5] bg-green-tint p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-[752px] flex-1">
+          <div className="eyebrow">Your task</div>
+          <h3 className="pt-1.5 text-[18px] font-semibold text-navy">{designed ? LESSON_DETAIL.task.title : "[Task title]"}</h3>
+          <p className="pt-1.5 text-[14px] leading-[1.6] text-navy-soft">{designed ? LESSON_DETAIL.task.body : "[Task description]"}</p>
         </div>
         {stage === "idle" && (
           <>
-            <button onClick={() => inputRef.current?.click()} className="btn btn-green">
-              <Upload size={15} /> Upload your edit
+            <button onClick={() => inputRef.current?.click()} className="inline-flex h-12 items-center gap-2 rounded-lg bg-green px-5 text-[15px] font-semibold text-white transition-colors hover:bg-green-dark">
+              <Upload size={18} /> Upload your edit
             </button>
             <input ref={inputRef} type="file" className="hidden" accept="video/*,image/*,application/pdf" onChange={(e) => e.target.files?.[0] && start(e.target.files[0].name)} />
           </>
@@ -385,11 +388,11 @@ function TaskCard({ designed }: { designed: boolean }) {
           <div className="flex items-center gap-2.5 text-[13px]">
             <Check size={18} className="text-green" />
             <span>
-              <b>{file}</b> · Version 1
+              <b>{file}</b>, version 1
             </span>
           </div>
           <Link href="/feedback" className="btn btn-yellow py-2">
-            Feedback <ArrowRight size={14} />
+            See feedback <ArrowRight size={14} />
           </Link>
         </div>
       )}

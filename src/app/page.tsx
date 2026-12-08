@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Camera, PlayCircle, MessageCircle } from "lucide-react";
 import { PublicNav } from "@/components/nav";
-import { Logo } from "@/components/brand";
 import { Media } from "@/components/media";
 import { t } from "@/lib/i18n";
 import { CATEGORIES, DEMO_CONFIG, type Category } from "@/lib/data";
@@ -22,69 +21,75 @@ const HERO_CARDS = [
   { label: "Sell on WhatsApp", slug: "sell-on-whatsapp" },
 ];
 
+// Background washes, taken from the Figma frame.
+const HERO_GLOW = "radial-gradient(ellipse 1138px 1138px at 72% 62%, #ffe9a8 0%, #f3f7ec 30%, #f6f8f2 58%)";
+const FEEDBACK_GLOW = "radial-gradient(ellipse 1328px 431px at 70% 60%, #e3f0dc 0%, #f6f8f2 60%)";
+const SUN = "radial-gradient(circle 372px at 168px 147px, #ffe07a 0%, #ffd356 30%, #ffc531 60%, #c9901a 100%)";
+
 export default function Landing() {
   const [filter, setFilter] = useState<"All" | Category>("All");
   const shown = LAUNCH_PATHS.filter((p) => filter === "All" || p.cat === filter);
 
   return (
     <div className="bg-mist">
-      <PublicNav />
+      <div style={{ background: HERO_GLOW }}>
+        <PublicNav />
 
-      {/* Hero */}
-      <section className="relative mx-auto grid max-w-[1440px] gap-10 overflow-hidden px-5 pb-10 pt-10 md:px-[100px] lg:grid-cols-[1fr_520px] lg:pt-16">
-        <div className="relative z-10">
-          <h1 className="font-hero text-[64px] font-bold uppercase leading-[0.98] tracking-tight text-navy sm:text-[88px] lg:text-[104px]">
-            Learn it.
-            <br />
-            <span className="text-green">Earn</span> from it.
-          </h1>
-          <p className="mt-6 max-w-[430px] text-[17px] leading-relaxed text-navy-soft">Video lessons from Rwanda&apos;s best teachers. One monthly price. Real feedback on every project you make.</p>
+        {/* Hero */}
+        <section className="mx-auto grid max-w-[1304px] items-end gap-10 overflow-hidden px-5 pt-12 md:px-8 lg:grid-cols-[650fr_550fr] lg:pt-[72px]">
+          <div className="pb-16">
+            <h1 className="font-hero text-[56px] uppercase leading-[1.05] text-navy sm:text-[76px]">
+              Learn it.
+              <br />
+              <span className="text-green">Earn</span> from it.
+            </h1>
+            <p className="mt-5 max-w-[470px] text-[17px] leading-[1.6] text-navy-soft">Video lessons from Rwanda&apos;s best teachers. One monthly price. Real feedback on every project you make.</p>
 
-          <div className="mt-8 grid max-w-[480px] grid-cols-3 gap-3">
-            {HERO_CARDS.map((c) => (
-              <Link key={c.slug} href={`/learn/${c.slug}`} className="group overflow-hidden rounded-2xl border-2 border-green transition hover:-translate-y-1">
-                <Media tone="sage" label="Teacher photo" className="h-[110px]" />
-                <div className="flex items-center justify-between gap-1 bg-navy px-2.5 py-2.5">
-                  <span className="truncate text-[11px] font-medium text-white">{c.label}</span>
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-yellow text-navy transition group-hover:translate-x-0.5">
-                    <ArrowRight size={12} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <Link href="/explore" className="btn btn-yellow mt-7 px-6 py-3.5">
-            {t("exploreAll")}
-          </Link>
-        </div>
-
-        {/* Hero art: sun over the hills with the photo card */}
-        <div className="relative hidden h-[560px] lg:block">
-          <div className="absolute left-1/2 top-[110px] h-[620px] w-[620px] -translate-x-1/2 rounded-full bg-yellow/25 blur-3xl" />
-          <div className="absolute left-[40px] top-[150px] h-[400px] w-[400px] rounded-full bg-gradient-to-b from-[#ffd65e] to-yellow" />
-          <div className="absolute left-[140px] top-[170px] h-[310px] w-[210px] overflow-hidden rounded-[22px] bg-white shadow-xl">
-            <Media tone="white" label="Hero photo: a young Rwandan learner with a laptop or phone" className="h-full" />
-          </div>
-          <svg className="absolute bottom-0 left-0 w-full" viewBox="0 0 520 130" aria-hidden>
-            <path d="M0 90 C60 40 120 40 170 80 C220 35 290 35 340 80 C390 40 460 40 520 75 V130 H0Z" fill="#1E7A4C" />
-            <path d="M0 115 C90 90 180 92 260 112 C340 92 430 92 520 108 V130 H0Z" fill="#155C39" />
-          </svg>
-          <div className="absolute right-0 top-[40px] space-y-5 border-l-2 border-navy/20 pl-3">
-            <div>
-              <div className="font-display text-[15px] uppercase text-navy">Up to 4K</div>
-              <div className="text-[11px] text-ink-muted">video quality</div>
+            <div className="mt-8 grid grid-cols-3 gap-2 sm:flex sm:gap-4">
+              {HERO_CARDS.map((c) => (
+                <Link key={c.slug} href={`/learn/${c.slug}`} className="group flex h-[175px] flex-col overflow-hidden rounded-[18px] border-2 border-green bg-navy sm:w-[154px]">
+                  <Media tone="sage" label="Teacher photo" className="h-[120px] shrink-0" />
+                  <div className="flex flex-1 items-center justify-between gap-1.5 px-2.5 sm:gap-2 sm:px-3">
+                    <span className="text-[11px] font-semibold leading-[1.3] text-white sm:text-[12px]">{c.label}</span>
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-yellow text-navy transition-transform group-hover:translate-x-0.5">
+                      <ArrowRight size={14} strokeWidth={2.5} />
+                    </span>
+                  </div>
+                </Link>
+              ))}
             </div>
-            <div className="font-display text-[15px] uppercase text-navy">10+ lessons</div>
-            <div>
-              <div className="font-display text-[15px] uppercase text-navy">Offline</div>
-              <div className="text-[11px] text-ink-muted">download &amp; watch</div>
+            <Link href="/explore" className="mt-8 inline-flex h-[53px] items-center rounded-lg bg-yellow px-6 text-[16px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
+              {t("exploreAll")}
+            </Link>
+          </div>
+
+          {/* Hero art: the sun rising over the hills, with the photo card */}
+          <div className="relative hidden h-[520px] lg:block">
+            <div className="absolute left-[65px] top-10 size-[420px] rounded-full" style={{ background: SUN }} />
+            <div className="absolute left-[160px] top-[70px] flex h-[330px] w-[230px] items-center justify-center rounded-[28px] border-[3px] border-yellow bg-white p-5">
+              <p className="text-center text-[13px] text-ink-muted">[Hero photo: a young Rwandan learner with a laptop or phone]</p>
+            </div>
+            <svg className="absolute left-0 top-[330px]" width="550" height="190" viewBox="0 0 550 190" aria-hidden>
+              <path d="M0 78 C55 22 125 18 185 66 C240 20 315 18 372 64 C425 24 495 24 550 66 V190 H0Z" fill="#1E7A4C" />
+              <path d="M0 132 C95 104 190 104 280 126 C370 104 465 104 550 122 V190 H0Z" fill="#155C39" />
+            </svg>
+            <div className="absolute left-[420px] top-6 flex w-[130px] flex-col gap-[18px] whitespace-nowrap border-l border-[#c9d3c2] pl-3.5">
+              <div>
+                <div className="font-display text-[15px] uppercase text-navy">Up to 4K</div>
+                <div className="pt-0.5 text-[11px] text-ink-muted">video quality</div>
+              </div>
+              <div className="font-display text-[15px] uppercase text-navy">10+ lessons</div>
+              <div>
+                <div className="font-display text-[15px] uppercase text-navy">Offline</div>
+                <div className="pt-0.5 text-[11px] text-ink-muted">download &amp; watch</div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* Numbers */}
-      <section className="mx-auto grid max-w-[1440px] grid-cols-2 gap-8 px-5 py-14 md:px-[100px] lg:grid-cols-4">
+      <section className="mx-auto grid max-w-[1304px] grid-cols-2 gap-6 px-5 py-12 md:px-8 lg:grid-cols-4">
         {[
           ["[00K]", "active", "learners"],
           ["[00]", "approved", "teachers"],
@@ -92,8 +97,10 @@ export default function Landing() {
           ["[000]", "projects", "reviewed"],
         ].map(([n, a, b]) => (
           <div key={a} className="flex items-center gap-3">
-            <span className="font-display text-[40px] leading-none text-navy">{n}</span>
-            <span className="text-[13px] leading-tight text-ink-muted">
+            <span className="font-display text-[30px] leading-none text-navy sm:text-[36px]" style={{ fontWeight: 900 }}>
+              {n}
+            </span>
+            <span className="text-[13px] leading-[1.3] text-ink-muted">
               {a}
               <br />
               {b}
@@ -103,64 +110,69 @@ export default function Landing() {
       </section>
 
       {/* Feedback showcase */}
-      <section className="mx-auto grid max-w-[1440px] items-center gap-14 px-5 py-16 md:px-[100px] lg:grid-cols-2">
-        <div>
-          <h2 className="font-hero text-[44px] font-bold uppercase leading-[1.02] text-navy md:text-[56px]">
-            <span className="text-green">Real feedback</span>
-            <br />
-            on your work
-          </h2>
-          <p className="mt-6 max-w-[520px] text-[15px] leading-relaxed text-navy-soft">
-            Finish a lesson, upload what you made, and your teacher and classmates comment on the exact moment, spot or line that needs work. No guessing what &quot;make it better&quot; means.
-          </p>
-          <p className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-navy-soft">Every project you finish lands on your public portfolio, a link you can send to any client or employer.</p>
-          <Link href="/feedback" className="mt-7 inline-flex items-center gap-1.5 text-[14px] font-semibold text-green hover:underline">
-            See how feedback works <ArrowRight size={15} />
-          </Link>
-        </div>
-        <div className="relative mx-auto h-[360px] w-full max-w-[520px]">
-          <div className="absolute left-0 top-10 w-[62%] -rotate-3 rounded-2xl bg-white p-3 shadow-xl">
-            <Media tone="yellow" label="Student video frame" className="h-[160px] rounded-xl">
-              <span className="absolute left-[60%] top-[18%] flex h-7 w-7 items-center justify-center rounded-full border-2 border-navy bg-white text-[12px] font-bold text-navy shadow">1</span>
-            </Media>
-            <div className="mt-3 h-1.5 rounded-full bg-sage">
-              <div className="relative h-full w-[42%] rounded-full bg-green-soft">
-                <span className="absolute -top-1.5 right-0 h-4 w-1 rounded bg-green" />
+      <div style={{ background: FEEDBACK_GLOW }}>
+        <section className="mx-auto grid max-w-[1304px] items-center gap-12 overflow-hidden px-5 py-[72px] md:px-8 lg:grid-cols-[616fr_576fr]">
+          <div>
+            <h2 className="font-hero text-[40px] uppercase leading-[1.1] text-navy sm:text-[48px]">
+              <span className="text-green">Real feedback</span>
+              <br />
+              on your work
+            </h2>
+            <p className="mt-5 max-w-[616px] text-[16px] leading-[1.7] text-navy-soft">
+              Finish a lesson, upload what you made, and your teacher and classmates comment on the exact moment, spot or line that needs work. No guessing what &quot;make it better&quot; means.
+            </p>
+            <p className="mt-3.5 max-w-[616px] text-[16px] leading-[1.7] text-navy-soft">Every project you finish lands on your public portfolio, a link you can send to any client or employer.</p>
+            <Link href="/feedback" className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-green underline-offset-4 hover:underline">
+              See how feedback works <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="flex min-w-0 justify-center py-5 feedback-art">
+            <div className="relative h-[235px] w-[254px] -rotate-6 rounded-2xl bg-[#f4f7f1] p-3" style={{ filter: "drop-shadow(0 24px 24px rgba(19,35,58,0.15))" }}>
+              <div className="relative flex h-[150px] items-center justify-center rounded-[10px] bg-yellow text-[12px] text-yellow-ink">
+                [Student video frame]
+                <span className="absolute left-[142px] top-[42px] flex size-[22px] items-center justify-center rounded-full bg-mist text-[11px] font-bold text-green">1</span>
               </div>
+              <div className="relative mt-2.5 h-1.5 rounded-[3px] bg-[#d5ded0]">
+                <span className="absolute left-[87px] top-[-4px] h-3.5 w-1 rounded-[2px] bg-green" />
+              </div>
+              <div className="pt-2.5 font-display text-[13px] uppercase text-navy">Edit your first video</div>
+              <div className="pt-0.5 text-[11px] text-navy-soft">Task 3: Cut on the beat</div>
             </div>
-            <div className="mt-3 font-display text-[12px] uppercase text-navy">Edit your first video</div>
-            <div className="text-[11px] text-ink-muted">Task 3 · Cut on the beat</div>
+            <div className="relative -ml-7 mt-5 h-[235px] w-[258px] rotate-[5deg] rounded-2xl bg-[#f4f7f1] p-3.5" style={{ filter: "drop-shadow(0 24px 24px rgba(19,35,58,0.15))" }}>
+              <div className="text-[11px] font-semibold text-green">0:14, frame 337</div>
+              <p className="pt-1.5 text-[13px] leading-[1.5] text-navy">Cut 4 frames earlier so the drop lands on the clap.</p>
+              <div className="mt-3 h-px bg-[#d5ded0]" />
+              <div className="pt-3 text-[11px] font-semibold text-green">0:22, frame 529</div>
+              <p className="pt-1.5 text-[13px] leading-[1.5] text-navy">Skin tones lean green here. Pull the tint toward magenta.</p>
+              <div className="pt-3 text-[11px] text-navy-soft">Your teacher</div>
+            </div>
           </div>
-          <div className="absolute right-0 top-20 w-[50%] rotate-2 rounded-2xl bg-white p-4 shadow-2xl">
-            <div className="text-[10px] font-semibold text-green">0:14 · frame 337</div>
-            <p className="mt-1 text-[13px] leading-snug text-navy">Cut 4 frames earlier so the drop lands on the clap.</p>
-            <div className="my-3 h-px bg-line" />
-            <div className="text-[10px] font-semibold text-green">0:22 · frame 529</div>
-            <p className="mt-1 text-[13px] leading-snug text-navy">Skin tones lean green here. Pull the tint toward magenta.</p>
-            <div className="mt-3 text-[11px] text-ink-muted">— your teacher</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {/* Paths */}
-      <section id="paths" className="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-16 text-center md:px-[100px]">
-        <h2 className="font-display text-[30px] uppercase text-green md:text-[44px]">Pick a goal, follow the path</h2>
-        <p className="mx-auto mt-3 max-w-[520px] text-[15px] text-navy-soft">Each path mixes short lessons from different teachers and ends with something you can earn from.</p>
-        <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
+      <section id="paths" className="mx-auto max-w-[1304px] scroll-mt-24 px-5 py-[72px] text-center md:px-8">
+        <h2 className="font-display text-[30px] uppercase leading-[1.15] text-green md:text-[46px]" style={{ fontWeight: 900 }}>
+          Pick a goal, follow the path
+        </h2>
+        <p className="mx-auto mt-4 max-w-[620px] text-[16px] leading-[1.6] text-navy-soft">Each path mixes short lessons from different teachers and ends with something you can earn from.</p>
+        <div className="mt-11 grid gap-[18px] text-left sm:grid-cols-2 lg:grid-cols-4">
           {shown.map((p) => (
-            <Link key={p.slug} href={`/learn/${p.slug}`} className={`pop-in group rounded-2xl border bg-white p-3 transition hover:border-green hover:shadow-md ${p.cat === "Creative" ? "border-green" : "border-line"}`}>
-              <Media tone="yellow" label="Lesson still" className="h-[140px] rounded-xl" />
-              <div className="eyebrow mt-3">{p.cat}</div>
-              <div className="mt-1 font-display text-[13px] text-navy">{p.title}</div>
+            <Link key={p.slug} href={`/learn/${p.slug}`} className={`pop-in rounded-[14px] border bg-white p-3 transition-colors hover:border-green ${p.cat === "Creative" ? "border-green" : "border-line-strong"}`}>
+              <Media tone="yellow" label="Lesson still" className="h-[150px] rounded-[10px]" />
+              <div className="pt-3 text-[12px] font-semibold text-green">{p.cat}</div>
+              <div className="pt-1 font-display text-[15px] text-navy">{p.title}</div>
             </Link>
           ))}
         </div>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-9 flex flex-wrap justify-center gap-4">
           {(["All", ...CATEGORIES] as const).map((c) => (
             <button
               key={c}
               onClick={() => setFilter(c)}
-              className={`min-w-[96px] rounded-lg border px-5 py-2.5 text-[13px] font-medium transition ${filter === c ? "border-yellow bg-yellow font-semibold text-navy" : "border-line-strong bg-white text-navy-soft hover:border-green"}`}
+              aria-pressed={filter === c}
+              className={`h-11 min-w-[120px] rounded-lg border-2 px-1.5 text-[15px] transition-colors ${filter === c ? "border-yellow bg-yellow font-semibold text-navy" : "border-line-strong text-navy hover:border-green"}`}
             >
               {c}
             </button>
@@ -169,33 +181,44 @@ export default function Landing() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-10 md:px-[100px]">
-        <div className="rounded-3xl border border-line bg-gradient-to-b from-white to-[#eef4e8] px-6 py-14 text-center">
-          <h2 className="font-display text-[28px] uppercase text-green md:text-[36px]">One price. Every course.</h2>
-          <p className="mt-3 text-[15px] text-navy-soft">{DEMO_CONFIG.price} RWF a month. Cancel anytime.</p>
-          <Link href="/signup" className="btn btn-yellow mt-7 px-7 py-3.5">
+      <section id="pricing" className="mx-auto max-w-[1304px] scroll-mt-24 px-5 pb-[72px] md:px-8">
+        <div className="rounded-2xl border border-line-strong bg-gradient-to-b from-white to-[#eef4e8] px-8 py-12 text-center">
+          <h2 className="font-display text-[26px] uppercase text-green md:text-[34px]" style={{ fontWeight: 900 }}>
+            One price. Every course.
+          </h2>
+          <p className="pt-3 text-[15px] leading-[1.6] text-navy-soft">{DEMO_CONFIG.price} RWF a month. Cancel anytime.</p>
+          <Link href="/signup" className="mt-7 inline-flex h-[53px] items-center rounded-lg bg-yellow px-[38px] text-[16px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
             {t("start")}
           </Link>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="mt-16 border-t border-line">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-6 px-5 py-10 md:flex-row md:justify-between md:px-[100px]">
-          <div className="text-center md:text-left">
-            <Logo />
-            <p className="mt-2 text-[12px] text-ink-muted">Iga. Kora. Tera imbere. · A 10 Bitz project, Kigali</p>
+      <footer className="border-t border-line-strong">
+        <div className="mx-auto flex max-w-[1304px] flex-col items-center gap-6 p-8 md:flex-row md:justify-between">
+          <div className="text-center md:w-[272px] md:text-left">
+            <Link href="/" className="font-display text-[24px] text-green" style={{ fontWeight: 900 }}>
+              e-kosi
+            </Link>
+            <p className="pt-1 text-[12px] text-ink-muted">Iga. Kora. Tera imbere. A 10 Bitz project, Kigali</p>
           </div>
           <div className="flex gap-3">
-            {[Camera, PlayCircle, MessageCircle].map((I, i) => (
-              <span key={i} className="flex h-10 w-10 items-center justify-center rounded-full bg-navy text-white">
-                <I size={17} />
-              </span>
-            ))}
+            {[
+              [Camera, "Instagram"],
+              [PlayCircle, "YouTube"],
+              [MessageCircle, "WhatsApp"],
+            ].map(([I, name]) => {
+              const Icon = I as typeof Camera;
+              return (
+                <a key={name as string} href="#" aria-label={name as string} className="flex size-11 items-center justify-center rounded-full bg-navy text-white transition-colors hover:bg-green">
+                  <Icon size={20} />
+                </a>
+              );
+            })}
           </div>
-          <div className="flex gap-6 text-[12px] text-navy-soft md:flex-col md:gap-1 md:text-right">
-            <a href="#">Terms &amp; Conditions</a>
-            <a href="#">Privacy</a>
+          <div className="flex gap-6 text-[12px] text-navy-soft md:w-[272px] md:flex-col md:items-end md:gap-1.5">
+            <a href="#" className="hover:text-navy">Terms &amp; Conditions</a>
+            <a href="#" className="hover:text-navy">Privacy</a>
           </div>
         </div>
       </footer>

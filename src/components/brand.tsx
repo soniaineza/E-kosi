@@ -17,11 +17,15 @@ export function LogoIcon({ size = 32, className = "" }: { size?: number; classNa
   );
 }
 
-export function Logo({ href = "/", light = false }: { href?: string; light?: boolean }) {
+/** Full logo. "lg" is the landing and sign-up size, "sm" the app header size (both from Figma). */
+export function Logo({ href = "/", light = false, size = "lg" }: { href?: string; light?: boolean; size?: "lg" | "sm" }) {
+  const sm = size === "sm";
   return (
-    <Link href={href} className="flex items-center gap-2 shrink-0" aria-label="e-kosi home">
-      <LogoIcon size={30} />
-      <span className={`font-display text-[19px] ${light ? "text-white" : "text-green"}`}>e-kosi</span>
+    <Link href={href} className={`flex shrink-0 items-center ${sm ? "gap-2" : "gap-2.5"}`} aria-label="e-kosi home">
+      <LogoIcon size={sm ? 30 : 36} />
+      <span className={`font-display leading-none ${sm ? "text-[18px]" : "text-[22px]"} ${light ? "text-white" : "text-green"}`} style={{ fontWeight: 900 }}>
+        e-kosi
+      </span>
     </Link>
   );
 }

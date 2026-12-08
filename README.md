@@ -34,6 +34,16 @@ Open http://localhost:3000. For a production-like run: `npm run build` then `npm
 | Project page | `/projects/kigali-cafe-intro` |
 | Loading screen · Cat | shown when a lesson opens, and at `/loading-demo` |
 | Logo concept C and Cat expressions | `/brand` |
+| Site map (must-have pages) | `/sitemap` |
+
+## Typography
+
+The Figma file uses Oswald, Orbitron and Poppins. The demo keeps every size, weight and spacing from the file but sets them in two typefaces that read as one family and avoid the stock template look:
+
+- Archivo (variable, with a width axis) for headings: the condensed cut stands in for Oswald on the tall headlines, the wide cut stands in for Orbitron on section titles, stats and the logo.
+- Schibsted Grotesk for body text, labels and buttons, in place of Poppins.
+
+Both load from `@fontsource-variable`, so nothing is fetched from Google at runtime. The font tokens live in `src/app/globals.css`.
 
 ## What works when clicked
 

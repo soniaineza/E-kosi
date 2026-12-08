@@ -17,6 +17,9 @@ const START: Block[] = [
   { id: "s3", kind: "image", name: "poster-still.png", tone: "yellow" },
 ];
 
+const KIND_TONE: Record<string, string> = { video: "bg-navy text-white", text: "bg-sage text-green-dark", image: "bg-yellow text-navy", pair: "bg-yellow text-navy", pdf: "bg-green text-white" };
+const SELECT = "mt-1.5 h-[42px] w-full rounded-lg border border-line-strong bg-white px-3 text-[14px] text-navy outline-none focus:border-green";
+
 export function Editor() {
   const fromTask = useQueryFlag("from", "task");
   return <EditorInner key={String(fromTask)} fromTask={fromTask} />;
@@ -28,7 +31,7 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
   const [blocks, setBlocks] = useState<Block[]>(fromTask ? [{ id: "s1", kind: "video", name: "intro-edit-v2.mp4", tone: "navy" }, START[1]] : START);
   const [cover, setCover] = useState<string | null>(null);
   const [category, setCategory] = useState("Video editing");
-  const [madeIn, setMadeIn] = useState("Edit your first video · Task 2");
+  const [madeIn, setMadeIn] = useState("Edit your first video, task 2");
   const [tags, setTags] = useState(["Cutting to music", "Colour"]);
   const [tagDraft, setTagDraft] = useState<string | null>(null);
   const [visibility, setVisibility] = useState<"everyone" | "link">("everyone");
@@ -88,40 +91,40 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#eef2ea] pb-24">
+    <div className="min-h-screen bg-[#eef2ea]">
       <header className="sticky top-0 z-30 border-b border-line bg-white">
-        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center gap-3 px-4 md:px-6">
-          <button onClick={() => router.back()} className="flex h-10 w-10 items-center justify-center rounded-xl border border-line" aria-label="Back">
+        <div className="flex items-center gap-4 px-4 py-3 md:px-6">
+          <button onClick={() => router.back()} className="flex size-[42px] items-center justify-center rounded-lg border border-line-strong transition-colors hover:bg-mist" aria-label="Back to portfolio">
             <ChevronLeft size={18} />
           </button>
           <div>
-            <div className="text-[15px] font-semibold">Create project</div>
-            <div className="text-[11px] text-ink-muted">Draft · {blocks.length} blocks · saved just now</div>
+            <div className="text-[15px] font-semibold text-navy">Create project</div>
+            <div className="text-[12px] text-ink-muted">Draft, {blocks.length} blocks, saved just now</div>
           </div>
-          <div className="ml-auto flex gap-2">
-            <button onClick={() => go("Draft")} className="btn btn-ghost">
+          <div className="ml-auto flex gap-2.5">
+            <button onClick={() => go("Draft")} className="h-[46px] rounded-lg border border-line-strong bg-white px-[18px] text-[14px] font-medium text-navy transition-colors hover:bg-mist">
               Preview
             </button>
-            <button onClick={() => go("Published")} className="btn btn-yellow">
+            <button onClick={() => go("Published")} className="h-11 rounded-lg bg-yellow px-[22px] text-[14px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
               Publish
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-[1300px] gap-6 px-4 py-6 md:px-6 lg:grid-cols-[1fr_330px]">
-        <div className="space-y-4">
-          <div className="rounded-2xl bg-white p-5">
-            <label className="text-[12px] text-ink-muted" htmlFor="ptitle">
+      <main className="mx-auto grid max-w-[1304px] items-start gap-2 px-4 pb-14 pt-6 lg:grid-cols-[912px_392px] lg:justify-center lg:px-0">
+        <div className="flex flex-col gap-3.5 lg:px-4">
+          <div className="rounded-2xl bg-white px-6 py-5">
+            <label className="text-[12px] font-semibold text-ink-muted" htmlFor="ptitle">
               Project title
             </label>
-            <input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 w-full border-b-2 border-line bg-transparent pb-2 font-display text-[22px] text-navy outline-none focus:border-green md:text-[26px]" />
+            <input id="ptitle" value={title} onChange={(e) => setTitle(e.target.value)} className="mt-1 h-[46px] w-full border-b-2 border-line-strong bg-transparent font-display text-[22px] text-navy outline-none focus:border-green md:text-[26px]" style={{ fontWeight: 900 }} />
           </div>
 
           {blocks.map((b, i) => (
-            <div key={b.id} className="pop-in rounded-2xl bg-white p-3">
-              <div className="mb-3 flex items-center gap-2 px-1">
-                <span className="rounded-md bg-navy px-2 py-0.5 text-[10px] font-bold uppercase text-white">{b.kind === "pair" ? "image" : b.kind}</span>
+            <div key={b.id} className="pop-in flex flex-col gap-2 rounded-2xl bg-white p-3">
+              <div className="flex items-center gap-2 px-1">
+                <span className={`rounded-[5px] px-[7px] py-[3px] text-[10px] font-bold capitalize ${KIND_TONE[b.kind] ?? "bg-navy text-white"}`}>{b.kind === "pair" ? "image" : b.kind}</span>
                 <span className="truncate text-[12px] text-ink-muted">{b.kind === "text" ? "Text" : b.kind === "pair" ? b.names.join(", ") : b.name}</span>
                 <div className="ml-auto flex gap-1">
                   {[
@@ -130,12 +133,12 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
                   ].map(([I, fn, l]) => {
                     const Icon = I as typeof X;
                     return (
-                      <button key={l as string} onClick={fn as () => void} className="flex h-7 w-7 items-center justify-center rounded-lg border border-line hover:bg-mist" aria-label={l as string}>
+                      <button key={l as string} onClick={fn as () => void} className="flex size-8 items-center justify-center rounded-lg border border-line-strong bg-white hover:bg-mist" aria-label={l as string}>
                         <Icon size={14} />
                       </button>
                     );
                   })}
-                  <button onClick={() => setBlocks((bs) => bs.filter((x) => x.id !== b.id))} className="flex h-7 w-7 items-center justify-center rounded-lg border border-line text-[#d40046] hover:bg-[#fdecf1]" aria-label="Remove">
+                  <button onClick={() => setBlocks((bs) => bs.filter((x) => x.id !== b.id))} className="flex size-8 items-center justify-center rounded-lg border border-[#f2c6d3] bg-white text-[#d40046] hover:bg-[#fdecf1]" aria-label="Remove block">
                     <X size={14} />
                   </button>
                 </div>
@@ -146,7 +149,7 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
                   onChange={(e) => setBlocks((bs) => bs.map((x) => (x.id === b.id ? { ...x, text: e.target.value } : x)))}
                   rows={3}
                   placeholder="Text"
-                  className="w-full resize-none rounded-xl bg-mist p-4 text-[14px] leading-relaxed outline-none focus:ring-2 focus:ring-green/30"
+                  className="w-full resize-none rounded-lg px-1.5 pb-2.5 pt-2 text-[16px] leading-[1.7] text-navy-soft outline-none focus:bg-mist"
                 />
               ) : (
                 <BlockView b={b} allowPdfDownload={pdfDl} />
@@ -166,13 +169,13 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
               addFiles(e.dataTransfer.files);
             }}
             onClick={() => fileRef.current?.click()}
-            className={`flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition ${drag ? "border-green bg-green-tint" : "border-green-soft bg-[#f3f8ef] hover:bg-green-tint"}`}
+            className={`flex cursor-pointer flex-col items-center gap-2.5 rounded-[18px] border-2 border-dashed px-5 py-8 text-center transition-colors ${drag ? "border-green bg-green-tint" : "border-green-soft bg-[#f3f8ef] hover:bg-green-tint"}`}
           >
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-green text-white">
+            <span className="flex size-14 items-center justify-center rounded-full bg-green text-white">
               <ArrowUp size={20} />
             </span>
-            <div className="mt-4 text-[15px] font-semibold">Drop files here, or click to choose</div>
-            <div className="mt-1 text-[12px] text-ink-muted">MP4 · MOV · PDF · PNG · JPEG · add several at once, they stack in the order you pick</div>
+            <div className="text-[17px] font-semibold text-navy">Drop files here, or click to choose</div>
+            <div className="text-[13px] text-ink-muted">MP4, MOV, PDF, PNG or JPEG. Add several at once and they stack in the order you pick.</div>
             <input ref={fileRef} type="file" multiple accept="video/mp4,video/quicktime,application/pdf,image/png,image/jpeg" className="hidden" onChange={(e) => addFiles(e.target.files)} />
           </div>
           <div className="flex flex-wrap justify-center gap-2">
@@ -184,7 +187,7 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
                 ["+ Sample PDF", () => ({ id: nid(), kind: "pdf", name: "sample.pdf", pages: 2 })],
               ] as [string, () => Block][]
             ).map(([l, make]) => (
-              <button key={l} onClick={() => setBlocks((b) => [...b, make()])} className="rounded-full border border-line-strong bg-white px-4 py-2 text-[12px] font-medium hover:border-green">
+              <button key={l} onClick={() => setBlocks((b) => [...b, make()])} className="h-10 rounded-full border border-line-strong bg-white px-4 text-[13px] font-medium text-navy hover:border-green">
                 {l}
               </button>
             ))}
@@ -192,18 +195,18 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
         </div>
 
         {/* Settings */}
-        <aside className="h-fit space-y-4 rounded-2xl bg-white p-5 lg:sticky lg:top-24">
-          <h2 className="text-[15px] font-semibold">Project settings</h2>
+        <aside className="flex h-fit flex-col gap-3.5 rounded-2xl bg-white p-[18px] lg:sticky lg:top-24 lg:mr-6 lg:ml-2">
+          <h2 className="text-[15px] font-semibold text-navy">Project settings</h2>
           <div>
             <div className="text-[12px] font-semibold text-ink-muted">Cover image</div>
-            <label className="mt-1.5 flex aspect-[4/3] cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-green-soft bg-[#f3f8ef] text-center">
+            <label className="mt-1.5 flex h-[244px] cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border-2 border-dashed border-[#c9d3c2] bg-mist text-center transition-colors hover:border-green-soft">
               {cover ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={cover} alt="Cover" className="h-full w-full object-cover" />
               ) : (
                 <>
                   <span className="text-[13px] font-semibold text-green">Upload cover</span>
-                  <span className="mt-1 text-[11px] text-ink-muted">or use the first image or video frame</span>
+                  <span className="text-[12px] text-ink-muted">or use the first image or video frame</span>
                 </>
               )}
               <input type="file" accept="image/*" className="hidden" onChange={(e) => e.target.files?.[0] && setCover(URL.createObjectURL(e.target.files[0]))} />
@@ -211,7 +214,7 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
           </div>
           <label className="block">
             <span className="text-[12px] font-semibold text-ink-muted">Category</span>
-            <select value={category} onChange={(e) => setCategory(e.target.value)} className="input mt-1.5">
+            <select value={category} onChange={(e) => setCategory(e.target.value)} className={SELECT}>
               {["Video editing"].map((c) => (
                 <option key={c}>{c}</option>
               ))}
@@ -219,8 +222,8 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
           </label>
           <label className="block">
             <span className="text-[12px] font-semibold text-ink-muted">Made in a course? (optional)</span>
-            <select value={madeIn} onChange={(e) => setMadeIn(e.target.value)} className="input mt-1.5">
-              {["Edit your first video · Task 2", "None"].map((c) => (
+            <select value={madeIn} onChange={(e) => setMadeIn(e.target.value)} className={SELECT}>
+              {["Edit your first video, task 2", "None"].map((c) => (
                 <option key={c}>{c}</option>
               ))}
             </select>
@@ -234,7 +237,7 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
                 </button>
               ))}
               {tagDraft === null ? (
-                <button onClick={() => setTagDraft("")} className="flex items-center gap-1 rounded-full border border-line-strong px-3 py-1 text-[12px]">
+                <button onClick={() => setTagDraft("")} className="flex items-center gap-1 rounded-full border border-dashed border-[#c9d3c2] px-2.5 py-1 text-[12px] text-ink-muted hover:text-navy">
                   <Plus size={11} /> Add tag
                 </button>
               ) : (
@@ -258,23 +261,21 @@ function EditorInner({ fromTask }: { fromTask: boolean }) {
                 ["link", "Only people with the link"],
               ] as const
             ).map(([v, l]) => (
-              <label key={v} className="mt-2 flex cursor-pointer items-center gap-2 text-[13px]">
+              <label key={v} className="mt-1.5 flex cursor-pointer items-center gap-2.5 text-[14px] text-navy">
                 <input type="radio" checked={visibility === v} onChange={() => setVisibility(v)} className="accent-green" /> {l}
               </label>
             ))}
           </div>
-          <div className="space-y-2 border-t border-line pt-4">
+          <div className="flex flex-col gap-3.5">
             {(
               [
                 ["Allow comments", comments, setComments],
                 ["Let viewers download PDFs", pdfDl, setPdfDl],
               ] as [string, boolean, (v: boolean) => void][]
             ).map(([l, v, set]) => (
-              <label key={l} className="flex cursor-pointer items-center justify-between text-[13px]">
+              <label key={l} className="flex cursor-pointer items-center gap-2.5 text-[14px] text-navy">
+                <input type="checkbox" checked={v} onChange={() => set(!v)} className="ml-1 size-[18px] accent-green" />
                 {l}
-                <button type="button" onClick={() => set(!v)} className={`relative h-5 w-9 rounded-full transition ${v ? "bg-green" : "bg-line-strong"}`} aria-pressed={v}>
-                  <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition ${v ? "left-[18px]" : "left-0.5"}`} />
-                </button>
               </label>
             ))}
           </div>

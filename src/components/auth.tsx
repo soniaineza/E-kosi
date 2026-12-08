@@ -17,6 +17,10 @@ function GoogleG() {
   );
 }
 
+const FIELD = "h-12 w-full rounded-[10px] border border-line-strong bg-white px-3.5 text-[15px] text-navy outline-none placeholder:text-[#757575] focus:border-green focus:ring-2 focus:ring-green/15";
+const SIDEBAR_SUN =
+  "radial-gradient(circle 818px at 420px 702px, #ffe07a 0%, #ffd356 7%, #ffc531 14%, #fcd260 21%, #f9de8f 28%, #f6ebbd 35%, #f3f7ec 42%, #eef4e8 100%)";
+
 /** Sign up and Log in, as designed in the Figma file. */
 export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
   const router = useRouter();
@@ -26,145 +30,163 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
   const signup = mode === "signup";
 
   return (
-    <div className="grid min-h-screen bg-white lg:grid-cols-[600px_1fr]">
-      <div className="relative hidden overflow-hidden bg-[#eef4e8] p-14 lg:block">
+    <div className="grid min-h-screen bg-mist lg:grid-cols-[600px_1fr]">
+      <div className="relative hidden overflow-hidden px-14 py-12 lg:block" style={{ background: SIDEBAR_SUN }}>
         <Logo />
-        <h1 className="mt-20 font-display text-[44px] leading-[1.1] text-navy">
+        <h1 className="pt-16 font-display text-[40px] leading-[1.12] text-navy" style={{ fontWeight: 900 }}>
           Learn it.
           <br />
           <span className="text-green">Earn</span> from it.
         </h1>
-        <p className="mt-6 max-w-[400px] text-[15px] leading-relaxed text-navy-soft">Iga. Kora. Tera imbere. Video lessons from Rwanda&apos;s best teachers, with real feedback on everything you make.</p>
-        <ul className="mt-8 space-y-4">
+        <p className="max-w-[420px] pt-4 text-[16px] leading-[1.6] text-navy-soft">Iga. Kora. Tera imbere. Video lessons from Rwanda&apos;s best teachers, with real feedback on everything you make.</p>
+        <ul className="flex flex-col gap-3 pt-7">
           {["Every course for one monthly price", "Download lessons to watch offline", "A portfolio you can send to clients"].map((x) => (
-            <li key={x} className="flex items-center gap-3 text-[14px] text-navy">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-green text-white">
-                <Check size={14} strokeWidth={3} />
+            <li key={x} className="flex items-center gap-2.5 text-[15px] text-navy">
+              <span className="flex size-[26px] items-center justify-center rounded-full bg-green text-white">
+                <Check size={13} strokeWidth={3} />
               </span>
               {x}
             </li>
           ))}
         </ul>
-        <div className="absolute -bottom-56 left-24 h-[520px] w-[520px] rounded-full bg-yellow/70 blur-3xl" />
+        <svg className="absolute bottom-0 left-0" width="600" height="140" viewBox="0 0 600 140" aria-hidden>
+          <path d="M0 52 C90 16 180 10 262 42 C330 14 430 6 600 40 V140 H0Z" fill="#1E7A4C" />
+          <path d="M0 96 C110 72 220 72 320 92 C410 74 510 72 600 84 V140 H0Z" fill="#155C39" />
+        </svg>
       </div>
 
-      <div className="flex flex-col items-center px-5 py-8">
-        <div className="flex w-full max-w-[420px] lg:hidden">
+      <div className="flex flex-col items-center justify-center px-5 py-10 lg:p-10">
+        <div className="flex w-full max-w-[440px] lg:hidden">
           <Logo />
         </div>
-        <div className="mt-6 w-full max-w-[420px]">
-          <div className="grid grid-cols-2 rounded-xl bg-[#eef4e8] p-1 text-[14px]">
-            <Link href="/signup" className={`rounded-lg py-2.5 text-center ${signup ? "bg-white font-semibold shadow-sm" : "text-navy-soft"}`}>
+        <form
+          className="mt-6 flex w-full max-w-[440px] flex-col gap-5 lg:mt-0"
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.push("/my-courses");
+          }}
+        >
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-sage p-1 text-[15px]" role="tablist" aria-label="Sign up or log in">
+            <Link href="/signup" role="tab" aria-selected={signup} className={`flex h-11 items-center justify-center rounded-[9px] ${signup ? "bg-white font-semibold text-navy" : "font-medium text-navy-soft hover:text-navy"}`}>
               Sign up
             </Link>
-            <Link href="/login" className={`rounded-lg py-2.5 text-center ${!signup ? "bg-white font-semibold shadow-sm" : "text-navy-soft"}`}>
+            <Link href="/login" role="tab" aria-selected={!signup} className={`flex h-11 items-center justify-center rounded-[9px] ${!signup ? "bg-white font-semibold text-navy" : "font-medium text-navy-soft hover:text-navy"}`}>
               Log in
             </Link>
           </div>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              router.push("/my-courses");
-            }}
-          >
-            <h2 className="mt-8 font-display text-[26px] text-navy">{signup ? "Create your account" : "Welcome back"}</h2>
-            <p className="mt-1.5 text-[13px] text-ink-muted">{signup ? "Start learning today. It takes under a minute." : "Log in to pick up where you left off."}</p>
+          <div>
+            <h2 className="text-[26px] font-semibold text-navy">{signup ? "Create your account" : "Welcome back"}</h2>
+            <p className="pt-1 text-[14px] text-ink-muted">{signup ? "Start learning today. It takes under a minute." : "Log in to pick up where you left off."}</p>
+          </div>
 
-            <button type="button" onClick={() => router.push("/my-courses")} className="btn btn-ghost mt-6 w-full py-3">
-              <GoogleG /> Continue with Google
-            </button>
-            <div className="my-5 flex items-center gap-3 text-[11px] text-ink-muted">
-              <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
-            </div>
+          <button type="button" onClick={() => router.push("/my-courses")} className="flex h-12 w-full items-center justify-center gap-2.5 rounded-[10px] border border-line-strong bg-white text-[15px] font-medium text-navy transition-colors hover:bg-mist">
+            <GoogleG /> Continue with Google
+          </button>
+          <div className="flex items-center gap-3 text-[12px] text-ink-muted">
+            <span className="h-px flex-1 bg-line-strong" /> or <span className="h-px flex-1 bg-line-strong" />
+          </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              {(["phone", "email"] as const).map((v) => (
-                <button
-                  type="button"
-                  key={v}
-                  onClick={() => setVia(v)}
-                  className={`rounded-full border py-2.5 text-[13px] font-medium ${via === v ? "border-green bg-[#eef4e8] text-navy" : "border-line-strong text-navy-soft"}`}
-                >
-                  {v === "phone" ? "Phone number" : "Email"}
-                </button>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Use phone or email">
+            {(["phone", "email"] as const).map((v) => (
+              <button
+                type="button"
+                key={v}
+                role="radio"
+                aria-checked={via === v}
+                onClick={() => setVia(v)}
+                className={`h-10 rounded-full text-[14px] ${via === v ? "border-2 border-green bg-[#eef4e8] font-semibold text-navy" : "border border-line-strong bg-white font-medium text-navy-soft"}`}
+              >
+                {v === "phone" ? "Phone number" : "Email"}
+              </button>
+            ))}
+          </div>
 
+          <div className="flex flex-col gap-3.5 pb-4 lg:min-h-[482px]">
             {signup && (
-              <label className="mt-5 block">
-                <span className="text-[12px] font-semibold">Full name</span>
-                <input className="input mt-1.5" placeholder="Uwase Mutoni" />
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[13px] font-semibold text-navy">Full name</span>
+                <input className={FIELD} placeholder="Uwase Mutoni" autoComplete="name" />
               </label>
             )}
 
             {via === "phone" ? (
-              <label className="mt-4 block">
-                <span className="text-[12px] font-semibold">Phone number</span>
-                <div className="mt-1.5 flex gap-2">
-                  <span className="flex items-center rounded-[10px] border border-line-strong px-3 text-[14px]">+250</span>
-                  <input className="input" inputMode="tel" placeholder="78X XXX XXX" />
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[13px] font-semibold text-navy">Phone number</span>
+                <div className="flex gap-2">
+                  <span className="flex h-[50px] items-center rounded-[10px] border border-line-strong bg-white px-3 text-[15px] text-navy">+250</span>
+                  <input className={FIELD} inputMode="tel" placeholder="78X XXX XXX" autoComplete="tel-national" />
                 </div>
-                <span className="mt-1.5 block text-[11px] text-ink-muted">We&apos;ll text you a 6-digit code to confirm it&apos;s you.</span>
+                <span className="text-[12px] text-ink-muted">We&apos;ll text you a 6-digit code to confirm it&apos;s you.</span>
               </label>
             ) : (
-              <label className="mt-4 block">
-                <span className="text-[12px] font-semibold">Email</span>
-                <input className="input mt-1.5" type="email" />
+              <label className="flex flex-col gap-1.5">
+                <span className="text-[13px] font-semibold text-navy">Email</span>
+                <input className={FIELD} type="email" placeholder="you@example.com" autoComplete="email" />
               </label>
             )}
 
-            <label className="mt-4 block">
-              <span className="flex justify-between text-[12px] font-semibold">
+            <label className="flex flex-col gap-1.5">
+              <span className="flex justify-between text-[13px] font-semibold text-navy">
                 Password
                 {!signup && <span className="font-medium text-green">Forgot password?</span>}
               </span>
-              <input className="input mt-1.5" type="password" placeholder={signup ? "At least 8 characters" : "Your password"} />
+              <input className={FIELD} type="password" placeholder={signup ? "At least 8 characters" : "Your password"} autoComplete={signup ? "new-password" : "current-password"} />
             </label>
 
             {signup && (
               <>
-                <div className="mt-4 text-[12px] font-semibold">Learn in</div>
-                <div className="mt-1.5 grid grid-cols-2 gap-2">
-                  {(
-                    [
-                      ["rw", "Kinyarwanda"],
-                      ["en", "English"],
-                    ] as const
-                  ).map(([l, label]) => (
-                    <button
-                      type="button"
-                      key={l}
-                      onClick={() => setLearnIn(l)}
-                      className={`flex items-center gap-2 rounded-[10px] border px-3 py-2.5 text-[13px] ${learnIn === l ? "border-green bg-[#eef4e8]" : "border-line-strong"}`}
-                    >
-                      <span className={`h-3.5 w-3.5 rounded-full border-2 ${learnIn === l ? "border-green bg-green shadow-[inset_0_0_0_2px_white]" : "border-line-strong"}`} />
-                      {label}
-                    </button>
-                  ))}
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-[13px] font-semibold text-navy">Learn in</span>
+                  <div className="grid grid-cols-2 gap-2">
+                    {(
+                      [
+                        ["rw", "Kinyarwanda"],
+                        ["en", "English"],
+                      ] as const
+                    ).map(([l, label]) => (
+                      <button
+                        type="button"
+                        key={l}
+                        role="radio"
+                        aria-checked={learnIn === l}
+                        onClick={() => setLearnIn(l)}
+                        className={`flex h-11 items-center gap-2 rounded-[10px] px-3 text-[14px] text-navy ${learnIn === l ? "border-2 border-green bg-[#eef4e8]" : "border border-line-strong bg-white"}`}
+                      >
+                        <span className={`ml-1 flex size-[13px] items-center justify-center rounded-full border bg-white ${learnIn === l ? "border-green" : "border-[#767676]"}`}>
+                          {learnIn === l && <span className="size-[7px] rounded-full bg-green" />}
+                        </span>
+                        {label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-                <label className="mt-4 flex items-center gap-2 text-[12px] text-navy-soft">
-                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="accent-green" />
-                  I agree to the <span className="font-semibold text-green">Terms</span> and <span className="font-semibold text-green">Privacy Policy</span>
+                <label className="flex items-center gap-2.5 text-[13px] leading-[1.5] text-navy-soft">
+                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="ml-1 size-[18px] accent-green" />
+                  <span>
+                    I agree to the <a href="#" className="font-medium text-green underline-offset-2 hover:underline">Terms</a> and{" "}
+                    <a href="#" className="font-medium text-green underline-offset-2 hover:underline">Privacy Policy</a>
+                  </span>
                 </label>
               </>
             )}
 
-            <button className="btn btn-yellow mt-6 w-full py-3.5">{signup ? "Create account" : "Log in"}</button>
-            <p className="mt-6 text-center text-[13px] text-navy-soft">
-              {signup ? "Already have an account? " : "New to e-kosi? "}
-              <Link href={signup ? "/login" : "/signup"} className="font-semibold text-green">
-                {signup ? "Log in" : "Create an account"}
-              </Link>
-            </p>
-            <p className="mt-3 text-center text-[13px] text-navy-soft">
-              Want to teach on e-kosi?{" "}
-              <Link href="/explore#teach" className="font-semibold text-green">
-                Apply here
-              </Link>
-            </p>
-          </form>
-        </div>
+            <button className="mt-1 h-[52px] w-full rounded-[10px] bg-yellow text-[16px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">{signup ? "Create account" : "Log in"}</button>
+          </div>
+
+          <p className="text-center text-[14px] text-ink-muted">
+            {signup ? "Already have an account? " : "New to e-kosi? "}
+            <Link href={signup ? "/login" : "/signup"} className="font-semibold text-green underline">
+              {signup ? "Log in" : "Create an account"}
+            </Link>
+          </p>
+          <p className="text-center text-[12px] text-ink-muted">
+            Want to teach on e-kosi?{" "}
+            <Link href="/explore#teach" className="text-green hover:underline">
+              Apply here
+            </Link>
+          </p>
+        </form>
       </div>
     </div>
   );

@@ -21,9 +21,9 @@
   --color-player: #0b1712;
   --color-cat: #d40046;
 
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
-  --font-hero: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hero: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
@@ -39,10 +39,20 @@ body {
 }
 
 @layer components {
+/* Wide headings (Figma: Orbitron). Archivo stretched to its widest cut. */
 .font-display {
   font-family: var(--font-display);
-  font-weight: 900;
-  letter-spacing: 0.01em;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+
+/* Tall headings (Figma: Oswald Bold). The same family, condensed. */
+.font-hero {
+  font-family: var(--font-hero);
+  font-weight: 800;
+  font-stretch: 66%;
+  letter-spacing: -0.005em;
 }
 
 .card {
@@ -90,11 +100,10 @@ body {
   background: var(--color-mist);
 }
 
+/* Small category or status label above a title. Sentence case, no tracking. */
 .eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--color-green);
 }
 
@@ -183,12 +192,20 @@ body {
 .dot3 { animation: dots 1.2s 0.4s infinite; }
 
 @keyframes pin-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(255, 197, 49, 0.7); }
-  100% { box-shadow: 0 0 0 14px rgba(255, 197, 49, 0); }
+  0% { box-shadow: 0 0 0 6px rgba(255, 197, 49, 0.35), 0 0 0 6px rgba(255, 197, 49, 0.5); }
+  100% { box-shadow: 0 0 0 6px rgba(255, 197, 49, 0.35), 0 0 0 16px rgba(255, 197, 49, 0); }
 }
 .pin-pulse {
   animation: pin-pulse 1.6s ease-out infinite;
 }
+@media (prefers-reduced-motion: reduce) {
+  .pin-pulse { animation: none; box-shadow: 0 0 0 6px rgba(255, 197, 49, 0.35); }
+}
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* The two overlapping feedback cards on the landing page are wider than a phone: shrink them there. */
+@media (max-width: 639px) {
+  .feedback-art { zoom: 0.72; }
+}

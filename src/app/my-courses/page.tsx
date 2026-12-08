@@ -16,81 +16,84 @@ export default function MyCourses() {
   const list = MY.map((s) => courseBySlug(s)!);
 
   return (
-    <div className="min-h-screen bg-mist pb-24">
+    <div className="min-h-screen bg-mist">
       <AppNav search />
-      <main className="mx-auto max-w-[1440px] px-4 py-10 md:px-8 lg:px-20">
-        <h1 className="font-display text-[30px] text-navy md:text-[34px]">
-          {t("hello")}, {DEMO_CONFIG.learner.firstName}
-        </h1>
-        <p className="mt-1 text-[14px] text-ink-muted">{t("pickUp")}</p>
+      <main className="mx-auto flex max-w-[1336px] flex-col gap-8 px-4 pb-14 pt-8 md:px-7">
+        <div>
+          <h1 className="font-display text-[28px] text-navy md:text-[32px]" style={{ fontWeight: 900 }}>
+            {t("hello")}, {DEMO_CONFIG.learner.firstName}
+          </h1>
+          <p className="pt-1.5 text-[15px] text-ink-muted">{t("pickUp")}</p>
+        </div>
 
         {/* Resume card */}
-        <div className="mt-7 grid overflow-hidden rounded-2xl border border-line bg-white md:grid-cols-[1fr_1fr]">
+        <div className="grid overflow-hidden rounded-[20px] border border-line-strong bg-white md:grid-cols-2">
           <Link href={`/learn/${video.slug}`} className="group relative block">
-            <Media tone="navy" label="Lesson thumbnail" corner className="h-[230px]">
-              <span className="absolute inset-0 flex items-center justify-center">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-yellow text-navy shadow-lg transition group-hover:scale-110">
-                  <Play size={24} fill="currentColor" />
-                </span>
+            <div className="relative flex h-full min-h-[240px] items-center justify-center bg-navy">
+              <span className="absolute left-4 top-3.5 text-[12px] text-[#9fb5a8]">[Lesson thumbnail]</span>
+              <span className="flex size-16 items-center justify-center rounded-full bg-yellow text-navy transition-transform group-hover:scale-105">
+                <Play size={24} fill="currentColor" />
               </span>
-              <span className="absolute bottom-0 left-0 h-1.5 w-[34%] bg-yellow" />
-            </Media>
+              <span className="absolute bottom-0 left-0 h-1.5 w-full bg-[#2e3f37]">
+                <span className="block h-full bg-yellow" style={{ width: "34%" }} />
+              </span>
+            </div>
           </Link>
-          <div className="flex flex-col justify-center p-7">
-            <div className="eyebrow">Continue · Creative path</div>
-            <h2 className="mt-2 font-display text-[22px] text-navy">{video.title}</h2>
-            <p className="mt-1.5 text-[13px] text-navy-soft">Lesson 3 · Cutting on the beat · 8 min left</p>
-            <div className="mt-4 flex items-center gap-3">
-              <Progress value={(video.progress / total) * 100} />
-              <span className="shrink-0 text-[11px] text-ink-muted">
+          <div className="flex flex-col justify-center gap-2.5 p-7">
+            <div className="eyebrow">Continue the creative path</div>
+            <h2 className="font-display text-[22px] leading-[1.2] text-navy md:text-[24px]" style={{ fontWeight: 900 }}>
+              {video.title}
+            </h2>
+            <p className="text-[15px] text-navy-soft">Lesson 3: Cutting on the beat. 8 min left</p>
+            <div className="flex items-center gap-2.5 pt-1">
+              <Progress value={(video.progress / total) * 100} height={8} />
+              <span className="shrink-0 text-[12px] text-ink-muted">
                 {video.progress} of {total} lessons
               </span>
             </div>
-            <div className="mt-6 flex gap-3">
-              <Link href={`/learn/${video.slug}`} className="btn btn-yellow">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              <Link href={`/learn/${video.slug}`} className="flex h-12 items-center rounded-[10px] bg-yellow px-6 text-[15px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
                 {t("resume")}
               </Link>
-              <Link href={`/learn/${video.slug}#outline`} className="btn btn-ghost">
+              <Link href={`/learn/${video.slug}#outline`} className="flex h-[50px] items-center rounded-[10px] border border-line-strong px-5 text-[15px] font-medium text-navy transition-colors hover:bg-mist">
                 Course outline
               </Link>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_290px]">
-          <div>
+        <div className="grid items-start gap-7 lg:grid-cols-[952fr_300fr]">
+          <div className="flex flex-col gap-[18px]">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-[20px] font-semibold">My paths</h2>
-              <div className="flex rounded-xl bg-sage p-1 text-[12px]">
+              <h2 className="text-[20px] font-semibold text-navy">My paths</h2>
+              <div className="flex gap-1.5 rounded-[10px] bg-[#eef2ea] p-1 text-[13px]" role="tablist" aria-label="Filter paths">
                 {["In progress (3)", "Completed (1)", "Saved (2)"].map((label, k) => (
-                  <span key={label} className={`rounded-lg px-3 py-1.5 ${k === 0 ? "bg-white font-semibold shadow-sm" : "text-ink-muted"}`}>
+                  <span key={label} role="tab" aria-selected={k === 0} className={`flex h-9 items-center rounded-lg px-3.5 ${k === 0 ? "bg-white font-semibold text-navy" : "text-ink-muted"}`}>
                     {label}
                   </span>
                 ))}
               </div>
             </div>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {list.map((c, i) => {
                 const n = lessonCount(c);
                 const pct = Math.round((c.progress / n) * 100);
                 return (
-                  <Link key={c.slug} href={`/learn/${c.slug}`} className="pop-in overflow-hidden rounded-2xl border border-line bg-white transition hover:shadow-md">
-                    <Media tone={i === 0 ? "yellow" : "sage"} label="Course image" className="h-[120px]" />
-                    <div className="p-4">
+                  <Link key={c.slug} href={`/learn/${c.slug}`} className="pop-in overflow-hidden rounded-2xl border border-line-strong bg-white transition-colors hover:border-green">
+                    <Media tone={i === 0 ? "yellow" : "sage"} label="Course image" className="h-[130px]" />
+                    <div className="flex flex-col gap-1.5 px-4 pb-4 pt-3.5">
                       <div className="eyebrow">{c.category}</div>
-                      <div className="mt-1 text-[14px] font-semibold">{c.title}</div>
-                      <Progress value={pct} className="mt-3" />
-                      <div className="mt-2 text-[11px] text-ink-muted">
-                        {c.progress ? `${c.progress} of ${n} lessons · ${pct}%` : `Not started · ${n} lessons`}
-                      </div>
+                      <div className="text-[15px] font-semibold leading-[1.35] text-navy">{c.title}</div>
+                      <Progress value={pct} className="mt-1.5" />
+                      <div className="text-[12px] text-ink-muted">{c.progress ? `${c.progress} of ${n} lessons, ${pct}%` : `Not started, ${n} lessons`}</div>
                     </div>
                   </Link>
                 );
               })}
             </div>
 
-            <h2 className="mt-10 text-[20px] font-semibold">Suggested for you</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <h2 className="pt-4 text-[20px] font-semibold text-navy">Suggested for you</h2>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {[
                 [COURSES[4], "Next step after editing"],
                 [COURSES[5], "For freelancers"],
@@ -98,12 +101,12 @@ export default function MyCourses() {
               ].map(([c, why]) => {
                 const course = c as (typeof COURSES)[number];
                 return (
-                  <Link key={course.slug} href={`/learn/${course.slug}`} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3 transition hover:shadow-md">
-                    <Media tone="sage" className="h-14 w-14 shrink-0 rounded-xl" />
-                    <div>
+                  <Link key={course.slug} href={`/learn/${course.slug}`} className="flex items-center gap-3.5 rounded-[14px] border border-line-strong bg-white p-3 transition-colors hover:border-green">
+                    <span className="size-16 shrink-0 rounded-[10px] bg-sage" />
+                    <div className="flex flex-col gap-0.5">
                       <div className="eyebrow">{course.category}</div>
-                      <div className="text-[14px] font-semibold leading-tight">{course.title}</div>
-                      <div className="text-[11px] text-ink-muted">{why as string}</div>
+                      <div className="text-[14px] font-semibold text-navy">{course.title}</div>
+                      <div className="text-[12px] text-ink-muted">{why as string}</div>
                     </div>
                   </Link>
                 );
@@ -112,53 +115,55 @@ export default function MyCourses() {
           </div>
 
           {/* Right column */}
-          <aside className="space-y-4">
-            <div className="rounded-2xl border border-green-pale bg-[#e8f3e4] p-5">
+          <aside className="flex flex-col gap-4">
+            <div className="rounded-2xl border border-[#bfddb5] bg-green-tint p-[18px]">
               <div className="eyebrow">Your task</div>
-              <div className="mt-1.5 text-[15px] font-semibold">Cut a 30-second clip on the beat</div>
-              <div className="text-[12px] text-ink-muted">Edit your first video · Lesson 3</div>
-              <Link href="/learn/edit-your-first-video#task" className="btn btn-green mt-4">
+              <div className="pt-1.5 text-[15px] font-semibold text-navy">Cut a 30-second clip on the beat</div>
+              <div className="pb-3 pt-1 text-[13px] text-navy-soft">Edit your first video, lesson 3</div>
+              <Link href="/learn/edit-your-first-video#task" className="inline-flex h-11 items-center gap-2 rounded-lg bg-green px-[18px] text-[14px] font-semibold text-white transition-colors hover:bg-green-dark">
                 <Upload size={15} /> Upload your edit
               </Link>
             </div>
 
-            <Link href="/feedback" className="block rounded-2xl border border-line bg-white p-5 transition hover:shadow-md">
+            <Link href="/feedback" className="block rounded-2xl border border-line-strong bg-white p-[18px] transition-colors hover:border-green">
               <div className="flex items-center justify-between">
-                <span className="text-[14px] font-semibold">Feedback on your work</span>
-                <span className="rounded-full bg-yellow-soft px-2.5 py-0.5 text-[11px] font-semibold text-yellow-ink">2 new</span>
+                <span className="text-[15px] font-semibold text-navy">Feedback on your work</span>
+                <span className="rounded-full bg-yellow-soft px-2.5 py-[3px] text-[12px] font-semibold text-yellow-ink">2 new</span>
               </div>
-              <div className="mt-3 flex items-center gap-3">
-                <Media tone="navy" className="h-10 w-16 shrink-0 rounded-lg" />
+              <div className="flex items-center gap-3 pt-3">
+                <span className="h-10 w-14 shrink-0 rounded-md bg-navy" />
                 <div>
-                  <div className="text-[13px] font-semibold">Your intro edit · Task 2</div>
-                  <div className="text-[11px] text-ink-muted">3 comments · 2 to fix</div>
+                  <div className="text-[13px] font-semibold text-navy">Your intro edit, task 2</div>
+                  <div className="text-[12px] text-ink-muted">3 comments, 2 to fix</div>
                 </div>
               </div>
             </Link>
 
-            <div className="rounded-2xl border border-line bg-white p-5">
+            <div className="rounded-2xl border border-line-strong bg-white p-[18px]">
               <div className="flex items-center justify-between">
-                <span className="text-[14px] font-semibold">Downloaded for offline</span>
-                <span className="text-[12px] font-semibold text-green">Manage</span>
+                <span className="text-[15px] font-semibold text-navy">Downloaded for offline</span>
+                <a href="#" className="text-[12px] font-medium text-green hover:underline">Manage</a>
               </div>
-              {[
-                ["3 · Cutting on the beat", "Edit your first video · [size]"],
-                ["7 · Pivot tables", "Excel and Canva · [size]"],
-              ].map(([a, b]) => (
-                <div key={a} className="mt-3 flex items-center justify-between border-t border-line pt-3 first-of-type:border-0">
-                  <div>
-                    <div className="text-[13px] font-medium">{a}</div>
-                    <div className="text-[11px] text-ink-muted">{b}</div>
+              <div className="pt-2">
+                {[
+                  ["3. Cutting on the beat", "Edit your first video, [size]"],
+                  ["7. Pivot tables", "Excel and Canva, [size]"],
+                ].map(([a, b], k) => (
+                  <div key={a} className={`flex items-center justify-between py-2.5 ${k === 0 ? "border-b border-[#eef2ea]" : ""}`}>
+                    <div>
+                      <div className="text-[13px] font-medium text-navy">{a}</div>
+                      <div className="text-[12px] text-ink-muted">{b}</div>
+                    </div>
+                    <Check size={18} className="text-green" aria-label="Downloaded" />
                   </div>
-                  <Check size={16} className="text-green" />
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            <div className="rounded-2xl border border-line bg-white p-5">
-              <div className="text-[14px] font-semibold">Monthly plan</div>
-              <div className="mt-1 text-[12px] text-ink-muted">Every course included · renews [date]</div>
-              <span className="mt-3 inline-block text-[13px] font-semibold text-green">Manage plan</span>
+            <div className="rounded-2xl border border-line-strong bg-white p-[18px]">
+              <div className="text-[15px] font-semibold text-navy">Monthly plan</div>
+              <div className="pt-1 text-[13px] text-ink-muted">Every course included. Renews [date]</div>
+              <a href="#" className="mt-2.5 inline-block text-[13px] font-medium text-green hover:underline">Manage plan</a>
             </div>
           </aside>
         </div>

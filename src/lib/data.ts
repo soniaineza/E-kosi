@@ -58,9 +58,9 @@ export const COURSES: Course[] = [
     tone: "yellow",
     modules: mods(
       [
-        ["Module 1 · The basics", "Welcome and setup", "Importing your footage", "Cutting on the beat", "Transitions that work"],
-        ["Module 2 · Make it look good", "Colour basics", "Titles and text", "Sound and music"],
-        ["Module 3 · Ship it", "Exporting for social media", "Working with clients", "Final project brief", "Share your edit"],
+        ["Module 1: The basics", "Welcome and setup", "Importing your footage", "Cutting on the beat", "Transitions that work"],
+        ["Module 2: Make it look good", "Colour basics", "Titles and text", "Sound and music"],
+        ["Module 3: Ship it", "Exporting for social media", "Working with clients", "Final project brief", "Share your edit"],
       ],
       [8, 10, 12, 11, 14, 9, 13, 10, 12, 7, 6],
     ),
@@ -77,9 +77,9 @@ export const COURSES: Course[] = [
     tone: "sage",
     modules: mods(
       [
-        ["Module 1 · Excel basics", "Your first spreadsheet", "Number formats", "Formulas that save time", "Sorting and filters", "Charts"],
-        ["Module 2 · Excel at work", "Budgets and invoices", "Pivot tables", "Sharing files"],
-        ["Module 3 · Canva", "Posters and flyers", "Social media posts", "Presentations", "Your office portfolio"],
+        ["Module 1: Excel basics", "Your first spreadsheet", "Number formats", "Formulas that save time", "Sorting and filters", "Charts"],
+        ["Module 2: Excel at work", "Budgets and invoices", "Pivot tables", "Sharing files"],
+        ["Module 3: Canva", "Posters and flyers", "Social media posts", "Presentations", "Your office portfolio"],
       ],
       [9, 11, 10, 12, 8, 13],
     ),
@@ -96,9 +96,9 @@ export const COURSES: Course[] = [
     tone: "sage",
     modules: mods(
       [
-        ["Module 1 · Set up shop", "WhatsApp Business", "Your product catalogue", "Product photos with a phone", "Writing product descriptions"],
-        ["Module 2 · Find customers", "Instagram posts that sell", "Status updates", "Replying fast"],
-        ["Module 3 · Get paid", "Pricing", "Taking payments", "Delivery and returns"],
+        ["Module 1: Set up shop", "WhatsApp Business", "Your product catalogue", "Product photos with a phone", "Writing product descriptions"],
+        ["Module 2: Find customers", "Instagram posts that sell", "Status updates", "Replying fast"],
+        ["Module 3: Get paid", "Pricing", "Taking payments", "Delivery and returns"],
       ],
       [7, 9, 11, 10],
     ),
@@ -115,9 +115,9 @@ export const COURSES: Course[] = [
     tone: "sage",
     modules: mods(
       [
-        ["Module 1 · Tools and fabric", "Your sewing kit", "Choosing fabric", "Taking measurements"],
-        ["Module 2 · Make it", "Patterns", "Your first skirt", "Shirts and collars", "Kitenge styles"],
-        ["Module 3 · Sell it", "Pricing your work", "Finding customers", "Keeping records"],
+        ["Module 1: Tools and fabric", "Your sewing kit", "Choosing fabric", "Taking measurements"],
+        ["Module 2: Make it", "Patterns", "Your first skirt", "Shirts and collars", "Kitenge styles"],
+        ["Module 3: Sell it", "Pricing your work", "Finding customers", "Keeping records"],
       ],
       [12, 14, 10, 15],
     ),
@@ -134,9 +134,9 @@ export const COURSES: Course[] = [
     tone: "sage",
     modules: mods(
       [
-        ["Module 1 · Seeing colour", "How cameras see colour", "Scopes", "White balance", "Exposure"],
-        ["Module 2 · Grading", "Skin tones", "Matching shots", "Creating a look", "LUTs"],
-        ["Module 3 · Delivery", "Grading for phones", "Client notes", "Exporting", "Final grade"],
+        ["Module 1: Seeing colour", "How cameras see colour", "Scopes", "White balance", "Exposure"],
+        ["Module 2: Grading", "Skin tones", "Matching shots", "Creating a look", "LUTs"],
+        ["Module 3: Delivery", "Grading for phones", "Client notes", "Exporting", "Final grade"],
       ],
       [10, 12, 9],
     ),
@@ -153,9 +153,9 @@ export const COURSES: Course[] = [
     tone: "sage",
     modules: mods(
       [
-        ["Module 1 · Your costs", "What your time is worth", "Materials and tools", "Hidden costs"],
-        ["Module 2 · Your price", "Market rates in Rwanda", "Packages", "Writing a quote"],
-        ["Module 3 · Getting paid", "Deposits", "Invoices", "Chasing late payments", "Keeping records"],
+        ["Module 1: Your costs", "What your time is worth", "Materials and tools", "Hidden costs"],
+        ["Module 2: Your price", "Market rates in Rwanda", "Packages", "Writing a quote"],
+        ["Module 3: Getting paid", "Deposits", "Invoices", "Chasing late payments", "Keeping records"],
       ],
       [8, 10, 9],
     ),
@@ -179,9 +179,9 @@ export const LESSON_DETAIL = {
     "Learn to find the beat in a music track and place your cuts on it, so your edit feels alive. We'll mark beats on the timeline, cut a short sequence, and fix the cuts that land early or late.",
   bullets: ["Spotting the beat by ear and on the waveform", "Adding markers on the timeline", "Cutting on the beat vs. just before it"],
   files: [
-    { name: "Practice footage", meta: "ZIP · [size]" },
-    { name: "Music track", meta: "WAV · [size]" },
-    { name: "Shortcut cheat sheet", meta: "PDF · [size]" },
+    { name: "Practice footage", meta: "ZIP, [size]" },
+    { name: "Music track", meta: "WAV, [size]" },
+    { name: "Shortcut cheat sheet", meta: "PDF, [size]" },
   ],
   chapters: [
     { at: 0, label: "Intro" },
@@ -224,7 +224,7 @@ export type FeedbackComment = {
 
 export const FPS = 24;
 export const FEEDBACK = {
-  task: "Task 2 · Version 1",
+  task: "Task 2, version 1",
   title: "Assemble a 20-second intro",
   totalFrames: 480,
   summary: "Strong start. The shot order works. Fix the timing on the drop and the colour shift, then send version 2.",
@@ -275,7 +275,7 @@ export const PROJECTS: Project[] = [
     tone: "navy",
     category: "Video editing",
     tags: ["Cutting to music", "Colour"],
-    madeIn: "Edit your first video · Task 2",
+    madeIn: "Edit your first video, task 2",
     views: "[00]",
     appreciations: "[00]",
     blocks: [

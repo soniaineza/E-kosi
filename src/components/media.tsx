@@ -1,11 +1,11 @@
 export type Tone = "navy" | "yellow" | "sage" | "green" | "pale" | "white";
 
 const TONES: Record<Tone, { bg: string; fg: string }> = {
-  navy: { bg: "#13233A", fg: "rgba(255,255,255,0.75)" },
-  yellow: { bg: "#FFC531", fg: "#46546A" },
+  navy: { bg: "#13233A", fg: "#9FB5A8" },
+  yellow: { bg: "#FFC531", fg: "#5A3E00" },
   sage: { bg: "#E3EBDD", fg: "#5B6B62" },
   green: { bg: "#1E7A4C", fg: "rgba(255,255,255,0.8)" },
-  pale: { bg: "#C6E3B8", fg: "#46546A" },
+  pale: { bg: "#C6E3B8", fg: "#155C39" },
   white: { bg: "#FFFFFF", fg: "#5B6B62" },
 };
 
@@ -32,7 +32,7 @@ export function Media({
   return (
     <div className={`${/\b(absolute|fixed)\b/.test(className) ? "" : "relative "}overflow-hidden ${className}`} style={{ background: t.bg, color: t.fg }}>
       {label && (
-        <span className={`absolute text-[11px] ${corner ? "left-3 top-3" : "inset-0 flex items-center justify-center px-3 text-center"}`}>[{label}]</span>
+        <span className={`absolute text-[12px] ${corner ? "left-3 top-3" : "inset-0 flex items-center justify-center px-3 text-center"}`}>[{label}]</span>
       )}
       {children}
     </div>
@@ -40,7 +40,7 @@ export function Media({
 }
 
 export function Avatar({ initials, size = 36, tone = "sage" }: { initials: string; size?: number; tone?: "sage" | "yellow" | "green" }) {
-  const cls = tone === "yellow" ? "bg-yellow-soft text-yellow-ink" : tone === "green" ? "bg-green text-white" : "bg-green-tint text-green-dark";
+  const cls = tone === "yellow" ? "bg-yellow-soft text-yellow-ink" : tone === "green" ? "bg-green text-white" : "bg-sage text-green";
   return (
     <span className={`inline-flex shrink-0 items-center justify-center rounded-full font-semibold ${cls}`} style={{ width: size, height: size, fontSize: size * 0.33 }}>
       {initials}
@@ -48,9 +48,9 @@ export function Avatar({ initials, size = 36, tone = "sage" }: { initials: strin
   );
 }
 
-export function Progress({ value, className = "", tone = "green" }: { value: number; className?: string; tone?: "green" | "yellow" }) {
+export function Progress({ value, className = "", tone = "green", height = 6 }: { value: number; className?: string; tone?: "green" | "yellow"; height?: number }) {
   return (
-    <div className={`h-1.5 w-full overflow-hidden rounded-full bg-sage ${className}`}>
+    <div className={`w-full overflow-hidden rounded-full bg-sage ${className}`} style={{ height }}>
       <div className={`h-full rounded-full ${tone === "yellow" ? "bg-yellow" : "bg-green"}`} style={{ width: `${Math.max(0, Math.min(100, value))}%` }} />
     </div>
   );

@@ -60,19 +60,19 @@ export default function Brand() {
               <div className="h-16 rounded-xl border border-line" style={{ background: hex }} />
               <div className="mt-2 text-[13px] font-semibold">{n}</div>
               <div className="text-[11px] text-ink-muted">
-                {hex} · {role}
+                {hex}, {role}
               </div>
             </div>
           ))}
           <div className="col-span-2 md:col-span-1">
-            <div className="text-[11px] text-ink-muted">Outfit (headings) · Inter (body)</div>
+            <div className="text-[11px] text-ink-muted">Archivo (headings), Schibsted Grotesk (body)</div>
             <div className="btn btn-green mt-2 w-full">Tangira kwiga →</div>
           </div>
         </div>
 
         <div className="mt-20 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-cat">10 Bitz</div>
+            <div className="text-[12px] font-semibold text-cat">10 Bitz</div>
             <h2 className="mt-1 text-[30px] font-semibold text-navy">The cat&apos;s expressions</h2>
           </div>
           <p className="max-w-[470px] text-[14px] text-navy-soft">
