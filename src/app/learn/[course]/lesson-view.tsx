@@ -9,6 +9,7 @@ import { Scene } from "@/components/art";
 import { LoadingCat } from "@/components/loading-cat";
 import { courseBySlug, fmtTime, LESSON_DETAIL, TEACHERS } from "@/lib/data";
 import { SurpriseQuiz } from "./quiz";
+import { Soon } from "@/components/soon";
 
 export function LessonView({ slug }: { slug: string }) {
   const course = courseBySlug(slug)!;
@@ -70,9 +71,9 @@ export function LessonView({ slug }: { slug: string }) {
         wide
         crumbs={[{ label: "My courses", href: "/my-courses" }, { label: course.title, href: `/learn/${slug}` }, { label: lesson.title }]}
         right={
-          <button className="hidden h-[42px] items-center gap-1.5 rounded-lg border border-line-strong px-3.5 text-[13px] font-medium text-navy transition-colors hover:bg-mist sm:inline-flex">
+          <Soon what="Offline downloads" className="hidden h-[42px] items-center gap-1.5 rounded-lg border border-line-strong px-3.5 text-[13px] font-medium text-navy transition-colors hover:bg-mist sm:inline-flex">
             <Download size={16} /> Download course
-          </button>
+          </Soon>
         }
       />
 
@@ -159,9 +160,9 @@ export function LessonView({ slug }: { slug: string }) {
                     </div>
                   )}
                 </div>
-                <button aria-label="Download lesson">
+                <Soon what="Offline downloads" ariaLabel="Download lesson">
                   <Download size={17} />
-                </button>
+                </Soon>
                 <button onClick={() => playerRef.current?.requestFullscreen?.()} aria-label="Full screen">
                   <Maximize size={16} />
                 </button>
@@ -324,9 +325,9 @@ function FilesCard() {
             <div className="text-[13px] font-medium text-navy">{f.name}</div>
             <div className="text-[12px] text-ink-muted">{f.meta}</div>
           </div>
-          <button className="flex size-9 items-center justify-center rounded-lg bg-[#eef4e8] text-green transition-colors hover:bg-green-tint" aria-label={`Download ${f.name}`}>
+          <Soon what="Lesson file downloads" ariaLabel={`Download ${f.name}`} className="flex size-9 items-center justify-center rounded-lg bg-[#eef4e8] text-green transition-colors hover:bg-green-tint">
             <Download size={16} />
-          </button>
+          </Soon>
         </div>
       ))}
     </div>
