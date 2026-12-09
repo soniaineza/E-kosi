@@ -2,6 +2,7 @@ import { Play, Download } from "lucide-react";
 import type { Block } from "@/lib/data";
 import { CourseArt, DocArt, Scene } from "./art";
 import { SCENES } from "@/lib/photos";
+import { Soon } from "./soon";
 
 const IMAGE_PHOTOS: Record<string, string> = {
   "poster-still.png": SCENES.posterCafe,
@@ -65,9 +66,9 @@ export function BlockView({ b, allowPdfDownload = true }: { b: Block; allowPdfDo
         ))}
       </div>
       {allowPdfDownload && (
-        <a href="#" className="inline-flex items-center gap-2 text-[13px] font-semibold text-green hover:underline">
+        <Soon what="PDF download" className="inline-flex items-center gap-2 text-[13px] font-semibold text-green hover:underline">
           <Download size={16} /> Download PDF
-        </a>
+        </Soon>
       )}
     </div>
   );

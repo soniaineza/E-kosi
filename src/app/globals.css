@@ -33,6 +33,12 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Visible keyboard focus everywhere (mouse clicks do not show it). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+}
+
 ::selection {
   background: var(--color-yellow);
   color: var(--color-navy);

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { Logo } from "./brand";
+import { Soon } from "./soon";
 
 function GoogleG() {
   return (
@@ -16,6 +17,9 @@ function GoogleG() {
     </svg>
   );
 }
+
+/** Rwandan mobile numbers: 9 digits starting with 7, spaces allowed (the +250 prefix is shown separately). */
+const PHONE = "\\s*0?7[2389]( ?[0-9]){7}\\s*";
 
 const FIELD = "h-12 w-full rounded-[10px] border border-line-strong bg-white px-3.5 text-[15px] text-navy outline-none placeholder:text-[#757575] focus:border-green focus:ring-2 focus:ring-green/15";
 const SIDEBAR_SUN =
@@ -106,7 +110,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
             {signup && (
               <label className="flex flex-col gap-1.5">
                 <span className="text-[13px] font-semibold text-navy">Full name</span>
-                <input className={FIELD} placeholder="Uwase Mutoni" autoComplete="name" />
+                <input className={FIELD} name="name" required minLength={2} placeholder="Uwase Mutoni" autoComplete="name" />
               </label>
             )}
 
@@ -115,30 +119,34 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
                 <span className="text-[13px] font-semibold text-navy">Phone number</span>
                 <div className="flex gap-2">
                   <span className="flex h-[50px] items-center rounded-[10px] border border-line-strong bg-white px-3 text-[15px] text-navy">+250</span>
-                  <input className={FIELD} inputMode="tel" placeholder="78X XXX XXX" autoComplete="tel-national" />
+                  <input className={FIELD} name="phone" required inputMode="tel" pattern={PHONE} title="A Rwandan mobile number, for example 788 123 456" placeholder="78X XXX XXX" autoComplete="tel-national" />
                 </div>
                 <span className="text-[12px] text-ink-muted">We&apos;ll text you a 6-digit code to confirm it&apos;s you.</span>
               </label>
             ) : (
               <label className="flex flex-col gap-1.5">
                 <span className="text-[13px] font-semibold text-navy">Email</span>
-                <input className={FIELD} type="email" placeholder="you@example.com" autoComplete="email" />
+                <input className={FIELD} name="email" required type="email" placeholder="you@example.com" autoComplete="email" />
               </label>
             )}
 
-            <label className="flex flex-col gap-1.5">
-              <span className="flex justify-between text-[13px] font-semibold text-navy">
-                Password
-                {!signup && <span className="font-medium text-green">Forgot password?</span>}
-              </span>
-              <input className={FIELD} type="password" placeholder={signup ? "At least 8 characters" : "Your password"} autoComplete={signup ? "new-password" : "current-password"} />
-            </label>
+            <div className="flex flex-col gap-1.5">
+              <div className="flex justify-between text-[13px] font-semibold text-navy">
+                <label htmlFor={`${mode}-password`}>Password</label>
+                {!signup && (
+                  <Soon what="Password reset" className="font-medium text-green hover:underline">
+                    Forgot password?
+                  </Soon>
+                )}
+              </div>
+              <input id={`${mode}-password`} className={FIELD} name="password" required minLength={signup ? 8 : undefined} type="password" placeholder={signup ? "At least 8 characters" : "Your password"} autoComplete={signup ? "new-password" : "current-password"} />
+            </div>
 
             {signup && (
               <>
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[13px] font-semibold text-navy">Learn in</span>
-                  <div className="grid grid-cols-2 gap-2">
+                  <span id="learn-in" className="text-[13px] font-semibold text-navy">Learn in</span>
+                  <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="learn-in">
                     {(
                       [
                         ["rw", "Kinyarwanda"],
@@ -162,10 +170,10 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
                   </div>
                 </div>
                 <label className="flex items-center gap-2.5 text-[13px] leading-[1.5] text-navy-soft">
-                  <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="ml-1 size-[18px] accent-green" />
+                  <input type="checkbox" name="agree" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="ml-1 size-[18px] accent-green" />
                   <span>
-                    I agree to the <a href="#" className="font-medium text-green underline-offset-2 hover:underline">Terms</a> and{" "}
-                    <a href="#" className="font-medium text-green underline-offset-2 hover:underline">Privacy Policy</a>
+                    I agree to the <Soon what="Terms &amp; Conditions" className="font-medium text-green underline-offset-2 hover:underline">Terms</Soon> and{" "}
+                    <Soon what="The privacy policy" className="font-medium text-green underline-offset-2 hover:underline">Privacy Policy</Soon>
                   </span>
                 </label>
               </>

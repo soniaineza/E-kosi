@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
 import { QUIZ } from "@/lib/data";
 
@@ -14,6 +14,39 @@ export function SurpriseQuiz({ lessonTitle, onSkip, onFinish }: { lessonTitle: s
   const [checked, setChecked] = useState(false);
   const q = QUIZ[i];
   const right = picked === q.correct;
+  const dialog = useRef<HTMLDivElement>(null);
+
+  // Keyboard: focus moves into the quiz when it opens, Tab stays inside it, Escape is "Skip for now".
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    const before = document.activeElement as HTMLElement | null;
+    el.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onSkip();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = Array.from(el.querySelectorAll<HTMLElement>("button:not([disabled])"));
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === el)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      before?.focus?.();
+    };
+  }, [onSkip]);
 
   const next = () => {
     if (i === QUIZ.length - 1) return onFinish();
@@ -24,7 +57,7 @@ export function SurpriseQuiz({ lessonTitle, onSkip, onFinish }: { lessonTitle: s
 
   return (
     <div className="fade-in fixed inset-0 z-50 flex items-center justify-center bg-navy/55 p-3" onClick={(e) => e.stopPropagation()}>
-      <div role="dialog" aria-modal="true" aria-label="Surprise quiz" className="pop-in max-h-full w-full max-w-[640px] overflow-auto rounded-3xl bg-white shadow-[0_24px_60px_rgba(19,35,58,0.25)]">
+      <div ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Surprise quiz" className="pop-in outline-none max-h-full w-full max-w-[640px] overflow-auto rounded-3xl bg-white shadow-[0_24px_60px_rgba(19,35,58,0.25)]">
         <div className="px-6 pb-6 pt-7 md:px-8">
           <div className="flex items-center justify-between">
             <span className="font-semibold text-[15px] text-green">
@@ -48,6 +81,7 @@ export function SurpriseQuiz({ lessonTitle, onSkip, onFinish }: { lessonTitle: s
               return (
                 <button
                   key={k}
+                  aria-pressed={isPick}
                   disabled={checked}
                   onClick={() => setPicked(k)}
                   className={`flex min-h-14 w-full items-center gap-3.5 rounded-[14px] border-2 px-3.5 py-2.5 text-left text-[15px] text-navy transition-colors ${
@@ -67,7 +101,7 @@ export function SurpriseQuiz({ lessonTitle, onSkip, onFinish }: { lessonTitle: s
             })}
           </div>
           {checked && (
-            <div className={`pop-in mt-4 rounded-xl p-4 text-[13px] ${right ? "bg-[#e8f3e4]" : "bg-[#fdecf1]"}`}>
+            <div role="status" className={`pop-in mt-4 rounded-xl p-4 text-[13px] ${right ? "bg-[#e8f3e4]" : "bg-[#fdecf1]"}`}>
               <div className={`font-semibold ${right ? "text-green" : "text-[#b0003a]"}`}>{right ? "Correct" : `Correct answer: ${String.fromCharCode(65 + q.correct)}`}</div>
               <p className="mt-1 text-navy-soft">{q.explain}</p>
               {!right && <p className="mt-1 text-[12px] font-semibold text-green">Rewatch at {q.rewatch}</p>}

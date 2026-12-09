@@ -56,6 +56,10 @@ Behaviour comes from the brief (section 5):
 - Create project: upload MP4, MOV, PDF, PNG and JPEG (several at once), reorder, remove, add text, project settings, publish.
 - Landing and Explore category filters and search.
 
+- Sign up and log in check the form in the browser (required fields, a Rwandan mobile number, 8+ character password, Terms ticked). There are no real accounts yet.
+- Share profile link copies the profile address.
+- Controls for things not built yet (Terms, Privacy, password reset, plan and download management, offline downloads, profile editing, social links) show a short "not part of this demo yet" notice instead of doing nothing.
+
 ## Not designed yet (per the brief), so not in the demo
 
 Payment and subscription flow, teacher application and teacher studio, admin panel, settings, notifications, mobile layouts.

@@ -1,6 +1,7 @@
 import { Clapperboard, LayoutGrid, ShoppingBag, Scissors, Palette, Calculator } from "lucide-react";
 import type { Category } from "@/lib/data";
 import { PEOPLE, SCENES, px } from "@/lib/photos";
+import { SafeImg } from "./safe-img";
 
 /** "relative" unless the caller already positions the box absolutely. */
 const pos = (className: string) => (/\b(absolute|fixed)\b/.test(className) ? "" : "relative");
@@ -8,8 +9,7 @@ const pos = (className: string) => (/\b(absolute|fixed)\b/.test(className) ? "" 
 /** A cropped photo filling its box. Plain img: Pexels already serves the size we ask for. */
 export function Photo({ id, w, h, alt = "", className = "", position = "center" }: { id: string; w: number; h?: number; alt?: string; className?: string; position?: string }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={px(id, w * 2, h ? h * 2 : undefined)} alt={alt} loading="lazy" decoding="async" className={`absolute inset-0 size-full object-cover ${className}`} style={{ objectPosition: position }} />
+    <SafeImg src={px(id, w * 2, h ? h * 2 : undefined)} alt={alt} loading="lazy" decoding="async" className={`absolute inset-0 size-full object-cover ${className}`} style={{ objectPosition: position }} />
   );
 }
 

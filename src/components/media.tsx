@@ -1,4 +1,5 @@
 import { PEOPLE, px } from "@/lib/photos";
+import { SafeImg } from "./safe-img";
 
 export type Tone = "navy" | "yellow" | "sage" | "green" | "pale" | "white";
 
@@ -44,9 +45,22 @@ export function Media({
 export function Avatar({ initials, size = 36, tone = "sage" }: { initials: string; size?: number; tone?: "sage" | "yellow" | "green" }) {
   if (PEOPLE[initials])
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={px(PEOPLE[initials], size * 2, size * 2)} alt={`Photo of ${initials}`} width={size} height={size} className="inline-block shrink-0 rounded-full bg-sage object-cover" style={{ width: size, height: size, objectPosition: "center 25%" }} />
+      <SafeImg
+        src={px(PEOPLE[initials], size * 2, size * 2)}
+        alt={`Photo of ${initials}`}
+        loading="lazy"
+        decoding="async"
+        width={size}
+        height={size}
+        className="inline-block shrink-0 rounded-full bg-sage object-cover"
+        style={{ width: size, height: size, objectPosition: "center 25%" }}
+        fallback={<Initials initials={initials} size={size} tone={tone} />}
+      />
     );
+  return <Initials initials={initials} size={size} tone={tone} />;
+}
+
+function Initials({ initials, size, tone }: { initials: string; size: number; tone: "sage" | "yellow" | "green" }) {
   const cls = tone === "yellow" ? "bg-yellow-soft text-yellow-ink" : tone === "green" ? "bg-green text-white" : "bg-sage text-green";
   return (
     <span className={`inline-flex shrink-0 items-center justify-center rounded-full font-semibold ${cls}`} style={{ width: size, height: size, fontSize: size * 0.33 }}>

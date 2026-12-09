@@ -4,6 +4,18 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { LayoutGrid, ExternalLink, Check, Star, MessageSquare, Zap, MessageCircle, Camera, Mail, ArrowRight } from "lucide-react";
 import { AppNav } from "@/components/nav";
+import { Soon, announce } from "@/components/soon";
+
+/** Copies this profile's address so the learner can send it to clients. */
+async function shareProfile() {
+  const url = window.location.origin + "/profile";
+  try {
+    await navigator.clipboard.writeText(url);
+    announce("Profile link copied.");
+  } catch {
+    announce(`Copy this link: ${url}`);
+  }
+}
 import { Photo, Portrait } from "@/components/art";
 import { SCENES } from "@/lib/photos";
 import { activityGrid, DEMO_CONFIG } from "@/lib/data";
@@ -38,7 +50,7 @@ export default function Profile() {
         <div className="overflow-hidden rounded-[20px] border border-line-strong bg-white">
           <div className="relative h-[170px] overflow-hidden" style={{ background: COVER }}>
             <Photo id={SCENES.kigali} w={1280} h={170} alt="The hills of Kigali" position="center 60%" />
-            <button className="absolute right-3.5 top-3.5 h-9 rounded-lg bg-white/90 px-3.5 text-[13px] font-medium text-navy transition-colors hover:bg-white">Change cover</button>
+            <Soon what="Changing the cover photo" className="absolute right-3.5 top-3.5 h-9 rounded-lg bg-white/90 px-3.5 text-[13px] font-medium text-navy transition-colors hover:bg-white">Change cover</Soon>
           </div>
           <div className="flex flex-col gap-4 px-7 pb-[26px] md:flex-row md:items-end md:justify-between">
             <div className="flex flex-col gap-5 md:flex-row md:items-end">
@@ -61,8 +73,8 @@ export default function Profile() {
               <Link href="/projects" className="inline-flex h-11 items-center gap-2 rounded-lg bg-green px-[18px] text-[14px] font-semibold text-white transition-colors hover:bg-green-dark">
                 <LayoutGrid size={16} /> My Projects
               </Link>
-              <button className="h-11 rounded-lg border border-line-strong bg-white px-[18px] text-[14px] font-medium text-navy transition-colors hover:bg-mist">Edit profile</button>
-              <button className="inline-flex h-11 items-center gap-2 rounded-lg bg-yellow px-[18px] text-[14px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
+              <Soon what="Profile editing" className="h-11 rounded-lg border border-line-strong bg-white px-[18px] text-[14px] font-medium text-navy transition-colors hover:bg-mist">Edit profile</Soon>
+              <button type="button" onClick={shareProfile} className="inline-flex h-11 items-center gap-2 rounded-lg bg-yellow px-[18px] text-[14px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
                 <ExternalLink size={16} /> Share profile link
               </button>
             </div>
@@ -116,9 +128,9 @@ export default function Profile() {
                 ].map(([I, l]) => {
                   const Icon = I as typeof Mail;
                   return (
-                    <a key={l as string} href="#" className="flex items-center gap-2.5 hover:text-green">
+                    <Soon key={l as string} what={`Contact by ${l as string}`} className="flex items-center gap-2.5 text-left hover:text-green">
                       <Icon size={18} className="text-green" /> {l as string}
-                    </a>
+                    </Soon>
                   );
                 })}
               </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Camera, PlayCircle, MessageCircle } from "lucide-react";
 import { PublicNav } from "@/components/nav";
+import { Soon } from "@/components/soon";
 import { CourseArt, Photo, Portrait, Scene } from "@/components/art";
 import { COURSE_PHOTOS, SCENES } from "@/lib/photos";
 import { t } from "@/lib/i18n";
@@ -212,15 +213,15 @@ export default function Landing() {
             ].map(([I, name]) => {
               const Icon = I as typeof Camera;
               return (
-                <a key={name as string} href="#" aria-label={name as string} className="flex size-11 items-center justify-center rounded-full bg-navy text-white transition-colors hover:bg-green">
+                <Soon key={name as string} what={`e-kosi on ${name as string}`} ariaLabel={name as string} className="flex size-11 items-center justify-center rounded-full bg-navy text-white transition-colors hover:bg-green">
                   <Icon size={20} />
-                </a>
+                </Soon>
               );
             })}
           </div>
           <div className="flex gap-6 text-[12px] text-navy-soft md:w-[272px] md:flex-col md:items-end md:gap-1.5">
-            <a href="#" className="hover:text-navy">Terms &amp; Conditions</a>
-            <a href="#" className="hover:text-navy">Privacy</a>
+            <Soon what="Terms &amp; Conditions" className="text-left hover:text-navy md:text-right">Terms &amp; Conditions</Soon>
+            <Soon what="The privacy policy" className="text-left hover:text-navy md:text-right">Privacy</Soon>
           </div>
         </div>
       </footer>

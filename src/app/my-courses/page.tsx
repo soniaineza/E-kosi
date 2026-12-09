@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Play, Check, Upload } from "lucide-react";
 import { AppNav } from "@/components/nav";
+import { Soon } from "@/components/soon";
 import { Progress } from "@/components/media";
 import { CourseArt, Scene } from "@/components/art";
 import { COURSE_PHOTOS } from "@/lib/photos";
@@ -145,7 +146,7 @@ export default function MyCourses() {
             <div className="rounded-2xl border border-line-strong bg-white p-[18px]">
               <div className="flex items-center justify-between">
                 <span className="text-[15px] font-semibold text-navy">Downloaded for offline</span>
-                <a href="#" className="text-[12px] font-medium text-green hover:underline">Manage</a>
+                <Soon what="Managing offline downloads" className="text-[12px] font-medium text-green hover:underline">Manage</Soon>
               </div>
               <div className="pt-2">
                 {[
@@ -166,7 +167,7 @@ export default function MyCourses() {
             <div className="rounded-2xl border border-line-strong bg-white p-[18px]">
               <div className="text-[15px] font-semibold text-navy">Monthly plan</div>
               <div className="pt-1 text-[13px] text-ink-muted">Every course included, {DEMO_CONFIG.price} RWF. Renews 8 January 2027</div>
-              <a href="#" className="mt-2.5 inline-block text-[13px] font-medium text-green hover:underline">Manage plan</a>
+              <Soon what="Plan management" className="mt-2.5 inline-block text-[13px] font-medium text-green hover:underline">Manage plan</Soon>
             </div>
           </aside>
         </div>
