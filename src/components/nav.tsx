@@ -58,7 +58,7 @@ export function AppNav({ crumbs, right, search = false, wide = false }: { crumbs
             <Avatar initials={DEMO_CONFIG.learner.initials} size={40} />
           </Link>
           {!crumbs && (
-            <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+            <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
               {open ? <X size={22} /> : <Menu size={22} />}
             </button>
           )}
@@ -88,7 +88,7 @@ export function PublicNav() {
   ];
   return (
     <header className="relative z-40">
-      <div className="mx-auto flex max-w-[1304px] items-center px-5 pt-7 md:px-8">
+      <div className="container-page flex items-center pt-5">
         <Logo />
         <nav className="mx-auto hidden items-center gap-7 md:flex">
           {links.map((l, i) => (
@@ -101,7 +101,7 @@ export function PublicNav() {
           <Link href="/signup" className="rounded-md bg-yellow px-[18px] py-2.5 text-[14px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
             {t("start")}
           </Link>
-          <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+          <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>

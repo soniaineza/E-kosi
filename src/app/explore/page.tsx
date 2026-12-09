@@ -22,11 +22,11 @@ export default function Explore() {
       <AppNav />
 
       <section style={{ background: "radial-gradient(ellipse 1239px 1242px at 85% 30%, #ffe9a8 0%, #f3f7ec 35%, #f6f8f2 65%)" }}>
-        <div className="mx-auto max-w-[1336px] px-4 pb-9 pt-12 md:px-7">
-          <h1 className="font-display text-[32px] leading-[1.1] text-navy md:text-[44px]">
+        <div className="mx-auto max-w-[1336px] px-4 pb-7 pt-8 md:px-7 md:pt-10">
+          <h1 className="type-h2 text-navy md:text-[40px]">
             What do you want to <span className="text-green">learn</span>?
           </h1>
-          <form onSubmit={(e) => e.preventDefault()} className="mt-[22px] flex w-full max-w-[698px] items-center gap-2.5 rounded-[14px] border border-line-strong bg-white p-2" role="search">
+          <form onSubmit={(e) => e.preventDefault()} className="mt-5 flex w-full max-w-[698px] items-center gap-2.5 rounded-[14px] border border-line-strong bg-white p-2" role="search">
             <Search size={18} className="ml-3 shrink-0 text-ink-muted" aria-hidden />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Video editing, Excel, tailoring..." aria-label="Search courses" className="h-12 min-w-0 flex-1 bg-transparent text-[15px] text-navy outline-none placeholder:text-[#757575]" />
             {q && (
@@ -51,10 +51,10 @@ export default function Explore() {
         </div>
       </section>
 
-      <div className="mx-auto flex max-w-[1336px] flex-col gap-10 px-4 pb-14 pt-2 md:px-7">
+      <div className="mx-auto flex max-w-[1336px] flex-col gap-8 px-4 pb-10 pt-2 md:px-7 md:gap-10 md:pb-14">
         {paths.length > 0 && (
           <section>
-            <h2 className="text-[22px] font-semibold text-navy">Start with a goal</h2>
+            <h2 className="font-display text-[22px] text-navy">Start with a goal</h2>
             <p className="pt-1 text-[14px] text-ink-muted">Each path mixes lessons from different teachers and ends with something you can earn from.</p>
             <div className="mt-[18px] grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {paths.map((p) => {
@@ -65,7 +65,7 @@ export default function Explore() {
                   white: { box: "bg-white text-navy border border-line-strong", label: "text-green", meta: "text-ink-muted" },
                 }[p.tone as "green" | "yellow" | "navy" | "white"];
                 return (
-                  <Link key={p.slug} href={`/learn/${p.courses[0]}`} className={`pop-in flex min-h-[180px] flex-col gap-1.5 rounded-2xl p-5 transition-transform hover:-translate-y-0.5 ${tone.box}`}>
+                  <Link key={p.slug} href={`/learn/${p.courses[0]}`} className={`pop-in flex min-h-[156px] flex-col gap-1.5 rounded-2xl p-5 transition-transform hover:-translate-y-0.5 ${tone.box}`}>
                     <div className={`text-[12px] font-semibold ${tone.label}`}>Goal</div>
                     <div className="font-display text-[22px] leading-[1.2]">
                       {p.goal}
@@ -82,7 +82,7 @@ export default function Explore() {
 
         <section>
           <div className="flex items-center justify-between">
-            <h2 className="text-[22px] font-semibold text-navy">Popular courses</h2>
+            <h2 className="font-display text-[22px] text-navy">Popular courses</h2>
             <button
               onClick={() => {
                 setQ("");
@@ -93,7 +93,7 @@ export default function Explore() {
               See all
             </button>
           </div>
-          <div className="mt-[18px] grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {courses.map((c) => (
               <CourseCard key={c.slug} c={c} />
             ))}
@@ -102,7 +102,7 @@ export default function Explore() {
         </section>
 
         <section id="teach" className="scroll-mt-24">
-          <div className="flex flex-col items-start justify-between gap-5 rounded-[20px] border border-line-strong bg-white p-8 md:flex-row md:items-center">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-[20px] border border-line-strong bg-white p-6 md:flex-row md:items-center md:p-8">
             <div>
               <div className="eyebrow">Teach on e-kosi</div>
               <h3 className="pt-1.5 font-display text-[22px] leading-[1.2] text-navy md:text-[24px]">

@@ -2,7 +2,7 @@
 
 A clickable build of the **e-kosi** Figma design (10 Bitz, Kigali), following the e-kosi Developer Brief (29 November 2026).
 
-The screens, text, colours and placeholders are taken from the Figma file as they are. Bracketed values such as `[PRICE]`, `[Teacher name]`, `[Course image]` and `[00K]` are the placeholders used in the design, kept on purpose until the client supplies the real content.
+The screens, text and colours follow the Figma file. The Figma's bracketed placeholders (`[PRICE]`, `[Teacher name]`, `[Course image]` and so on) have been filled with realistic demo content in `src/lib/data.ts`, to be swapped for the client's real content before launch.
 
 ## Run it
 
@@ -38,12 +38,13 @@ Open http://localhost:3000. For a production-like run: `npm run build` then `npm
 
 ## Typography
 
-The Figma file uses Oswald, Orbitron and Poppins. The demo keeps every layout, size and spacing from the file but uses a more refined pair:
+The Figma file uses Oswald, Orbitron and Poppins. On the client's request the demo uses one modern sans-serif, Plus Jakarta Sans, for everything, with weight carrying the hierarchy (800 for the hero, 700 for headings, 400 to 600 for body and labels).
 
-- Instrument Serif for headings (hero, page titles, section titles, big numbers). It has one weight, so headings are set in normal case rather than all caps, and `font-size-adjust` keeps them at the Figma's visual size.
-- Instrument Sans for everything else: body text, buttons, labels, small titles and the logo wordmark.
+> **To confirm:** this departs from the brief and Figma (Orbitron headings, Poppins body). Kept for now; confirm with the stakeholder and update the Figma or the code to match.
 
-Both load from `@fontsource`, so nothing is fetched from Google at runtime. The font tokens live in `src/app/globals.css`.
+- It loads through `next/font/google` in `src/app/layout.tsx`. Next downloads the font at build time and serves it from the site itself, so visitors' browsers never contact Google.
+- The build machine needs to reach Google Fonts (Vercel can). To build offline, point `NEXT_FONT_GOOGLE_MOCKED_RESPONSES` at a file of local font CSS.
+- Type tokens (`type-h1`, `type-h2`, `type-h3`, `type-lead`, `type-body`, `type-label`, `type-caption`) and the page container and section spacing (`container-page`, `section-y`) live in `src/app/globals.css`.
 
 ## What works when clicked
 
@@ -66,5 +67,6 @@ Payment and subscription flow, teacher application and teacher studio, admin pan
 
 ## Content still to come from the client
 
-- Monthly price (`[PRICE]`), real numbers for the landing stats, teacher names and photos, course images, lesson video, subtitles, quiz questions 2 and 3 and the quiz explanations. Placeholders live in `src/lib/data.ts`.
+- Monthly price: the demo uses 5,000 RWF (agreed as the demo figure, December 2026); the launch price is still to be set.
+- Real teacher names and photos, course images, lesson video, subtitles and quiz content. The demo stand-ins live in `src/lib/data.ts`.
 - Note: the Figma cat sheet says the cat appears in quizzes, but the brief's decisions table says it is not shown during lessons or quizzes. The demo follows the brief (no cat in the quiz). Confirm with the client.
