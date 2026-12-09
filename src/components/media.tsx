@@ -4,11 +4,11 @@ import { SafeImg } from "./safe-img";
 export type Tone = "navy" | "yellow" | "sage" | "green" | "pale" | "white";
 
 const TONES: Record<Tone, { bg: string; fg: string }> = {
-  navy: { bg: "#13233A", fg: "#9FB5A8" },
-  yellow: { bg: "#FFC531", fg: "#5A3E00" },
+  navy: { bg: "var(--color-navy)", fg: "#9FB5A8" },
+  yellow: { bg: "var(--color-yellow)", fg: "#5A3E00" },
   sage: { bg: "#E3EBDD", fg: "#5B6B62" },
-  green: { bg: "#1E7A4C", fg: "rgba(255,255,255,0.8)" },
-  pale: { bg: "#C6E3B8", fg: "#155C39" },
+  green: { bg: "var(--color-green)", fg: "rgba(255,255,255,0.8)" },
+  pale: { bg: "#C6E3B8", fg: "var(--color-green-dark)" },
   white: { bg: "#FFFFFF", fg: "#5B6B62" },
 };
 
@@ -35,7 +35,7 @@ export function Media({
   return (
     <div className={`${/\b(absolute|fixed)\b/.test(className) ? "" : "relative "}overflow-hidden ${className}`} style={{ background: t.bg, color: t.fg }}>
       {label && (
-        <span className={`absolute text-[12px] ${corner ? "left-3 top-3" : "inset-0 flex items-center justify-center px-3 text-center"}`}>[{label}]</span>
+        <span className={`absolute text-[14px] ${corner ? "left-3 top-3" : "inset-0 flex items-center justify-center px-3 text-center"}`}>[{label}]</span>
       )}
       {children}
     </div>
@@ -46,7 +46,7 @@ export function Avatar({ initials, size = 36, tone = "sage" }: { initials: strin
   if (PEOPLE[initials])
     return (
       <SafeImg
-        src={px(PEOPLE[initials], size * 2, size * 2)}
+        src={px(PEOPLE[initials])}
         alt={`Photo of ${initials}`}
         loading="lazy"
         decoding="async"

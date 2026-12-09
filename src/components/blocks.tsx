@@ -26,7 +26,7 @@ export function BlockView({ b, allowPdfDownload = true }: { b: Block; allowPdfDo
       <video src={b.src} controls className="w-full rounded-[14px] bg-black" />
     ) : (
       <Scene variant={b.name.includes("behind") ? "barista" : "cafe"} className="aspect-video w-full rounded-[14px]">
-        <span className="absolute left-4 top-3.5 rounded-md bg-black/40 px-2 py-0.5 text-[12px] text-white">{b.name}</span>
+        <span className="absolute left-4 top-3.5 rounded-md bg-black/40 px-2 py-0.5 text-[14px] text-white">{b.name}</span>
         <span className="absolute inset-0 flex items-center justify-center">
           <span className="flex size-16 items-center justify-center rounded-full bg-yellow text-navy md:size-20">
             <Play size={28} fill="currentColor" />
@@ -50,7 +50,7 @@ export function BlockView({ b, allowPdfDownload = true }: { b: Block; allowPdfDo
           <Scene key={n} variant="cafe" className="aspect-[16/9] w-full rounded-[14px]">
             {/* Before and after the colour fix: version 1 leans green, version 2 is warm. */}
             <span className="absolute inset-0" style={{ background: i === 0 ? "rgba(60,140,80,0.28)" : "rgba(255,170,60,0.08)", mixBlendMode: i === 0 ? "color" : "normal" }} />
-            <span className="absolute bottom-2.5 left-3 rounded-md px-2 py-0.5 text-[11px] font-semibold" style={{ background: PAIR[i % 2].bg, color: PAIR[i % 2].fg }}>
+            <span className="absolute bottom-2.5 left-3 rounded-md px-2 py-0.5 text-[13px] font-semibold" style={{ background: PAIR[i % 2].bg, color: PAIR[i % 2].fg }}>
               {i === 0 ? "Version 1" : "Version 2"}
             </span>
           </Scene>
@@ -66,7 +66,7 @@ export function BlockView({ b, allowPdfDownload = true }: { b: Block; allowPdfDo
         ))}
       </div>
       {allowPdfDownload && (
-        <Soon what="PDF download" className="inline-flex items-center gap-2 text-[13px] font-semibold text-green hover:underline">
+        <Soon what="PDF download" className="inline-flex items-center gap-2 text-[15px] font-semibold text-green hover:underline">
           <Download size={16} /> Download PDF
         </Soon>
       )}

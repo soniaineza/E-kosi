@@ -18,7 +18,7 @@ export function LoadingCat({ label = "Loading your lesson", tip = "Tip: download
         <span className="dot2">.</span>
         <span className="dot3">.</span>
       </h2>
-      <p className="mt-3 text-[13px] text-ink-muted">{tip}</p>
+      <p className="mt-3 text-[15px] text-ink-muted">{tip}</p>
     </div>
   );
 }

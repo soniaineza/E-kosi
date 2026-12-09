@@ -88,33 +88,33 @@ export default function FeedbackPage() {
     <div className="min-h-screen bg-mist">
       <AppNav crumbs={[{ label: "My courses", href: "/my-courses" }, { label: "Edit your first video", href: "/learn/edit-your-first-video" }, { label: "Task 2 feedback" }]} />
 
-      <main className="mx-auto flex max-w-[1336px] flex-col gap-[22px] px-4 pb-14 pt-7 md:px-7">
+      <main className="mx-auto flex max-w-[1160px] flex-col gap-4 px-4 pb-10 pt-5 md:px-7">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-[13px] font-semibold text-green">Task 2, version {viewing}</div>
+            <div className="text-[15px] font-semibold text-green">Task 2, version {viewing}</div>
             <h1 className="pt-1 font-display text-[24px] leading-[1.2] text-navy md:text-[28px]">
               {FEEDBACK.title}
             </h1>
           </div>
           <div className="flex items-center gap-2.5">
             {latest.status === "needs" && (
-              <span className="flex h-8 items-center gap-1.5 rounded-full bg-yellow-soft px-3 text-[13px] font-semibold text-yellow-ink">
+              <span className="flex h-8 items-center gap-1.5 rounded-full bg-yellow-soft px-3 text-[15px] font-semibold text-yellow-ink">
                 <span className="size-2 rounded-full bg-[#c9901a]" /> {toFix} {toFix === 1 ? "thing" : "things"} to fix
               </span>
             )}
-            {latest.status === "review" && <span className="flex h-8 items-center rounded-full bg-sage px-3 text-[13px] font-semibold text-navy-soft">Waiting for review</span>}
+            {latest.status === "review" && <span className="flex h-8 items-center rounded-full bg-sage px-3 text-[15px] font-semibold text-navy-soft">Waiting for review</span>}
             {latest.status === "approved" && (
-              <span className="pop-in flex h-8 items-center gap-1.5 rounded-full bg-green px-3 text-[13px] font-semibold text-white">
+              <span className="pop-in flex h-8 items-center gap-1.5 rounded-full bg-green px-3 text-[15px] font-semibold text-white">
                 <CheckCircle2 size={14} /> Approved
               </span>
             )}
             {versions.length === 1 && uploadPct === null && (
-              <button onClick={uploadV2} className="inline-flex h-11 items-center gap-2 rounded-lg bg-yellow px-[18px] text-[14px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
+              <button onClick={uploadV2} className="inline-flex h-11 items-center gap-2 rounded-full bg-yellow px-[18px] text-[16px] font-semibold text-navy transition-colors hover:bg-yellow-hover">
                 <Upload size={16} /> Upload version 2
               </button>
             )}
             {latest.status === "approved" && (
-              <Link href="/projects/new?from=task" className="pop-in inline-flex h-11 items-center gap-2 rounded-lg bg-green px-[18px] text-[14px] font-semibold text-white transition-colors hover:bg-green-dark">
+              <Link href="/projects/new?from=task" className="pop-in inline-flex h-11 items-center gap-2 rounded-full bg-green px-[18px] text-[16px] font-semibold text-white transition-colors hover:bg-green-dark">
                 <Sparkles size={16} /> Add to my portfolio
               </Link>
             )}
@@ -122,7 +122,7 @@ export default function FeedbackPage() {
         </div>
         {uploadPct !== null && (
           <div className="max-w-[420px] rounded-xl border border-line-strong bg-white p-3">
-            <div className="flex justify-between text-[12px] text-navy">
+            <div className="flex justify-between text-[14px] text-navy">
               <span>Version 2</span>
               <span className="tabular-nums">{Math.round(uploadPct)}%</span>
             </div>
@@ -135,7 +135,7 @@ export default function FeedbackPage() {
             <div className="overflow-hidden rounded-2xl bg-player">
               <div className="relative aspect-video w-full cursor-crosshair select-none overflow-hidden" onClick={pinAt}>
                 <Scene variant="cafe" className="absolute inset-0" />
-                <span className="absolute left-4 top-3.5 rounded-md bg-black/40 px-2 py-0.5 text-[12px] text-white">Uwase&apos;s edit, {isPlaying ? "playing" : `paused at ${frameToTime(frame)}`}</span>
+                <span className="absolute left-4 top-3.5 rounded-md bg-black/40 px-2 py-0.5 text-[14px] text-white">Uwase&apos;s edit, {isPlaying ? "playing" : `paused at ${frameToTime(frame)}`}</span>
                 {!isPlaying &&
                   onFrame.map((c) => (
                     <button
@@ -148,12 +148,12 @@ export default function FeedbackPage() {
                       style={{ left: `${c.x}%`, top: `${c.y}%` }}
                       aria-label={`Comment ${c.id}`}
                     >
-                      <span className={`flex size-[34px] shrink-0 items-center justify-center rounded-full text-[14px] font-bold ${c.resolved ? "bg-[#7fb89a] text-player" : "pin-pulse bg-yellow text-navy shadow-[0_0_0_6px_rgba(255,197,49,0.35)]"}`}>{c.id}</span>
-                      {active === c.id && <span className="hidden max-w-[244px] rounded-[10px] bg-white px-3 py-2 text-left text-[13px] leading-[1.4] text-navy md:block">{c.text}</span>}
+                      <span className={`flex size-[34px] shrink-0 items-center justify-center rounded-full text-[16px] font-bold ${c.resolved ? "bg-[#7fb89a] text-player" : "pin-pulse bg-yellow text-navy shadow-[0_0_0_6px_rgba(255,197,49,0.35)]"}`}>{c.id}</span>
+                      {active === c.id && <span className="hidden max-w-[244px] rounded-[10px] bg-white px-3 py-2 text-left text-[15px] leading-[1.4] text-navy md:block">{c.text}</span>}
                     </button>
                   ))}
                 {draftPin && (
-                  <span className="absolute flex size-[34px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-dashed border-white bg-yellow/80 text-[14px] font-bold text-navy" style={{ left: `${draftPin.x}%`, top: `${draftPin.y}%` }}>
+                  <span className="absolute flex size-[34px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-dashed border-white bg-yellow/80 text-[16px] font-bold text-navy" style={{ left: `${draftPin.x}%`, top: `${draftPin.y}%` }}>
                     +
                   </span>
                 )}
@@ -179,7 +179,7 @@ export default function FeedbackPage() {
                         e.stopPropagation();
                         jump(c);
                       }}
-                      className={`absolute top-1.5 flex size-[22px] -translate-x-1/2 items-center justify-center rounded-full text-[11px] font-bold ${markerTone(c)}`}
+                      className={`absolute top-1.5 flex size-[22px] -translate-x-1/2 items-center justify-center rounded-full text-[13px] font-bold ${markerTone(c)}`}
                       style={{ left: `${(c.frame / total) * 100}%` }}
                       aria-label={`Go to comment ${c.id}`}
                     >
@@ -187,20 +187,20 @@ export default function FeedbackPage() {
                     </button>
                   ))}
                 </div>
-                <div className="flex flex-wrap items-center gap-3 pt-2 text-[13px] text-mist">
+                <div className="flex flex-wrap items-center gap-3 pt-2 text-[15px] text-mist">
                   <button onClick={() => setPlaying(!isPlaying)} aria-label={isPlaying ? "Pause" : "Play"} className="flex size-9 items-center justify-center">
                     {isPlaying ? <Pause size={20} fill="currentColor" /> : <Play size={20} fill="currentColor" />}
                   </button>
-                  <button onClick={() => setFrame((f) => Math.max(0, f - 1))} className="flex h-8 items-center gap-0.5 rounded-md border border-[#3e5a4a] px-2.5 text-[12px] transition-colors hover:border-mist" aria-label="Previous frame">
+                  <button onClick={() => setFrame((f) => Math.max(0, f - 1))} className="flex h-8 items-center gap-0.5 rounded-md border border-[#3e5a4a] px-2.5 text-[14px] transition-colors hover:border-mist" aria-label="Previous frame">
                     <ChevronLeft size={13} /> frame
                   </button>
-                  <button onClick={() => setFrame((f) => Math.min(total, f + 1))} className="flex h-8 items-center gap-0.5 rounded-md border border-[#3e5a4a] px-2.5 text-[12px] transition-colors hover:border-mist" aria-label="Next frame">
+                  <button onClick={() => setFrame((f) => Math.min(total, f + 1))} className="flex h-8 items-center gap-0.5 rounded-md border border-[#3e5a4a] px-2.5 text-[14px] transition-colors hover:border-mist" aria-label="Next frame">
                     frame <ChevronRight size={13} />
                   </button>
                   <span>
                     {frameToTime(frame)}, frame {frame} / {total}
                   </span>
-                  {v1 && <span className="ml-auto hidden text-[12px] text-[#9fb5a8] sm:inline">Click the video to pin a comment</span>}
+                  {v1 && <span className="ml-auto hidden text-[14px] text-[#9fb5a8] sm:inline">Click the video to pin a comment</span>}
                 </div>
               </div>
             </div>
@@ -211,48 +211,48 @@ export default function FeedbackPage() {
                   key={v.n}
                   onClick={() => setViewing(v.n)}
                   aria-pressed={viewing === v.n}
-                  className={`h-10 rounded-full px-4 text-[13px] ${viewing === v.n ? "border-2 border-green bg-[#eef4e8] font-semibold text-navy" : "border border-line-strong bg-white text-ink-muted hover:text-navy"}`}
+                  className={`h-10 rounded-full px-4 text-[15px] ${viewing === v.n ? "border-2 border-green bg-green-wash font-semibold text-navy" : "border border-line-strong bg-white text-ink-muted hover:text-navy"}`}
                 >
                   {v.label}
                 </button>
               ))}
-              {versions.length === 1 && <span className="flex h-10 items-center rounded-full border border-dashed border-[#b5c2ae] px-4 text-[13px] text-ink-muted">Version 2, not uploaded</span>}
+              {versions.length === 1 && <span className="flex h-10 items-center rounded-full border border-dashed border-[#b5c2ae] px-4 text-[15px] text-ink-muted">Version 2, not uploaded</span>}
             </div>
           </div>
 
           {/* Comments */}
           <aside className="h-fit overflow-hidden rounded-2xl border border-line-strong bg-white">
-            <div className="flex items-center justify-between border-b border-[#eef2ea] px-[18px] py-4">
+            <div className="flex items-center justify-between border-b border-mist-deep px-[18px] py-4">
               <span className="text-[16px] font-semibold text-navy">{v1 ? `Comments (${shown.length})` : "Teacher review"}</span>
-              {v1 && <span className="text-[12px] text-ink-muted">{shown.filter((c) => c.resolved).length} resolved</span>}
+              {v1 && <span className="text-[14px] text-ink-muted">{shown.filter((c) => c.resolved).length} resolved</span>}
             </div>
             {v1 ? (
               <>
-                <div className="border-b border-[#eef2ea] bg-[#f3f8ef] px-[18px] py-3.5">
+                <div className="border-b border-mist-deep bg-[#f3f8ef] px-[18px] py-3.5">
                   <div className="eyebrow">Teacher&apos;s summary</div>
-                  <p className="pt-1.5 text-[13px] leading-[1.55] text-[#2f4a3a]">{FEEDBACK.summary}</p>
+                  <p className="pt-1.5 text-[15px] leading-[1.55] text-[#2f4a3a]">{FEEDBACK.summary}</p>
                 </div>
                 <div className="max-h-[560px] overflow-auto">
                   {sorted.map((c) => {
                     const on = active === c.id && !c.resolved;
                     return (
-                      <div key={c.id} onClick={() => jump(c)} className={`cursor-pointer border-b px-[18px] py-3.5 transition-colors ${on ? "border-b-yellow border-l-4 border-l-yellow bg-[#fffbeb]" : "border-b-[#eef2ea] hover:bg-mist"}`}>
+                      <div key={c.id} onClick={() => jump(c)} className={`cursor-pointer border-b px-[18px] py-3.5 transition-colors ${on ? "border-b-yellow border-l-4 border-l-yellow bg-[#fffbeb]" : "border-b-mist-deep hover:bg-mist"}`}>
                         <div className="flex items-center gap-2.5">
                           <Avatar initials={c.initials} size={32} tone={c.role === "Teacher" ? "sage" : "yellow"} />
-                          <span className="text-[13px] font-semibold text-navy">{c.author}</span>
-                          {c.role === "Teacher" && <span className="rounded-full bg-green px-2 py-0.5 text-[11px] font-semibold text-white">Teacher</span>}
+                          <span className="text-[15px] font-semibold text-navy">{c.author}</span>
+                          {c.role === "Teacher" && <span className="rounded-full bg-green px-2 py-0.5 text-[13px] font-semibold text-white">Teacher</span>}
                           {c.resolved && (
-                            <span className="flex items-center gap-1 text-[11px] font-semibold text-green">
+                            <span className="flex items-center gap-1 text-[13px] font-semibold text-green">
                               <Check size={12} /> Resolved
                             </span>
                           )}
                         </div>
-                        <span className={`mt-2 inline-block rounded-md px-[9px] py-[3px] text-[12px] font-semibold text-navy ${on ? "bg-yellow" : "bg-[#eef4e8]"}`}>
+                        <span className={`mt-2 inline-block rounded-md px-[9px] py-[3px] text-[14px] font-semibold text-navy ${on ? "bg-yellow" : "bg-green-wash"}`}>
                           {c.id}. {stamp(c.frame)}
                         </span>
-                        <p className={`pt-1.5 text-[14px] leading-[1.5] ${c.resolved ? "text-ink-muted" : "text-navy"}`}>{c.text}</p>
+                        <p className={`pt-1.5 text-[16px] leading-[1.5] ${c.resolved ? "text-ink-muted" : "text-navy"}`}>{c.text}</p>
                         {c.replies?.map((r, k) => (
-                          <div key={k} className="mt-2 rounded-lg bg-mist px-3 py-2 text-[12px] text-navy">
+                          <div key={k} className="mt-2 rounded-lg bg-mist px-3 py-2 text-[14px] text-navy">
                             <b>{r.author}:</b> {r.text}
                           </div>
                         ))}
@@ -268,11 +268,11 @@ export default function FeedbackPage() {
                             }}
                             className="mt-2 flex gap-2"
                           >
-                            <input autoFocus className="h-9 w-full rounded-lg border border-line-strong bg-white px-3 text-[12px] outline-none focus:border-green" value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Write a reply" aria-label="Reply" />
-                            <button className="h-9 rounded-lg bg-green px-3 text-[12px] font-semibold text-white">Send</button>
+                            <input autoFocus className="h-9 w-full rounded-lg border border-line-strong bg-white px-3 text-[14px] outline-none focus:border-green" value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Write a reply" aria-label="Reply" />
+                            <button className="h-9 rounded-lg bg-green px-3 text-[14px] font-semibold text-white">Send</button>
                           </form>
                         ) : c.resolved ? null : (
-                          <div className="flex gap-3.5 pt-2 text-[12px] font-medium" onClick={(e) => e.stopPropagation()}>
+                          <div className="flex gap-3.5 pt-2 text-[14px] font-medium" onClick={(e) => e.stopPropagation()}>
                             <button onClick={() => setReplyTo(c.id)} className="text-green hover:underline">
                               Reply
                             </button>
@@ -286,7 +286,7 @@ export default function FeedbackPage() {
                   })}
                 </div>
                 <div className="flex flex-col items-end gap-2.5 px-[18px] py-3.5">
-                  <label htmlFor="new-comment" className="w-full text-[12px] font-semibold text-ink-muted">
+                  <label htmlFor="new-comment" className="w-full text-[14px] font-semibold text-ink-muted">
                     Add a comment at {stamp(frame)}
                   </label>
                   <textarea
@@ -295,22 +295,22 @@ export default function FeedbackPage() {
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     rows={2}
-                    className="h-[62px] w-full resize-none rounded-[10px] border border-line-strong bg-mist px-3 py-2.5 text-[13px] text-navy outline-none placeholder:text-[#757575] focus:border-green"
+                    className="h-[62px] w-full resize-none rounded-[10px] border border-line-strong bg-mist px-3 py-2.5 text-[15px] text-navy outline-none placeholder:text-[#757575] focus:border-green"
                     placeholder="Reply or ask a question"
                   />
-                  <button onClick={post} className="h-10 rounded-lg bg-green px-[18px] text-[13px] font-semibold text-white transition-colors hover:bg-green-dark">
+                  <button onClick={post} className="h-10 rounded-full bg-green px-[18px] text-[15px] font-semibold text-white transition-colors hover:bg-green-dark">
                     Post comment
                   </button>
                 </div>
               </>
             ) : (
-              <div className="px-5 py-8 text-center text-[13px] text-ink-muted">
+              <div className="px-5 py-8 text-center text-[15px] text-ink-muted">
                 {latest.status === "approved" ? (
                   <div className="pop-in">
                     <CheckCircle2 size={36} className="mx-auto text-green" />
                     <p className="mt-3 font-semibold text-navy">Approved</p>
                     <p className="mt-1">Timing and colour are fixed. This is ready for your portfolio.</p>
-                    <Link href="/projects/new?from=task" className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-green px-[18px] text-[14px] font-semibold text-white">
+                    <Link href="/projects/new?from=task" className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-green px-[18px] text-[16px] font-semibold text-white">
                       Add to my portfolio <ArrowRight size={14} />
                     </Link>
                   </div>

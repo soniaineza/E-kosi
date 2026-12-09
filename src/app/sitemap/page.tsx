@@ -42,9 +42,9 @@ const GROUPS: Group[] = [
     who: "Approved teachers",
     bar: "#C9901A",
     pages: [
-      { name: "Apply to teach", about: "Profile, sample lesson, ID check" },
-      { name: "Teacher studio", about: "Upload lessons, set tasks and quizzes" },
-      { name: "Review queue", about: "Student work waiting for feedback" },
+      { name: "Apply to teach", about: "Profile, sample lesson, ID check", href: "/teach" },
+      { name: "Teacher studio", about: "Upload lessons, set tasks and quizzes", href: "/teach/studio" },
+      { name: "Review queue", about: "Student work waiting for feedback", href: "/teach/studio#review" },
       { name: "Earnings", about: "Watch time, monthly payouts" },
     ],
   },

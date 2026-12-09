@@ -19,7 +19,7 @@ function GoogleG() {
 }
 
 /** Rwandan mobile numbers: 9 digits starting with 7, spaces allowed (the +250 prefix is shown separately). */
-const PHONE = "\\s*0?7[2389]( ?[0-9]){7}\\s*";
+export const PHONE = "\\s*0?7[2389]( ?[0-9]){7}\\s*";
 
 const FIELD = "h-12 w-full rounded-[10px] border border-line-strong bg-white px-3.5 text-[15px] text-navy outline-none placeholder:text-[#757575] focus:border-green focus:ring-2 focus:ring-green/15";
 const SIDEBAR_SUN =
@@ -54,8 +54,8 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
           ))}
         </ul>
         <svg className="absolute bottom-0 left-0" width="600" height="140" viewBox="0 0 600 140" aria-hidden>
-          <path d="M0 52 C90 16 180 10 262 42 C330 14 430 6 600 40 V140 H0Z" fill="#1E7A4C" />
-          <path d="M0 96 C110 72 220 72 320 92 C410 74 510 72 600 84 V140 H0Z" fill="#155C39" />
+          <path d="M0 52 C90 16 180 10 262 42 C330 14 430 6 600 40 V140 H0Z" fill="var(--color-green)" />
+          <path d="M0 96 C110 72 220 72 320 92 C410 74 510 72 600 84 V140 H0Z" fill="var(--color-green-dark)" />
         </svg>
       </div>
 
@@ -81,13 +81,13 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
 
           <div>
             <h2 className="text-[26px] font-semibold text-navy">{signup ? "Create your account" : "Welcome back"}</h2>
-            <p className="pt-1 text-[14px] text-ink-muted">{signup ? "Start learning today. It takes under a minute." : "Log in to pick up where you left off."}</p>
+            <p className="pt-1 text-[16px] text-ink-muted">{signup ? "Start learning today. It takes under a minute." : "Log in to pick up where you left off."}</p>
           </div>
 
           <button type="button" onClick={() => router.push("/my-courses")} className="flex h-12 w-full items-center justify-center gap-2.5 rounded-[10px] border border-line-strong bg-white text-[15px] font-medium text-navy transition-colors hover:bg-mist">
             <GoogleG /> Continue with Google
           </button>
-          <div className="flex items-center gap-3 text-[12px] text-ink-muted">
+          <div className="flex items-center gap-3 text-[14px] text-ink-muted">
             <span className="h-px flex-1 bg-line-strong" /> or <span className="h-px flex-1 bg-line-strong" />
           </div>
 
@@ -99,7 +99,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
                 role="radio"
                 aria-checked={via === v}
                 onClick={() => setVia(v)}
-                className={`h-10 rounded-full text-[14px] ${via === v ? "border-2 border-green bg-[#eef4e8] font-semibold text-navy" : "border border-line-strong bg-white font-medium text-navy-soft"}`}
+                className={`h-10 rounded-full text-[16px] ${via === v ? "border-2 border-green bg-green-wash font-semibold text-navy" : "border border-line-strong bg-white font-medium text-navy-soft"}`}
               >
                 {v === "phone" ? "Phone number" : "Email"}
               </button>
@@ -109,29 +109,29 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
           <div className="flex flex-col gap-3.5 pb-4 lg:min-h-[482px]">
             {signup && (
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-navy">Full name</span>
+                <span className="text-[15px] font-semibold text-navy">Full name</span>
                 <input className={FIELD} name="name" required minLength={2} placeholder="Uwase Mutoni" autoComplete="name" />
               </label>
             )}
 
             {via === "phone" ? (
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-navy">Phone number</span>
+                <span className="text-[15px] font-semibold text-navy">Phone number</span>
                 <div className="flex gap-2">
                   <span className="flex h-[50px] items-center rounded-[10px] border border-line-strong bg-white px-3 text-[15px] text-navy">+250</span>
                   <input className={FIELD} name="phone" required inputMode="tel" pattern={PHONE} title="A Rwandan mobile number, for example 788 123 456" placeholder="78X XXX XXX" autoComplete="tel-national" />
                 </div>
-                <span className="text-[12px] text-ink-muted">We&apos;ll text you a 6-digit code to confirm it&apos;s you.</span>
+                <span className="text-[14px] text-ink-muted">We&apos;ll text you a 6-digit code to confirm it&apos;s you.</span>
               </label>
             ) : (
               <label className="flex flex-col gap-1.5">
-                <span className="text-[13px] font-semibold text-navy">Email</span>
+                <span className="text-[15px] font-semibold text-navy">Email</span>
                 <input className={FIELD} name="email" required type="email" placeholder="you@example.com" autoComplete="email" />
               </label>
             )}
 
             <div className="flex flex-col gap-1.5">
-              <div className="flex justify-between text-[13px] font-semibold text-navy">
+              <div className="flex justify-between text-[15px] font-semibold text-navy">
                 <label htmlFor={`${mode}-password`}>Password</label>
                 {!signup && (
                   <Soon what="Password reset" className="font-medium text-green hover:underline">
@@ -145,7 +145,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
             {signup && (
               <>
                 <div className="flex flex-col gap-1.5">
-                  <span id="learn-in" className="text-[13px] font-semibold text-navy">Learn in</span>
+                  <span id="learn-in" className="text-[15px] font-semibold text-navy">Learn in</span>
                   <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="learn-in">
                     {(
                       [
@@ -159,7 +159,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
                         role="radio"
                         aria-checked={learnIn === l}
                         onClick={() => setLearnIn(l)}
-                        className={`flex h-11 items-center gap-2 rounded-[10px] px-3 text-[14px] text-navy ${learnIn === l ? "border-2 border-green bg-[#eef4e8]" : "border border-line-strong bg-white"}`}
+                        className={`flex h-11 items-center gap-2 rounded-[10px] px-3 text-[16px] text-navy ${learnIn === l ? "border-2 border-green bg-green-wash" : "border border-line-strong bg-white"}`}
                       >
                         <span className={`ml-1 flex size-[13px] items-center justify-center rounded-full border bg-white ${learnIn === l ? "border-green" : "border-[#767676]"}`}>
                           {learnIn === l && <span className="size-[7px] rounded-full bg-green" />}
@@ -169,7 +169,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
                     ))}
                   </div>
                 </div>
-                <label className="flex items-center gap-2.5 text-[13px] leading-[1.5] text-navy-soft">
+                <label className="flex items-center gap-2.5 text-[15px] leading-[1.5] text-navy-soft">
                   <input type="checkbox" name="agree" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="ml-1 size-[18px] accent-green" />
                   <span>
                     I agree to the <Soon what="Terms &amp; Conditions" className="font-medium text-green underline-offset-2 hover:underline">Terms</Soon> and{" "}
@@ -179,18 +179,18 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
               </>
             )}
 
-            <button className="mt-1 h-[52px] w-full rounded-[10px] bg-yellow text-[16px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">{signup ? "Create account" : "Log in"}</button>
+            <button className="mt-1 h-[52px] w-full rounded-[10px] bg-yellow text-[16px] font-semibold text-navy transition-colors hover:bg-yellow-hover">{signup ? "Create account" : "Log in"}</button>
           </div>
 
-          <p className="text-center text-[14px] text-ink-muted">
+          <p className="text-center text-[16px] text-ink-muted">
             {signup ? "Already have an account? " : "New to e-kosi? "}
             <Link href={signup ? "/login" : "/signup"} className="font-semibold text-green underline">
               {signup ? "Log in" : "Create an account"}
             </Link>
           </p>
-          <p className="text-center text-[12px] text-ink-muted">
+          <p className="text-center text-[14px] text-ink-muted">
             Want to teach on e-kosi?{" "}
-            <Link href="/explore#teach" className="text-green hover:underline">
+            <Link href="/teach" className="text-green hover:underline">
               Apply here
             </Link>
           </p>

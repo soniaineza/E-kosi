@@ -7,9 +7,9 @@ import { SafeImg } from "./safe-img";
 const pos = (className: string) => (/\b(absolute|fixed)\b/.test(className) ? "" : "relative");
 
 /** A cropped photo filling its box. Plain img: Pexels already serves the size we ask for. */
-export function Photo({ id, w, h, alt = "", className = "", position = "center" }: { id: string; w: number; h?: number; alt?: string; className?: string; position?: string }) {
+export function Photo({ id, alt = "", className = "", position = "center" }: { id: string; w: number; h?: number; alt?: string; className?: string; position?: string }) {
   return (
-    <SafeImg src={px(id, w * 2, h ? h * 2 : undefined)} alt={alt} loading="lazy" decoding="async" className={`absolute inset-0 size-full object-cover ${className}`} style={{ objectPosition: position }} />
+    <SafeImg src={px(id)} alt={alt} loading="lazy" decoding="async" className={`absolute inset-0 size-full object-cover ${className}`} style={{ objectPosition: position }} />
   );
 }
 
@@ -19,11 +19,11 @@ export function Photo({ id, w, h, alt = "", className = "", position = "center" 
  */
 
 const COVER_TONES = {
-  yellow: { bg: "#FFC531", hill1: "#F2B21C", hill2: "#E2A10F", ink: "#13233A", sun: "#FFE07A" },
-  green: { bg: "#1E7A4C", hill1: "#196A41", hill2: "#155C39", ink: "#FFE07A", sun: "#3E9B5F" },
-  navy: { bg: "#13233A", hill1: "#1B3150", hill2: "#22406A", ink: "#FFC531", sun: "#2A4B78" },
-  sage: { bg: "#E3EBDD", hill1: "#D3E0CA", hill2: "#C6E3B8", ink: "#1E7A4C", sun: "#F3F7EC" },
-  pale: { bg: "#C6E3B8", hill1: "#B2D7A1", hill2: "#8CC67A", ink: "#155C39", sun: "#E8F3E4" },
+  yellow: { bg: "var(--color-yellow)", hill1: "#F2B21C", hill2: "#E2A10F", ink: "var(--color-navy)", sun: "#FFE07A" },
+  green: { bg: "var(--color-green)", hill1: "#196A41", hill2: "var(--color-green-dark)", ink: "#FFE07A", sun: "#3E9B5F" },
+  navy: { bg: "var(--color-navy)", hill1: "#1B3150", hill2: "#22406A", ink: "var(--color-yellow)", sun: "#2A4B78" },
+  sage: { bg: "#E3EBDD", hill1: "#D3E0CA", hill2: "#C6E3B8", ink: "var(--color-green)", sun: "#F3F7EC" },
+  pale: { bg: "#C6E3B8", hill1: "#B2D7A1", hill2: "#8CC67A", ink: "var(--color-green-dark)", sun: "#E8F3E4" },
 } as const;
 export type ArtTone = keyof typeof COVER_TONES;
 
@@ -59,7 +59,7 @@ export function CourseArt({ category, tone = "sage", icon, compact = false, phot
         <path d="M0 30 C50 8 100 6 150 24 C200 4 250 6 300 22 V70 H0Z" fill={t.hill1} />
         <path d="M0 50 C70 36 140 36 200 46 C240 40 270 40 300 44 V70 H0Z" fill={t.hill2} />
       </svg>
-      <span className="absolute left-4 top-4 flex size-11 items-center justify-center rounded-xl bg-white/90" style={{ color: tone === "yellow" ? "#13233A" : "#1E7A4C" }}>
+      <span className="absolute left-4 top-4 flex size-11 items-center justify-center rounded-xl bg-white/90" style={{ color: tone === "yellow" ? "var(--color-navy)" : "var(--color-green)" }}>
         <Icon size={22} strokeWidth={1.75} />
       </span>
       <span className="absolute bottom-3 right-4" style={{ color: t.ink }}>
@@ -70,7 +70,7 @@ export function CourseArt({ category, tone = "sage", icon, compact = false, phot
 }
 
 const SKIN = ["#8D5524", "#6B3E1F", "#A0673A", "#7A4A2A", "#5C3317", "#9A5E34"];
-const SHIRTS = ["#1E7A4C", "#FFC531", "#13233A", "#D40046", "#3E9B5F", "#C9901A"];
+const SHIRTS = ["var(--color-green)", "var(--color-yellow)", "var(--color-navy)", "#D40046", "#3E9B5F", "#C9901A"];
 
 /** A simple illustrated portrait for a teacher or learner. Picks colours from the initials so each person differs. */
 export function Portrait({ initials, className = "", bg = "#E3EBDD" }: { initials: string; className?: string; bg?: string }) {
@@ -114,13 +114,13 @@ export function IllustratedScene({ variant = "dusk", className = "", children }:
         <svg className="absolute inset-0 size-full" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden>
           <defs>
             <linearGradient id="sky-dusk" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#13233A" />
+              <stop offset="0" stopColor="var(--color-navy)" />
               <stop offset="0.55" stopColor="#3B4A6B" />
               <stop offset="1" stopColor="#E8935A" />
             </linearGradient>
           </defs>
           <rect width="160" height="90" fill="url(#sky-dusk)" />
-          <circle cx="112" cy="58" r="11" fill="#FFC531" opacity="0.9" />
+          <circle cx="112" cy="58" r="11" fill="var(--color-yellow)" opacity="0.9" />
           <path d="M0 62 C25 50 50 49 75 58 C100 47 130 48 160 56 V90 H0Z" fill="#1E3A2C" />
           <path d="M0 72 C35 64 70 64 100 70 C120 66 140 66 160 69 V90 H0Z" fill="#14281F" />
           {[...Array(14)].map((_, i) => (
@@ -141,7 +141,7 @@ export function IllustratedScene({ variant = "dusk", className = "", children }:
             <g key={x}>
               <line x1={x} y1="0" x2={x} y2="22" stroke="#1A100A" strokeWidth="0.6" />
               <path d={`M${x - 7} 28 L${x + 7} 28 L${x + 4} 22 L${x - 4} 22Z`} fill="#C9901A" />
-              <circle cx={x} cy="31" r="9" fill="#FFC531" opacity="0.16" />
+              <circle cx={x} cy="31" r="9" fill="var(--color-yellow)" opacity="0.16" />
             </g>
           ))}
           <rect x="0" y="62" width="160" height="28" fill="#3A2416" />
@@ -153,16 +153,16 @@ export function IllustratedScene({ variant = "dusk", className = "", children }:
       )}
       {variant === "studio" && (
         <svg className="absolute inset-0 size-full" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden>
-          <rect width="160" height="90" fill="#13233A" />
+          <rect width="160" height="90" fill="var(--color-navy)" />
           <rect x="18" y="16" width="70" height="44" rx="3" fill="#1B3150" />
           <rect x="22" y="20" width="62" height="30" rx="2" fill="#2A4B78" />
           {[...Array(12)].map((_, i) => (
-            <rect key={i} x={24 + i * 5} y={53 - ((i * 7) % 5)} width="3" height={2 + ((i * 7) % 5)} fill="#FFC531" opacity="0.85" />
+            <rect key={i} x={24 + i * 5} y={53 - ((i * 7) % 5)} width="3" height={2 + ((i * 7) % 5)} fill="var(--color-yellow)" opacity="0.85" />
           ))}
           <rect x="22" y="56" width="62" height="2" rx="1" fill="#3E9B5F" />
           <rect x="100" y="26" width="42" height="6" rx="3" fill="#2A4B78" />
           <rect x="100" y="38" width="32" height="6" rx="3" fill="#2A4B78" />
-          <rect x="100" y="50" width="38" height="6" rx="3" fill="#1E7A4C" />
+          <rect x="100" y="50" width="38" height="6" rx="3" fill="var(--color-green)" />
         </svg>
       )}
       {children}

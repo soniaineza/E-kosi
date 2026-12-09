@@ -1,10 +1,9 @@
 /**
  * Demo photography from Pexels (free for commercial use, no attribution required:
- * https://www.pexels.com/license/). Loaded straight from the Pexels CDN at the size needed.
- * Replace with 10 Bitz's own photos before launch.
+ * https://www.pexels.com/license/). Saved in public/photos so the pages do not depend on a slow
+ * outside server. Replace with 10 Bitz's own photos before launch.
  */
-export const px = (id: string, w: number, h?: number) =>
-  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}${h ? `&h=${h}&fit=crop` : ""}`;
+export const px = (id: string) => `/photos/${id}.jpg`;
 
 /** Portraits, keyed by the initials used across the demo. */
 export const PEOPLE: Record<string, string> = {
