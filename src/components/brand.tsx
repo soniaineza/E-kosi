@@ -21,7 +21,7 @@ export function LogoIcon({ size = 32, className = "" }: { size?: number; classNa
 export function Logo({ href = "/", light = false, size = "lg" }: { href?: string; light?: boolean; size?: "lg" | "sm" }) {
   const sm = size === "sm";
   return (
-    <Link href={href} className={`flex shrink-0 items-center ${sm ? "gap-2" : "gap-2.5"}`} aria-label="e-kosi home">
+    <Link href={href} className={`flex shrink-0 items-center ${sm ? "gap-2" : "gap-2.5"}`} aria-label="e-kosi">
       <LogoIcon size={sm ? 30 : 36} />
       <span className={`font-bold leading-none tracking-[-0.02em] ${sm ? "text-[19px]" : "text-[23px]"} ${light ? "text-white" : "text-green"}`}>
         e-kosi

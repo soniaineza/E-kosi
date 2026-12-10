@@ -6,17 +6,18 @@ import { useState } from "react";
 import { BookOpen, Compass, FolderOpen, Search, Menu, X } from "lucide-react";
 import { Logo } from "./brand";
 import { Avatar } from "./media";
-import { t } from "@/lib/i18n";
+import { LanguageSwitcher, useT } from "@/lib/i18n";
 import { DEMO_CONFIG } from "@/lib/data";
 
 /** Top bar for signed-in learners, as in the Figma screens. */
 export function AppNav({ crumbs, right, search = false, wide = false }: { crumbs?: { label: string; href?: string }[]; right?: React.ReactNode; search?: boolean; wide?: boolean }) {
   const path = usePathname();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const links = [
-    { href: "/my-courses", label: t("myCourses"), icon: BookOpen },
-    { href: "/explore", label: t("explore"), icon: Compass },
-    { href: "/profile", label: t("portfolio"), icon: FolderOpen },
+    { href: "/my-courses", label: t("nav.myCourses"), icon: BookOpen },
+    { href: "/explore", label: t("nav.explore"), icon: Compass },
+    { href: "/profile", label: t("nav.portfolio"), icon: FolderOpen },
   ];
   const active = (href: string) => (href === "/profile" ? path.startsWith("/profile") || path.startsWith("/projects") : path.startsWith(href));
   return (
@@ -24,7 +25,7 @@ export function AppNav({ crumbs, right, search = false, wide = false }: { crumbs
       <div className={`mx-auto flex items-center px-4 py-3.5 md:px-7 ${wide ? "max-w-[calc(var(--page)+7.5rem)] gap-[18px]" : "max-w-[var(--page)] gap-7"}`}>
         <Logo href="/my-courses" size="sm" />
         {crumbs ? (
-          <nav className="hidden min-w-0 items-center gap-1 truncate text-[15px] text-ink-muted md:flex" aria-label="Breadcrumb">
+          <nav className="hidden min-w-0 items-center gap-1 truncate text-[15px] text-ink-muted md:flex" aria-label={t("nav.breadcrumb")}>
             {crumbs.map((c, i) => (
               <span key={i} className="flex items-center gap-1 truncate">
                 {i > 0 && <span>/</span>}
@@ -50,16 +51,17 @@ export function AppNav({ crumbs, right, search = false, wide = false }: { crumbs
         )}
         <div className="ml-auto flex items-center gap-3">
           {right}
+          <LanguageSwitcher />
           {search && (
             <Link href="/explore" className="hidden w-72 h-10 items-center gap-2.5 rounded-full border border-line-strong bg-mist px-4 text-[16px] text-ink-muted transition-colors hover:border-green lg:flex">
-              <Search size={14} /> {t("search")}
+              <Search size={14} /> {t("nav.search")}
             </Link>
           )}
-          <Link href="/profile" aria-label="Your profile">
+          <Link href="/profile" aria-label={t("nav.profile")}>
             <Avatar initials={DEMO_CONFIG.learner.initials} size={40} />
           </Link>
           {!crumbs && (
-            <button className="text-navy md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
+            <button className="text-navy md:hidden" onClick={() => setOpen(!open)} aria-label={t("nav.menu")} aria-expanded={open}>
               {open ? <X size={22} /> : <Menu size={22} />}
             </button>
           )}
@@ -81,12 +83,13 @@ export function AppNav({ crumbs, right, search = false, wide = false }: { crumbs
 
 /** Top bar for the public landing page. */
 export function PublicNav() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const links = [
-    { href: "/explore", label: t("courses") },
-    { href: "/#paths", label: t("paths") },
-    { href: "/teach", label: t("teach") },
-    { href: "/#pricing", label: t("pricing") },
+    { href: "/explore", label: t("nav.courses") },
+    { href: "/#paths", label: t("nav.paths") },
+    { href: "/teach", label: t("nav.teach") },
+    { href: "/#pricing", label: t("nav.pricing") },
   ];
   return (
     <header className="relative z-40 border-b border-line-strong bg-white">
@@ -99,17 +102,18 @@ export function PublicNav() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <LanguageSwitcher />
           <Link href="/explore" className="hidden w-64 h-10 items-center gap-2.5 rounded-full border border-line-strong bg-mist px-4 text-[16px] text-ink-muted transition-colors hover:border-green lg:flex">
-            <Search size={15} /> {t("search")}
+            <Search size={15} /> {t("nav.search")}
           </Link>
           <Link href="/login" className="hidden px-1 text-[16px] font-semibold text-navy hover:text-green sm:block">
-            Log in
+            {t("nav.login")}
           </Link>
-          <Link href="/signup" className="rounded-full bg-yellow px-[18px] py-2 text-[16px] font-semibold text-navy transition-colors hover:bg-yellow-hover">
-            {t("start")}
+          <Link href="/signup" className="rounded-full bg-yellow px-[18px] py-2 max-[360px]:hidden text-[16px] font-semibold text-navy transition-colors hover:bg-yellow-hover">
+            {t("cta.start")}
           </Link>
-          <button className="text-navy md:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
+          <button className="text-navy md:hidden" onClick={() => setOpen(!open)} aria-label={t("nav.menu")} aria-expanded={open}>
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>

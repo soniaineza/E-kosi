@@ -12,7 +12,7 @@ type Params = Promise<{ slug: string }>;
 
 export default function ProjectPage({ params }: { params: Params }) {
   return (
-    <Suspense fallback={<LoadingCat label="Loading the project" />}>
+    <Suspense fallback={<LoadingCat what="project" />}>
       <Project params={params} />
     </Suspense>
   );
