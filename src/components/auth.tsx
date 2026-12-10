@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { Logo } from "./brand";
 import { Soon } from "./soon";
+import { LanguageSwitcher, useT } from "@/lib/i18n";
 
 function GoogleG() {
   return (
@@ -28,6 +29,7 @@ const SIDEBAR_SUN =
 /** Sign up and Log in, as designed in the Figma file. */
 export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
   const router = useRouter();
+  const t = useT();
   const [via, setVia] = useState<"phone" | "email">("phone");
   const [learnIn, setLearnIn] = useState<"rw" | "en">("rw");
   const [agree, setAgree] = useState(false);
@@ -38,18 +40,18 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
       <div className="relative hidden overflow-hidden px-14 py-12 lg:block" style={{ background: SIDEBAR_SUN }}>
         <Logo />
         <h1 className="pt-16 font-display text-[40px] leading-[1.12] text-navy">
-          Learn it.
+          {t("hero.line1")}
           <br />
-          <span className="text-green">Earn</span> from it.
+          <span className="text-green">{t("hero.highlight")}</span> {t("hero.line2")}
         </h1>
-        <p className="max-w-[420px] pt-4 text-[16px] leading-[1.6] text-navy-soft">Iga. Kora. Tera imbere. Video lessons from Rwanda&apos;s best teachers, with real feedback on everything you make.</p>
+        <p className="max-w-[420px] pt-4 text-[16px] leading-[1.6] text-navy-soft">{t("footer.motto")} {t("auth.side")}</p>
         <ul className="flex flex-col gap-3 pt-7">
-          {["Every course for one monthly price", "Download lessons to watch offline", "A portfolio you can send to clients"].map((x) => (
+          {(["benefit.everyCourse", "benefit.offline", "benefit.portfolio"] as const).map((x) => (
             <li key={x} className="flex items-center gap-2.5 text-[15px] text-navy">
               <span className="flex size-[26px] items-center justify-center rounded-full bg-green text-white">
                 <Check size={13} strokeWidth={3} />
               </span>
-              {x}
+              {t(x)}
             </li>
           ))}
         </ul>
@@ -60,8 +62,11 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
       </div>
 
       <div className="flex flex-col items-center justify-center px-5 py-10 lg:p-10">
-        <div className="flex w-full max-w-[440px] lg:hidden">
-          <Logo />
+        <div className="flex w-full max-w-[440px] items-center justify-between gap-3">
+          <span className="lg:invisible">
+            <Logo />
+          </span>
+          <LanguageSwitcher />
         </div>
         <form
           className="mt-6 flex w-full max-w-[440px] flex-col gap-5 lg:mt-0"
@@ -70,28 +75,28 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
             router.push("/my-courses");
           }}
         >
-          <div className="grid grid-cols-2 gap-1 rounded-xl bg-sage p-1 text-[15px]" role="tablist" aria-label="Sign up or log in">
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-sage p-1 text-[15px]" role="tablist" aria-label={t("auth.tabs")}>
             <Link href="/signup" role="tab" aria-selected={signup} className={`flex h-11 items-center justify-center rounded-[9px] ${signup ? "bg-white font-semibold text-navy" : "font-medium text-navy-soft hover:text-navy"}`}>
-              Sign up
+              {t("auth.signup")}
             </Link>
             <Link href="/login" role="tab" aria-selected={!signup} className={`flex h-11 items-center justify-center rounded-[9px] ${!signup ? "bg-white font-semibold text-navy" : "font-medium text-navy-soft hover:text-navy"}`}>
-              Log in
+              {t("auth.login")}
             </Link>
           </div>
 
           <div>
-            <h2 className="text-[26px] font-semibold text-navy">{signup ? "Create your account" : "Welcome back"}</h2>
-            <p className="pt-1 text-[16px] text-ink-muted">{signup ? "Start learning today. It takes under a minute." : "Log in to pick up where you left off."}</p>
+            <h2 className="text-[26px] font-semibold text-navy">{t(signup ? "auth.createTitle" : "auth.welcome")}</h2>
+            <p className="pt-1 text-[16px] text-ink-muted">{t(signup ? "auth.createLead" : "auth.welcomeLead")}</p>
           </div>
 
           <button type="button" onClick={() => router.push("/my-courses")} className="flex h-12 w-full items-center justify-center gap-2.5 rounded-[10px] border border-line-strong bg-white text-[15px] font-medium text-navy transition-colors hover:bg-mist">
-            <GoogleG /> Continue with Google
+            <GoogleG /> {t("auth.google")}
           </button>
           <div className="flex items-center gap-3 text-[14px] text-ink-muted">
-            <span className="h-px flex-1 bg-line-strong" /> or <span className="h-px flex-1 bg-line-strong" />
+            <span className="h-px flex-1 bg-line-strong" /> {t("auth.or")} <span className="h-px flex-1 bg-line-strong" />
           </div>
 
-          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Use phone or email">
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t("auth.via")}>
             {(["phone", "email"] as const).map((v) => (
               <button
                 type="button"
@@ -101,7 +106,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
                 onClick={() => setVia(v)}
                 className={`h-10 rounded-full text-[16px] ${via === v ? "border-2 border-green bg-green-wash font-semibold text-navy" : "border border-line-strong bg-white font-medium text-navy-soft"}`}
               >
-                {v === "phone" ? "Phone number" : "Email"}
+                {t(v === "phone" ? "auth.phone" : "auth.email")}
               </button>
             ))}
           </div>
@@ -109,48 +114,48 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
           <div className="flex flex-col gap-3.5 pb-4 lg:min-h-[482px]">
             {signup && (
               <label className="flex flex-col gap-1.5">
-                <span className="text-[15px] font-semibold text-navy">Full name</span>
+                <span className="text-[15px] font-semibold text-navy">{t("auth.name")}</span>
                 <input className={FIELD} name="name" required minLength={2} placeholder="Uwase Mutoni" autoComplete="name" />
               </label>
             )}
 
             {via === "phone" ? (
               <label className="flex flex-col gap-1.5">
-                <span className="text-[15px] font-semibold text-navy">Phone number</span>
+                <span className="text-[15px] font-semibold text-navy">{t("auth.phone")}</span>
                 <div className="flex gap-2">
                   <span className="flex h-[50px] items-center rounded-[10px] border border-line-strong bg-white px-3 text-[15px] text-navy">+250</span>
-                  <input className={FIELD} name="phone" required inputMode="tel" pattern={PHONE} title="A Rwandan mobile number, for example 788 123 456" placeholder="78X XXX XXX" autoComplete="tel-national" />
+                  <input className={FIELD} name="phone" required inputMode="tel" pattern={PHONE} title={t("auth.phoneHelp")} placeholder="78X XXX XXX" autoComplete="tel-national" />
                 </div>
-                <span className="text-[14px] text-ink-muted">We&apos;ll text you a 6-digit code to confirm it&apos;s you.</span>
+                <span className="text-[14px] text-ink-muted">{t("auth.code")}</span>
               </label>
             ) : (
               <label className="flex flex-col gap-1.5">
-                <span className="text-[15px] font-semibold text-navy">Email</span>
-                <input className={FIELD} name="email" required type="email" placeholder="you@example.com" autoComplete="email" />
+                <span className="text-[15px] font-semibold text-navy">{t("auth.email")}</span>
+                <input className={FIELD} name="email" required type="email" placeholder={t("auth.emailPlaceholder")} autoComplete="email" />
               </label>
             )}
 
             <div className="flex flex-col gap-1.5">
               <div className="flex justify-between text-[15px] font-semibold text-navy">
-                <label htmlFor={`${mode}-password`}>Password</label>
+                <label htmlFor={`${mode}-password`}>{t("auth.password")}</label>
                 {!signup && (
-                  <Soon what="Password reset" className="font-medium text-green hover:underline">
-                    Forgot password?
+                  <Soon what={t("auth.reset")} className="font-medium text-green hover:underline">
+                    {t("auth.forgot")}
                   </Soon>
                 )}
               </div>
-              <input id={`${mode}-password`} className={FIELD} name="password" required minLength={signup ? 8 : undefined} type="password" placeholder={signup ? "At least 8 characters" : "Your password"} autoComplete={signup ? "new-password" : "current-password"} />
+              <input id={`${mode}-password`} className={FIELD} name="password" required minLength={signup ? 8 : undefined} type="password" placeholder={t(signup ? "auth.newPassword" : "auth.yourPassword")} autoComplete={signup ? "new-password" : "current-password"} />
             </div>
 
             {signup && (
               <>
                 <div className="flex flex-col gap-1.5">
-                  <span id="learn-in" className="text-[15px] font-semibold text-navy">Learn in</span>
+                  <span id="learn-in" className="text-[15px] font-semibold text-navy">{t("auth.learnIn")}</span>
                   <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="learn-in">
                     {(
                       [
-                        ["rw", "Kinyarwanda"],
-                        ["en", "English"],
+                        ["rw", "lang.rw"],
+                        ["en", "lang.en"],
                       ] as const
                     ).map(([l, label]) => (
                       <button
@@ -164,7 +169,7 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
                         <span className={`ml-1 flex size-[13px] items-center justify-center rounded-full border bg-white ${learnIn === l ? "border-green" : "border-[#767676]"}`}>
                           {learnIn === l && <span className="size-[7px] rounded-full bg-green" />}
                         </span>
-                        {label}
+                        {t(label)}
                       </button>
                     ))}
                   </div>
@@ -172,26 +177,26 @@ export function AuthScreen({ mode }: { mode: "signup" | "login" }) {
                 <label className="flex items-center gap-2.5 text-[15px] leading-[1.5] text-navy-soft">
                   <input type="checkbox" name="agree" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="ml-1 size-[18px] accent-green" />
                   <span>
-                    I agree to the <Soon what="Terms &amp; Conditions" className="font-medium text-green underline-offset-2 hover:underline">Terms</Soon> and{" "}
-                    <Soon what="The privacy policy" className="font-medium text-green underline-offset-2 hover:underline">Privacy Policy</Soon>
+                    {t("auth.agree")} <Soon what={t("auth.terms")} className="font-medium text-green underline-offset-2 hover:underline">{t("auth.terms")}</Soon> {t("auth.and")}{" "}
+                    <Soon what={t("auth.privacy")} className="font-medium text-green underline-offset-2 hover:underline">{t("auth.privacy")}</Soon>
                   </span>
                 </label>
               </>
             )}
 
-            <button className="mt-1 h-[52px] w-full rounded-[10px] bg-yellow text-[16px] font-semibold text-navy transition-colors hover:bg-yellow-hover">{signup ? "Create account" : "Log in"}</button>
+            <button className="mt-1 h-[52px] w-full rounded-[10px] bg-yellow text-[16px] font-semibold text-navy transition-colors hover:bg-yellow-hover">{t(signup ? "auth.create" : "auth.login")}</button>
           </div>
 
           <p className="text-center text-[16px] text-ink-muted">
-            {signup ? "Already have an account? " : "New to e-kosi? "}
+            {t(signup ? "auth.have" : "auth.new")}{" "}
             <Link href={signup ? "/login" : "/signup"} className="font-semibold text-green underline">
-              {signup ? "Log in" : "Create an account"}
+              {t(signup ? "auth.login" : "auth.createAn")}
             </Link>
           </p>
           <p className="text-center text-[14px] text-ink-muted">
-            Want to teach on e-kosi?{" "}
+            {t("auth.wantTeach")}{" "}
             <Link href="/teach" className="text-green hover:underline">
-              Apply here
+              {t("auth.apply")}
             </Link>
           </p>
         </form>

@@ -8,12 +8,13 @@ import { Progress } from "@/components/media";
 import { CourseArt, Scene } from "@/components/art";
 import { COURSE_PHOTOS } from "@/lib/photos";
 import { courseIcon, courseTone } from "@/components/course-card";
-import { t } from "@/lib/i18n";
+import { useT } from "@/lib/i18n";
 import { courseBySlug, COURSES, DEMO_CONFIG, lessonCount } from "@/lib/data";
 
 const MY = ["edit-your-first-video", "excel-and-canva", "sell-on-whatsapp"];
 
 export default function MyCourses() {
+  const t = useT();
   const video = courseBySlug("edit-your-first-video")!;
   const total = lessonCount(video);
 
@@ -25,9 +26,9 @@ export default function MyCourses() {
       <main className="mx-auto flex max-w-[var(--page)] flex-col gap-5 px-4 pb-10 pt-5 md:px-7">
         <div>
           <h1 className="font-display text-[28px] text-navy md:text-[32px]">
-            {t("hello")}, {DEMO_CONFIG.learner.firstName}
+            {t("learner.hello")}, {DEMO_CONFIG.learner.firstName}
           </h1>
-          <p className="pt-1.5 text-[15px] text-ink-muted">{t("pickUp")}</p>
+          <p className="pt-1.5 text-[15px] text-ink-muted">{t("learner.pickUp")}</p>
         </div>
 
         {/* Resume card */}
@@ -57,7 +58,7 @@ export default function MyCourses() {
             </div>
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
               <Link href={`/learn/${video.slug}`} className="flex h-12 items-center rounded-full bg-yellow px-6 text-[15px] font-semibold text-navy transition-colors hover:bg-yellow-hover">
-                {t("resume")}
+                {t("learner.resume")}
               </Link>
               <Link href={`/learn/${video.slug}#outline`} className="flex h-[50px] items-center rounded-[10px] border border-line-strong px-5 text-[15px] font-medium text-navy transition-colors hover:bg-mist">
                 Course outline

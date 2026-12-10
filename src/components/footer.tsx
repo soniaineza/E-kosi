@@ -1,11 +1,15 @@
+"use client";
+
 import Link from "next/link";
 import { Soon } from "./soon";
 import { CATEGORIES } from "@/lib/data";
+import { useT } from "@/lib/i18n";
 
 const LINK = "text-left text-[15px] text-navy-soft hover:text-navy";
 
 /** Multi-column footer for the public and browsing pages. */
 export function SiteFooter() {
+  const t = useT();
   return (
     <footer className="border-t border-line bg-white">
       <div className="container-page grid grid-cols-2 gap-x-6 gap-y-7 py-9 md:grid-cols-4">
@@ -13,27 +17,27 @@ export function SiteFooter() {
           <Link href="/" className="text-[22px] font-bold tracking-[-0.02em] text-green">
             e-kosi
           </Link>
-          <p className="max-w-[220px] pt-1 text-[14px] leading-[1.5] text-ink-muted">Iga. Kora. Tera imbere. A 10 Bitz project, Kigali</p>
+          <p className="max-w-[220px] pt-1 text-[14px] leading-[1.5] text-ink-muted">{t("footer.motto")} {t("footer.project")}</p>
         </div>
-        <FooterColumn title="Categories">
+        <FooterColumn title={t("footer.categories")}>
           {CATEGORIES.map((c) => (
             <Link key={c} href="/explore" className={LINK}>
-              {c} courses
+              {t("footer.categoryCourses", { name: t(`category.${c}`) })}
             </Link>
           ))}
         </FooterColumn>
         <FooterColumn title="e-kosi">
-          <Link href="/explore" className={LINK}>All courses</Link>
-          <Link href="/projects" className={LINK}>Projects</Link>
-          <Link href="/#pricing" className={LINK}>Pricing</Link>
-          <Link href="/teach" className={LINK}>Teach on e-kosi</Link>
+          <Link href="/explore" className={LINK}>{t("footer.allCourses")}</Link>
+          <Link href="/projects" className={LINK}>{t("footer.projects")}</Link>
+          <Link href="/#pricing" className={LINK}>{t("nav.pricing")}</Link>
+          <Link href="/teach" className={LINK}>{t("nav.teach")}</Link>
         </FooterColumn>
-        <FooterColumn title="Follow and support">
+        <FooterColumn title={t("footer.follow")}>
           {["Instagram", "YouTube", "WhatsApp"].map((n) => (
-            <Soon key={n} what={`e-kosi on ${n}`} className={LINK}>{n}</Soon>
+            <Soon key={n} what={t("footer.social", { name: n })} className={LINK}>{n}</Soon>
           ))}
-          <Soon what="Terms &amp; Conditions" className={LINK}>Terms &amp; Conditions</Soon>
-          <Soon what="The privacy policy" className={LINK}>Privacy</Soon>
+          <Soon what={t("footer.terms")} className={LINK}>{t("footer.terms")}</Soon>
+          <Soon what={t("auth.privacy")} className={LINK}>{t("footer.privacy")}</Soon>
         </FooterColumn>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/lib/i18n";
 
 /**
  * Controls for features the brief lists as "not designed yet" or that need real accounts
@@ -14,13 +15,10 @@ export function announce(message: string) {
   window.dispatchEvent(new CustomEvent(EVENT, { detail: message }));
 }
 
-export function announceSoon(what: string) {
-  announce(`${what} is not part of this demo yet.`);
-}
-
 export function Soon({ what, className, children, ariaLabel }: { what: string; className?: string; children: React.ReactNode; ariaLabel?: string }) {
+  const t = useT();
   return (
-    <button type="button" className={className} aria-label={ariaLabel} onClick={() => announceSoon(what)}>
+    <button type="button" className={className} aria-label={ariaLabel} onClick={() => announce(t("soon.message", { what }))}>
       {children}
     </button>
   );
