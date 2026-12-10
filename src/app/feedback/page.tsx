@@ -88,7 +88,7 @@ export default function FeedbackPage() {
     <div className="min-h-screen bg-mist">
       <AppNav crumbs={[{ label: "My courses", href: "/my-courses" }, { label: "Edit your first video", href: "/learn/edit-your-first-video" }, { label: "Task 2 feedback" }]} />
 
-      <main className="mx-auto flex max-w-[1160px] flex-col gap-4 px-4 pb-10 pt-5 md:px-7">
+      <main className="mx-auto flex max-w-[var(--page)] flex-col gap-4 px-4 pb-10 pt-5 md:px-7">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="text-[15px] font-semibold text-green">Task 2, version {viewing}</div>

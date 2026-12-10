@@ -172,7 +172,7 @@ export function LessonView({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <main className="mx-auto grid max-w-[1280px] items-start gap-6 px-4 pb-12 pt-6 md:px-7 lg:grid-cols-[minmax(0,1fr)_358px]">
+      <main className="mx-auto grid max-w-[calc(var(--page)+7.5rem)] items-start gap-6 px-4 pb-12 pt-6 md:px-7 lg:grid-cols-[minmax(0,1fr)_358px]">
         <div className="min-w-0">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>

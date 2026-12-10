@@ -34,7 +34,7 @@ export default function Profile() {
   return (
     <div className="min-h-screen bg-mist">
       <AppNav />
-      <div className="mx-auto max-w-[1160px] px-4 pt-[18px] md:px-7">
+      <div className="mx-auto max-w-[var(--page)] px-4 pt-[18px] md:px-7">
         <div className="flex items-center justify-between gap-3 rounded-xl border border-[#f2d68a] bg-yellow-soft px-4 py-2.5 text-[15px] text-yellow-ink">
           <span>This is how your profile looks to clients and employers.</span>
           <button onClick={() => setPublic(!isPublic)} className="flex shrink-0 items-center gap-2 font-semibold" role="switch" aria-checked={isPublic}>
@@ -45,7 +45,7 @@ export default function Profile() {
           </button>
         </div>
       </div>
-      <main className="mx-auto flex max-w-[1160px] flex-col gap-4 px-4 pb-10 pt-4 md:px-7">
+      <main className="mx-auto flex max-w-[var(--page)] flex-col gap-4 px-4 pb-10 pt-4 md:px-7">
         {/* Cover + header */}
         <div className="overflow-hidden rounded-[20px] border border-line-strong bg-white">
           <div className="relative h-[170px] overflow-hidden" style={{ background: COVER }}>

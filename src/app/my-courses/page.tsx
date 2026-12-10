@@ -22,7 +22,7 @@ export default function MyCourses() {
   return (
     <div className="min-h-screen bg-mist">
       <AppNav search />
-      <main className="mx-auto flex max-w-[1160px] flex-col gap-5 px-4 pb-10 pt-5 md:px-7">
+      <main className="mx-auto flex max-w-[var(--page)] flex-col gap-5 px-4 pb-10 pt-5 md:px-7">
         <div>
           <h1 className="font-display text-[28px] text-navy md:text-[32px]">
             {t("hello")}, {DEMO_CONFIG.learner.firstName}

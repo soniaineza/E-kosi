@@ -19,7 +19,7 @@ export function ProjectsGrid() {
   return (
     <div className="min-h-screen bg-mist">
       <AppNav />
-      <main className="mx-auto flex max-w-[1160px] flex-col gap-5 px-4 pb-10 pt-5 md:px-7">
+      <main className="mx-auto flex max-w-[var(--page)] flex-col gap-5 px-4 pb-10 pt-5 md:px-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <Link href="/profile" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-green hover:underline">

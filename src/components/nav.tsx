@@ -21,7 +21,7 @@ export function AppNav({ crumbs, right, search = false, wide = false }: { crumbs
   const active = (href: string) => (href === "/profile" ? path.startsWith("/profile") || path.startsWith("/projects") : path.startsWith(href));
   return (
     <header className="sticky top-0 z-40 border-b border-line-strong bg-white">
-      <div className={`mx-auto flex items-center px-4 py-3.5 md:px-7 ${wide ? "max-w-[1280px] gap-[18px]" : "max-w-[1160px] gap-7"}`}>
+      <div className={`mx-auto flex items-center px-4 py-3.5 md:px-7 ${wide ? "max-w-[calc(var(--page)+7.5rem)] gap-[18px]" : "max-w-[var(--page)] gap-7"}`}>
         <Logo href="/my-courses" size="sm" />
         {crumbs ? (
           <nav className="hidden min-w-0 items-center gap-1 truncate text-[15px] text-ink-muted md:flex" aria-label="Breadcrumb">

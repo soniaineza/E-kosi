@@ -39,7 +39,7 @@ export default function Landing() {
 
       {/* Hero: your sun glow, with one large photo */}
       <section style={{ background: HERO_GLOW }}>
-        <div className="container-page grid items-center gap-8 py-8 md:py-10 lg:grid-cols-[1fr_540px]">
+        <div className="container-page grid items-center gap-8 py-8 md:py-10 lg:grid-cols-[1fr_minmax(0,46%)]">
           <div>
           <h1 className="type-h1 text-navy">
             Learn it.
@@ -65,7 +65,7 @@ export default function Landing() {
             ))}
           </dl>
           </div>
-          <div className="relative hidden h-[360px] overflow-hidden rounded-2xl border-[3px] border-yellow bg-sage lg:block">
+          <div className="relative hidden h-[360px] min-[1400px]:h-[440px] overflow-hidden rounded-2xl border-[3px] border-yellow bg-sage lg:block">
             <Photo id={SCENES.hero} w={600} alt="A young woman learning on her phone" position="center 22%" />
           </div>
         </div>

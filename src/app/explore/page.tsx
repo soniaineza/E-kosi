@@ -50,14 +50,14 @@ export default function Explore() {
       <AppNav />
 
       <nav className="border-b border-line" aria-label="Breadcrumb">
-        <div className="mx-auto flex max-w-[1160px] items-center gap-2 px-4 py-2.5 text-[15px] text-ink-muted md:px-7">
+        <div className="mx-auto flex max-w-[var(--page)] items-center gap-2 px-4 py-2.5 text-[15px] text-ink-muted md:px-7">
           <Link href="/" className="hover:text-navy">Home</Link>
           <span aria-hidden>›</span>
           <span className="text-navy">Courses</span>
         </div>
       </nav>
 
-      <div className="mx-auto max-w-[1160px] px-4 pb-10 pt-6 md:px-7">
+      <div className="mx-auto max-w-[var(--page)] px-4 pb-10 pt-6 md:px-7">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <h1 className="text-[26px] font-semibold leading-[1.2] text-navy">
             Online courses you can earn from{" "}

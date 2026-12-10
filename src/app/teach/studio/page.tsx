@@ -51,7 +51,7 @@ export default function Studio() {
   return (
     <div className="min-h-screen bg-mist">
       <header className="border-b border-line-strong bg-white">
-        <div className="mx-auto flex max-w-[1160px] items-center gap-3 px-4 py-3.5 md:px-7">
+        <div className="mx-auto flex max-w-[var(--page)] items-center gap-3 px-4 py-3.5 md:px-7">
           <Logo size="sm" />
           <span className="rounded-full bg-green-tint px-3 py-1 text-[14px] font-semibold text-green-dark">Teacher studio</span>
           <span className="ml-auto">
@@ -60,7 +60,7 @@ export default function Studio() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1160px] px-4 py-6 md:px-7">
+      <main className="mx-auto max-w-[var(--page)] px-4 py-6 md:px-7">
         <h1 className="type-h2 text-navy">Muraho, Eric</h1>
         <p className="type-body text-navy-soft">Add a lesson, or help a student with their work.</p>
 

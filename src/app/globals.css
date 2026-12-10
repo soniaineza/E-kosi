@@ -33,6 +33,25 @@
   --font-hero: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* One page width for every screen: it grows with the monitor. */
+:root {
+  --page: 72.5rem;
+}
+@media (min-width: 1400px) {
+  :root {
+    --page: min(86vw, 100rem);
+  }
+}
+/* Very large monitors: scale the whole interface so text and buttons do not look tiny. */
+@media (min-width: 2200px) {
+  html {
+    zoom: 1.25;
+  }
+  :root {
+    --page: min(68vw, 100rem);
+  }
+}
+
 html,
 body {
   background: var(--color-mist);
@@ -111,7 +130,7 @@ body {
 .container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 72.5rem; /* same width as the signed-in pages */
+  max-width: var(--page);
   padding-inline: 1.25rem;
 }
 @media (min-width: 768px) {
