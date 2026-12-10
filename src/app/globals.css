@@ -8,13 +8,16 @@
   --color-green-soft: #8cc67a;
   --color-green-pale: #c6e3b8;
   --color-green-tint: #e8f3e4;
+  --color-green-wash: #eef4e8;
   --color-yellow: #ffc531;
+  --color-yellow-hover: #ffd257;
   --color-yellow-soft: #fff4d1;
   --color-yellow-ink: #5a3e00;
   --color-navy: #13233a;
   --color-navy-soft: #46546a;
   --color-ink-muted: #5b6b62;
   --color-mist: #f6f8f2;
+  --color-mist-deep: #eef2ea;
   --color-line: #ebefe6;
   --color-line-strong: #d8dfcf;
   --color-sage: #e3ebdd;
@@ -28,6 +31,25 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-hero: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* One page width for every screen: it grows with the monitor. */
+:root {
+  --page: 72.5rem;
+}
+@media (min-width: 1400px) {
+  :root {
+    --page: min(86vw, 100rem);
+  }
+}
+/* Very large monitors: scale the whole interface so text and buttons do not look tiny. */
+@media (min-width: 2200px) {
+  html {
+    zoom: 1.25;
+  }
+  :root {
+    --page: min(68vw, 100rem);
+  }
 }
 
 html,
@@ -53,12 +75,12 @@ body {
 .font-display,
 .font-hero {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.022em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 .font-hero {
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.04;
 }
 
@@ -68,16 +90,16 @@ body {
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 4.6vw, 3.75rem);
   line-height: 1.04;
-  font-weight: 800;
-  letter-spacing: -0.028em;
+  font-weight: 700;
+  letter-spacing: -0.022em;
   word-spacing: 0.04em;
 }
 .type-h2 {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 2.8vw, 2.375rem);
   line-height: 1.12;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   word-spacing: 0.03em;
 }
 .type-h3 {
@@ -91,7 +113,7 @@ body {
   line-height: 1.6;
 }
 .type-body {
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
 }
 .type-label {
@@ -108,7 +130,7 @@ body {
 .container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 80rem; /* max-w-7xl */
+  max-width: var(--page);
   padding-inline: 1.25rem;
 }
 @media (min-width: 768px) {
@@ -117,18 +139,18 @@ body {
   }
 }
 .section-y {
-  padding-block: 2.5rem; /* py-10 */
+  padding-block: 1.75rem;
 }
 @media (min-width: 768px) {
   .section-y {
-    padding-block: 3.5rem; /* md:py-14 */
+    padding-block: 2.25rem;
   }
 }
 
 .card {
   background: #fff;
-  border: 1px solid var(--color-line);
-  border-radius: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.09);
 }
 
 .btn {
@@ -136,10 +158,11 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 10px;
+  border-radius: 999px;
   font-weight: 600;
-  font-size: 14px;
-  padding: 0.7rem 1.25rem;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 0.75rem 1.4rem;
   transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
   cursor: pointer;
   white-space: nowrap;
@@ -152,7 +175,7 @@ body {
   color: var(--color-navy);
 }
 .btn-yellow:hover {
-  background: #ffd257;
+  background: var(--color-yellow-hover);
 }
 .btn-green {
   background: var(--color-green);
@@ -162,7 +185,7 @@ body {
   background: var(--color-green-dark);
 }
 .btn-ghost {
-  background: #fff;
+  background: var(--color-mist);
   color: var(--color-navy);
   border: 1px solid var(--color-line-strong);
 }

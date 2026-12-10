@@ -69,7 +69,7 @@ export function SurpriseQuiz({ lessonTitle, onSkip, onFinish }: { lessonTitle: s
               ))}
             </div>
           </div>
-          <div className="pt-[22px] text-[12px] font-semibold text-ink-muted">
+          <div className="pt-[22px] text-[14px] font-semibold text-ink-muted">
             Question {i + 1} of {QUIZ.length}: {lessonTitle}
           </div>
           <h3 className="pt-1.5 text-[19px] font-semibold leading-[1.35] text-navy md:text-[22px]">{q.q}</h3>
@@ -85,12 +85,12 @@ export function SurpriseQuiz({ lessonTitle, onSkip, onFinish }: { lessonTitle: s
                   disabled={checked}
                   onClick={() => setPicked(k)}
                   className={`flex min-h-14 w-full items-center gap-3.5 rounded-[14px] border-2 px-3.5 py-2.5 text-left text-[15px] text-navy transition-colors ${
-                    isRight ? "border-green bg-[#e8f3e4]" : isWrong ? "border-[#d40046] bg-[#fdecf1]" : isPick ? "border-green bg-[#eef4e8]" : "border-line-strong bg-white hover:border-green-soft"
+                    isRight ? "border-green bg-[#e8f3e4]" : isWrong ? "border-[#d40046] bg-[#fdecf1]" : isPick ? "border-green bg-green-wash" : "border-line-strong bg-white hover:border-green-soft"
                   }`}
                 >
                   <span
-                    className={`flex size-8 shrink-0 items-center justify-center rounded-[9px] text-[14px] font-semibold ${
-                      isRight ? "bg-green text-white" : isWrong ? "bg-[#d40046] text-white" : isPick ? "bg-green text-white" : "bg-[#eef4e8] text-green"
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-[9px] text-[16px] font-semibold ${
+                      isRight ? "bg-green text-white" : isWrong ? "bg-[#d40046] text-white" : isPick ? "bg-green text-white" : "bg-green-wash text-green"
                     }`}
                   >
                     {isRight ? <Check size={14} strokeWidth={3} /> : isWrong ? <X size={14} strokeWidth={3} /> : String.fromCharCode(65 + k)}
@@ -101,23 +101,23 @@ export function SurpriseQuiz({ lessonTitle, onSkip, onFinish }: { lessonTitle: s
             })}
           </div>
           {checked && (
-            <div role="status" className={`pop-in mt-4 rounded-xl p-4 text-[13px] ${right ? "bg-[#e8f3e4]" : "bg-[#fdecf1]"}`}>
+            <div role="status" className={`pop-in mt-4 rounded-xl p-4 text-[15px] ${right ? "bg-[#e8f3e4]" : "bg-[#fdecf1]"}`}>
               <div className={`font-semibold ${right ? "text-green" : "text-[#b0003a]"}`}>{right ? "Correct" : `Correct answer: ${String.fromCharCode(65 + q.correct)}`}</div>
               <p className="mt-1 text-navy-soft">{q.explain}</p>
-              {!right && <p className="mt-1 text-[12px] font-semibold text-green">Rewatch at {q.rewatch}</p>}
+              {!right && <p className="mt-1 text-[14px] font-semibold text-green">Rewatch at {q.rewatch}</p>}
             </div>
           )}
         </div>
         <div className="flex items-center justify-between border-t border-sage px-6 py-[18px] md:px-8">
-          <button onClick={onSkip} className="text-[14px] font-medium text-ink-muted hover:text-navy">
+          <button onClick={onSkip} className="text-[16px] font-medium text-ink-muted hover:text-navy">
             Skip for now
           </button>
           {checked ? (
-            <button onClick={next} className="h-12 rounded-[10px] bg-yellow px-8 text-[15px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
+            <button onClick={next} className="h-12 rounded-full bg-yellow px-8 text-[15px] font-semibold text-navy transition-colors hover:bg-yellow-hover">
               Continue
             </button>
           ) : (
-            <button onClick={() => picked !== null && setChecked(true)} disabled={picked === null} className="h-12 rounded-[10px] bg-yellow px-8 text-[15px] font-semibold text-navy transition-colors hover:bg-[#ffd257] disabled:cursor-not-allowed disabled:opacity-50">
+            <button onClick={() => picked !== null && setChecked(true)} disabled={picked === null} className="h-12 rounded-full bg-yellow px-8 text-[15px] font-semibold text-navy transition-colors hover:bg-yellow-hover disabled:cursor-not-allowed disabled:opacity-50">
               Check
             </button>
           )}

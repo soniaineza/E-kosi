@@ -46,7 +46,7 @@ export function SoonNotice() {
 
   return (
     <div aria-live="polite" role="status" className="pointer-events-none fixed inset-x-0 bottom-5 z-[60] flex justify-center px-4">
-      {msg && <div className="pop-in rounded-xl bg-navy px-4 py-3 text-[14px] text-white shadow-[0_12px_30px_rgba(19,35,58,0.3)]">{msg}</div>}
+      {msg && <div className="pop-in rounded-xl bg-navy px-4 py-3 text-[16px] text-white shadow-[0_12px_30px_rgba(19,35,58,0.3)]">{msg}</div>}
     </div>
   );
 }

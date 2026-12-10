@@ -19,19 +19,19 @@ export function ProjectsGrid() {
   return (
     <div className="min-h-screen bg-mist">
       <AppNav />
-      <main className="mx-auto flex max-w-[1336px] flex-col gap-6 px-4 pb-16 pt-7 md:px-7">
+      <main className="mx-auto flex max-w-[var(--page)] flex-col gap-5 px-4 pb-10 pt-5 md:px-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <Link href="/profile" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-green hover:underline">
+            <Link href="/profile" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-green hover:underline">
               <ChevronLeft size={14} /> Back to profile
             </Link>
             <h1 className="pt-1.5 font-display text-[28px] leading-[1.2] text-navy md:text-[30px]">
               My Projects
             </h1>
-            <p className="pt-1 text-[14px] text-ink-muted">{list.length ? `${list.length} projects: ${published} published, ${list.length - published} draft` : "0 projects"}</p>
+            <p className="pt-1 text-[16px] text-ink-muted">{list.length ? `${list.length} projects: ${published} published, ${list.length - published} draft` : "0 projects"}</p>
           </div>
           {list.length > 0 && (
-            <Link href="/projects/new" className="inline-flex h-[46px] items-center gap-2 rounded-lg bg-yellow px-5 text-[15px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
+            <Link href="/projects/new" className="inline-flex h-[46px] items-center gap-2 rounded-lg bg-yellow px-5 text-[15px] font-semibold text-navy transition-colors hover:bg-yellow-hover">
               <Plus size={16} /> Add project
             </Link>
           )}
@@ -47,10 +47,10 @@ export function ProjectsGrid() {
             </div>
             <h2 className="pt-2 text-[22px] font-semibold text-navy">No projects yet</h2>
             <p className="max-w-[420px] text-[15px] leading-[1.6] text-ink-muted">Show what you&apos;ve made. Upload videos, images or PDFs and they&apos;ll stack into one page you can share.</p>
-            <Link href="/projects/new" className="mt-1.5 inline-flex h-[50px] items-center gap-2 rounded-[10px] bg-yellow px-[26px] text-[16px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
+            <Link href="/projects/new" className="mt-1.5 inline-flex h-[50px] items-center gap-2 rounded-[10px] bg-yellow px-[26px] text-[16px] font-semibold text-navy transition-colors hover:bg-yellow-hover">
               <Plus size={18} /> Add project
             </Link>
-            <p className="text-[12px] text-ink-muted">{formats}</p>
+            <p className="text-[14px] text-ink-muted">{formats}</p>
           </div>
         ) : (
           <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
@@ -59,17 +59,17 @@ export function ProjectsGrid() {
                 <Plus size={24} />
               </span>
               <span className="text-[16px] font-semibold text-navy">Add project</span>
-              <span className="text-[12px] text-ink-muted">{formats}</span>
+              <span className="text-[14px] text-ink-muted">{formats}</span>
             </Link>
             {list.map((p) => (
               <Link key={p.slug} href={`/projects/${p.slug}`} className="pop-in overflow-hidden rounded-2xl border border-line-strong bg-white transition-colors hover:border-green">
                 <ProjectCover type={p.type} tone={p.tone} className="aspect-[4/3]" />
                 <div className="flex flex-col items-start gap-1 px-3.5 pb-3.5 pt-3">
                   <div className="text-[15px] font-semibold text-navy">{p.title}</div>
-                  <div className="text-[12px] text-ink-muted">
+                  <div className="text-[14px] text-ink-muted">
                     {p.type}, {p.blocks.length} blocks
                   </div>
-                  <span className={`mt-1 rounded-full px-[9px] py-[3px] text-[11px] font-semibold ${p.status === "Published" ? "bg-green-tint text-green-dark" : "bg-[#eef2ea] text-navy-soft"}`}>{p.status}</span>
+                  <span className={`mt-1 rounded-full px-[9px] py-[3px] text-[13px] font-semibold ${p.status === "Published" ? "bg-green-tint text-green-dark" : "bg-mist-deep text-navy-soft"}`}>{p.status}</span>
                 </div>
               </Link>
             ))}

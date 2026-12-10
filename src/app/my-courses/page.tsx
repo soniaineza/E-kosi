@@ -22,7 +22,7 @@ export default function MyCourses() {
   return (
     <div className="min-h-screen bg-mist">
       <AppNav search />
-      <main className="mx-auto flex max-w-[1336px] flex-col gap-8 px-4 pb-14 pt-8 md:px-7">
+      <main className="mx-auto flex max-w-[var(--page)] flex-col gap-5 px-4 pb-10 pt-5 md:px-7">
         <div>
           <h1 className="font-display text-[28px] text-navy md:text-[32px]">
             {t("hello")}, {DEMO_CONFIG.learner.firstName}
@@ -34,7 +34,7 @@ export default function MyCourses() {
         <div className="grid overflow-hidden rounded-[20px] border border-line-strong bg-white md:grid-cols-2">
           <Link href={`/learn/${video.slug}`} className="group relative block">
             <Scene variant="studio" className="flex h-full min-h-[240px] items-center justify-center">
-              <span className="absolute left-4 top-3.5 rounded-md bg-black/40 px-2 py-0.5 text-[12px] text-white">3. Cutting on the beat</span>
+              <span className="absolute left-4 top-3.5 rounded-md bg-black/40 px-2 py-0.5 text-[14px] text-white">3. Cutting on the beat</span>
               <span className="relative flex size-16 items-center justify-center rounded-full bg-yellow text-navy transition-transform group-hover:scale-105">
                 <Play size={24} fill="currentColor" />
               </span>
@@ -51,12 +51,12 @@ export default function MyCourses() {
             <p className="text-[15px] text-navy-soft">Lesson 3: Cutting on the beat. 8 min left</p>
             <div className="flex items-center gap-2.5 pt-1">
               <Progress value={(video.progress / total) * 100} height={8} />
-              <span className="shrink-0 text-[12px] text-ink-muted">
+              <span className="shrink-0 text-[14px] text-ink-muted">
                 {video.progress} of {total} lessons
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 pt-2">
-              <Link href={`/learn/${video.slug}`} className="flex h-12 items-center rounded-[10px] bg-yellow px-6 text-[15px] font-semibold text-navy transition-colors hover:bg-[#ffd257]">
+              <Link href={`/learn/${video.slug}`} className="flex h-12 items-center rounded-full bg-yellow px-6 text-[15px] font-semibold text-navy transition-colors hover:bg-yellow-hover">
                 {t("resume")}
               </Link>
               <Link href={`/learn/${video.slug}#outline`} className="flex h-[50px] items-center rounded-[10px] border border-line-strong px-5 text-[15px] font-medium text-navy transition-colors hover:bg-mist">
@@ -66,11 +66,11 @@ export default function MyCourses() {
           </div>
         </div>
 
-        <div className="grid items-start gap-7 lg:grid-cols-[952fr_300fr]">
+        <div className="grid items-start gap-5 lg:grid-cols-[952fr_300fr]">
           <div className="flex flex-col gap-[18px]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-[20px] font-semibold text-navy">My paths</h2>
-              <div className="flex gap-1.5 rounded-[10px] bg-[#eef2ea] p-1 text-[13px]" role="tablist" aria-label="Filter paths">
+              <div className="flex gap-1.5 rounded-[10px] bg-mist-deep p-1 text-[15px]" role="tablist" aria-label="Filter paths">
                 {["In progress (3)", "Completed (1)", "Saved (2)"].map((label, k) => (
                   <span key={label} role="tab" aria-selected={k === 0} className={`flex h-9 items-center rounded-lg px-3.5 ${k === 0 ? "bg-white font-semibold text-navy" : "text-ink-muted"}`}>
                     {label}
@@ -89,7 +89,7 @@ export default function MyCourses() {
                       <div className="eyebrow">{c.category}</div>
                       <div className="text-[15px] font-semibold leading-[1.35] text-navy">{c.title}</div>
                       <Progress value={pct} className="mt-1.5" />
-                      <div className="text-[12px] text-ink-muted">{c.progress ? `${c.progress} of ${n} lessons, ${pct}%` : `Not started, ${n} lessons`}</div>
+                      <div className="text-[14px] text-ink-muted">{c.progress ? `${c.progress} of ${n} lessons, ${pct}%` : `Not started, ${n} lessons`}</div>
                     </div>
                   </Link>
                 );
@@ -109,8 +109,8 @@ export default function MyCourses() {
                     <CourseArt category={course.category} icon={courseIcon(course.slug)} tone={courseTone(course)} photo={COURSE_PHOTOS[course.slug]} compact className="size-16 shrink-0 rounded-[10px]" />
                     <div className="flex flex-col gap-0.5">
                       <div className="eyebrow">{course.category}</div>
-                      <div className="text-[14px] font-semibold text-navy">{course.title}</div>
-                      <div className="text-[12px] text-ink-muted">{why as string}</div>
+                      <div className="text-[16px] font-semibold text-navy">{course.title}</div>
+                      <div className="text-[14px] text-ink-muted">{why as string}</div>
                     </div>
                   </Link>
                 );
@@ -123,8 +123,8 @@ export default function MyCourses() {
             <div className="rounded-2xl border border-[#bfddb5] bg-green-tint p-[18px]">
               <div className="eyebrow">Your task</div>
               <div className="pt-1.5 text-[15px] font-semibold text-navy">Cut a 30-second clip on the beat</div>
-              <div className="pb-3 pt-1 text-[13px] text-navy-soft">Edit your first video, lesson 3</div>
-              <Link href="/learn/edit-your-first-video#task" className="inline-flex h-11 items-center gap-2 rounded-lg bg-green px-[18px] text-[14px] font-semibold text-white transition-colors hover:bg-green-dark">
+              <div className="pb-3 pt-1 text-[15px] text-navy-soft">Edit your first video, lesson 3</div>
+              <Link href="/learn/edit-your-first-video#task" className="inline-flex h-11 items-center gap-2 rounded-full bg-green px-[18px] text-[16px] font-semibold text-white transition-colors hover:bg-green-dark">
                 <Upload size={15} /> Upload your edit
               </Link>
             </div>
@@ -132,13 +132,13 @@ export default function MyCourses() {
             <Link href="/feedback" className="block rounded-2xl border border-line-strong bg-white p-[18px] transition-colors hover:border-green">
               <div className="flex items-center justify-between">
                 <span className="text-[15px] font-semibold text-navy">Feedback on your work</span>
-                <span className="rounded-full bg-yellow-soft px-2.5 py-[3px] text-[12px] font-semibold text-yellow-ink">2 new</span>
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-yellow-soft px-2.5 py-[3px] text-[14px] font-semibold text-yellow-ink">2 new</span>
               </div>
               <div className="flex items-center gap-3 pt-3">
                 <Scene variant="cafe" className="h-10 w-14 shrink-0 rounded-md" />
                 <div>
-                  <div className="text-[13px] font-semibold text-navy">Your intro edit, task 2</div>
-                  <div className="text-[12px] text-ink-muted">3 comments, 2 to fix</div>
+                  <div className="text-[15px] font-semibold text-navy">Your intro edit, task 2</div>
+                  <div className="text-[14px] text-ink-muted">3 comments, 2 to fix</div>
                 </div>
               </div>
             </Link>
@@ -146,17 +146,17 @@ export default function MyCourses() {
             <div className="rounded-2xl border border-line-strong bg-white p-[18px]">
               <div className="flex items-center justify-between">
                 <span className="text-[15px] font-semibold text-navy">Downloaded for offline</span>
-                <Soon what="Managing offline downloads" className="text-[12px] font-medium text-green hover:underline">Manage</Soon>
+                <Soon what="Managing offline downloads" className="text-[14px] font-medium text-green hover:underline">Manage</Soon>
               </div>
               <div className="pt-2">
                 {[
                   ["3. Cutting on the beat", "Edit your first video, 96 MB"],
                   ["7. Pivot tables", "Excel and Canva, 74 MB"],
                 ].map(([a, b], k) => (
-                  <div key={a} className={`flex items-center justify-between py-2.5 ${k === 0 ? "border-b border-[#eef2ea]" : ""}`}>
+                  <div key={a} className={`flex items-center justify-between py-2.5 ${k === 0 ? "border-b border-mist-deep" : ""}`}>
                     <div>
-                      <div className="text-[13px] font-medium text-navy">{a}</div>
-                      <div className="text-[12px] text-ink-muted">{b}</div>
+                      <div className="text-[15px] font-medium text-navy">{a}</div>
+                      <div className="text-[14px] text-ink-muted">{b}</div>
                     </div>
                     <Check size={18} className="text-green" aria-label="Downloaded" />
                   </div>
@@ -166,8 +166,8 @@ export default function MyCourses() {
 
             <div className="rounded-2xl border border-line-strong bg-white p-[18px]">
               <div className="text-[15px] font-semibold text-navy">Monthly plan</div>
-              <div className="pt-1 text-[13px] text-ink-muted">Every course included, {DEMO_CONFIG.price} RWF. Renews 8 January 2027</div>
-              <Soon what="Plan management" className="mt-2.5 inline-block text-[13px] font-medium text-green hover:underline">Manage plan</Soon>
+              <div className="pt-1 text-[15px] text-ink-muted">Every course included, {DEMO_CONFIG.price} RWF. Renews 8 January 2027</div>
+              <Soon what="Plan management" className="mt-2.5 inline-block text-[15px] font-medium text-green hover:underline">Manage plan</Soon>
             </div>
           </aside>
         </div>

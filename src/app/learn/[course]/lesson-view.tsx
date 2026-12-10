@@ -71,7 +71,7 @@ export function LessonView({ slug }: { slug: string }) {
         wide
         crumbs={[{ label: "My courses", href: "/my-courses" }, { label: course.title, href: `/learn/${slug}` }, { label: lesson.title }]}
         right={
-          <Soon what="Offline downloads" className="hidden h-[42px] items-center gap-1.5 rounded-lg border border-line-strong px-3.5 text-[13px] font-medium text-navy transition-colors hover:bg-mist sm:inline-flex">
+          <Soon what="Offline downloads" className="hidden h-[42px] items-center gap-1.5 rounded-full border border-line-strong px-3.5 text-[15px] font-medium text-navy transition-colors hover:bg-mist sm:inline-flex">
             <Download size={16} /> Download course
           </Soon>
         }
@@ -79,7 +79,7 @@ export function LessonView({ slug }: { slug: string }) {
 
       {/* Theatre player */}
       <div className="bg-player">
-        <div ref={playerRef} className="mx-auto max-w-[1280px] bg-player">
+        <div ref={playerRef} className="mx-auto max-w-[min(1060px,calc(66vh*16/9))] bg-player [&:fullscreen]:max-w-none">
           <div className="relative aspect-video w-full cursor-pointer select-none overflow-hidden bg-navy" onClick={() => !quizOpen && setPlaying(!isPlaying)}>
             <Scene variant="studio" className="absolute inset-0" />
             {!isPlaying && !quizOpen && (
@@ -90,7 +90,7 @@ export function LessonView({ slug }: { slug: string }) {
               </span>
             )}
             {cc !== "off" && (
-              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-md bg-black/70 px-2.5 py-1 text-center text-[11px] text-white sm:bottom-6 sm:text-[14px]">
+              <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-md bg-black/70 px-2.5 py-1 text-center text-[13px] text-white sm:bottom-6 sm:text-[16px]">
                 {cc === "rw" ? "Shyira aho ukatira ku njyana y\u2019indirimbo." : "Put your cut on the beat of the song."}
               </span>
             )}
@@ -123,7 +123,7 @@ export function LessonView({ slug }: { slug: string }) {
                 <span key={c.at} className="absolute top-1/2 h-3 w-[3px] -translate-y-1/2 rounded bg-white" style={{ left: `${(c.at / duration) * 100}%` }} />
               ))}
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-white">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-white">
               <button onClick={() => setPlaying(!isPlaying)} aria-label={isPlaying ? "Pause" : "Play"}>
                 {isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
               </button>
@@ -172,11 +172,11 @@ export function LessonView({ slug }: { slug: string }) {
         </div>
       </div>
 
-      <main className="mx-auto grid max-w-[1456px] items-start gap-6 px-4 pb-12 pt-6 md:px-7 lg:grid-cols-[1fr_358px]">
-        <div>
+      <main className="mx-auto grid max-w-[calc(var(--page)+7.5rem)] items-start gap-6 px-4 pb-12 pt-6 md:px-7 lg:grid-cols-[minmax(0,1fr)_358px]">
+        <div className="min-w-0">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div className="text-[13px] font-semibold text-green">
+              <div className="text-[15px] font-semibold text-green">
                 Lesson {current} of {total}
               </div>
               <h1 className="pt-1 font-display text-[26px] leading-[1.15] text-navy md:text-[30px]">
@@ -185,13 +185,13 @@ export function LessonView({ slug }: { slug: string }) {
               <div className="flex items-center gap-2.5 pt-3">
                 <Avatar initials={teacher.initials} size={36} />
                 <div>
-                  <div className="text-[14px] font-semibold text-navy">{teacher.name}</div>
-                  <div className="text-[12px] text-ink-muted">{teacher.title}</div>
+                  <div className="text-[16px] font-semibold text-navy">{teacher.name}</div>
+                  <div className="text-[14px] text-ink-muted">{teacher.title}</div>
                 </div>
               </div>
             </div>
             <div className="flex gap-2.5">
-              <button onClick={() => setDone((d) => new Set(d).add(current))} className={`inline-flex h-11 items-center gap-1.5 rounded-lg border border-line-strong bg-white px-[18px] text-[14px] font-medium transition-colors hover:bg-mist ${done.has(current) ? "text-green" : "text-navy"}`}>
+              <button onClick={() => setDone((d) => new Set(d).add(current))} className={`inline-flex h-11 items-center gap-1.5 rounded-full border border-line-strong bg-white px-[18px] text-[16px] font-medium transition-colors hover:bg-mist ${done.has(current) ? "text-green" : "text-navy"}`}>
                 {done.has(current) ? <Check size={15} /> : null} Mark complete
               </button>
               {current < total && (
@@ -200,7 +200,7 @@ export function LessonView({ slug }: { slug: string }) {
                     setDone((d) => new Set(d).add(current));
                     goTo(current + 1);
                   }}
-                  className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-yellow px-[18px] text-[14px] font-semibold text-navy transition-colors hover:bg-[#ffd257]"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-yellow px-[18px] text-[16px] font-semibold text-navy transition-colors hover:bg-yellow-hover"
                 >
                   Next lesson <ArrowRight size={15} />
                 </button>
@@ -208,7 +208,7 @@ export function LessonView({ slug }: { slug: string }) {
             </div>
           </div>
 
-          <div className="mt-5 flex gap-1 overflow-x-auto border-b border-line-strong text-[14px] no-scrollbar" role="tablist" aria-label="Lesson sections">
+          <div className="mt-5 flex gap-1 overflow-x-auto border-b border-line-strong text-[16px] no-scrollbar" role="tablist" aria-label="Lesson sections">
             {(
               [
                 ["overview", "Overview"],
@@ -228,8 +228,8 @@ export function LessonView({ slug }: { slug: string }) {
               <div className="grid items-start gap-5 md:grid-cols-[557fr_391fr]">
                 <div>
                   <p className="text-[15px] leading-[1.7] text-navy-soft">{isDesigned ? LESSON_DETAIL.overview : `${teacher.name} walks you through ${lesson.title.toLowerCase()}, step by step, with a short task at the end so you can practise it straight away.`}</p>
-                  <h3 className="pt-[18px] text-[14px] font-semibold text-navy">In this lesson</h3>
-                  <ul className="list-disc pl-5 pt-2 text-[14px] leading-[1.9] text-navy-soft marker:text-navy-soft">
+                  <h3 className="pt-[18px] text-[16px] font-semibold text-navy">In this lesson</h3>
+                  <ul className="list-disc pl-5 pt-2 text-[16px] leading-[1.9] text-navy-soft marker:text-navy-soft">
                     {(isDesigned ? LESSON_DETAIL.bullets : [`What ${lesson.title.toLowerCase()} means in practice`, "A worked example you can follow along with", "Common mistakes and how to fix them"]).map((b) => (
                       <li key={b}>{b}</li>
                     ))}
@@ -248,20 +248,20 @@ export function LessonView({ slug }: { slug: string }) {
 
         {/* Outline: quizzes are never listed */}
         <aside id="outline" className="h-fit scroll-mt-24 rounded-2xl border border-line-strong bg-white p-[18px] lg:sticky lg:top-20">
-          <div className="text-[12px] font-semibold text-ink-muted">{course.category} path</div>
+          <div className="text-[14px] font-semibold text-ink-muted">{course.category} path</div>
           <div className="pt-1 font-display text-[22px] text-navy">
             {course.title}
           </div>
           <div className="flex items-center gap-2.5 pt-3">
             <Progress value={(done.size / total) * 100} height={8} />
-            <span className="shrink-0 text-[12px] text-ink-muted">
+            <span className="shrink-0 text-[14px] text-ink-muted">
               {done.size} of {total} done
             </span>
           </div>
           <div className="pt-2">
             {course.modules.map((m) => (
               <div key={m.title} className="mb-3">
-                <div className="mb-2 mt-3 text-[13px] font-semibold text-navy">{m.title}</div>
+                <div className="mb-2 mt-3 text-[15px] font-semibold text-navy">{m.title}</div>
                 {m.lessons.map((l) => {
                   const isCur = l.id === current;
                   const isDone = done.has(l.id);
@@ -269,7 +269,7 @@ export function LessonView({ slug }: { slug: string }) {
                     <button
                       key={l.id}
                       onClick={() => goTo(l.id)}
-                      className={`mb-1 flex w-full items-center gap-2.5 rounded-[10px] border p-2.5 text-left text-[13px] text-navy ${isCur ? "border-yellow bg-yellow-soft font-semibold" : "border-transparent hover:bg-mist"}`}
+                      className={`mb-1 flex w-full items-center gap-2.5 rounded-[10px] border p-2.5 text-left text-[15px] text-navy ${isCur ? "border-yellow bg-yellow-soft font-semibold" : "border-transparent hover:bg-mist"}`}
                     >
                       <span className={`flex size-6 shrink-0 items-center justify-center rounded-full ${isCur ? "bg-yellow" : isDone ? "bg-green text-white" : "border-2 border-line-strong"}`}>
                         {isCur ? <Play size={10} fill="currentColor" /> : isDone ? <Check size={12} strokeWidth={3} /> : null}
@@ -277,7 +277,7 @@ export function LessonView({ slug }: { slug: string }) {
                       <span className="flex-1">
                         {l.id}. {l.title}
                       </span>
-                      <span className={`text-[12px] font-normal ${isCur ? "text-navy-soft" : "text-ink-muted"}`}>{l.minutes} min</span>
+                      <span className={`text-[14px] font-normal ${isCur ? "text-navy-soft" : "text-ink-muted"}`}>{l.minutes} min</span>
                     </button>
                   );
                 })}
@@ -302,11 +302,11 @@ function Questions({ teacher }: { teacher: string }) {
         <div key={x.q} className="rounded-[14px] border border-line-strong bg-white p-4">
           <div className="flex items-center gap-2.5">
             <Avatar initials={x.initials} size={30} tone="yellow" />
-            <span className="text-[13px] font-semibold text-navy">{x.who}</span>
-            <span className="rounded-md bg-[#eef4e8] px-2 py-0.5 text-[11px] font-semibold text-navy">at {x.at}</span>
+            <span className="text-[15px] font-semibold text-navy">{x.who}</span>
+            <span className="rounded-md bg-green-wash px-2 py-0.5 text-[13px] font-semibold text-navy">at {x.at}</span>
           </div>
-          <p className="pt-2 text-[14px] text-navy">{x.q}</p>
-          <div className="mt-3 rounded-lg bg-mist p-3 text-[13px] leading-[1.55] text-navy-soft">
+          <p className="pt-2 text-[16px] text-navy">{x.q}</p>
+          <div className="mt-3 rounded-lg bg-mist p-3 text-[15px] leading-[1.55] text-navy-soft">
             <span className="font-semibold text-green">{teacher}:</span> {x.a}
           </div>
         </div>
@@ -318,14 +318,14 @@ function Questions({ teacher }: { teacher: string }) {
 function FilesCard() {
   return (
     <div className="h-fit rounded-[14px] border border-line-strong bg-white p-4">
-      <div className="pb-2.5 text-[14px] font-semibold text-navy">Lesson files</div>
+      <div className="pb-2.5 text-[16px] font-semibold text-navy">Lesson files</div>
       {LESSON_DETAIL.files.map((f, i) => (
-        <div key={f.name} className={`flex items-center gap-3 py-2 ${i < LESSON_DETAIL.files.length - 1 ? "border-b border-[#eef2ea]" : ""}`}>
+        <div key={f.name} className={`flex items-center gap-3 py-2 ${i < LESSON_DETAIL.files.length - 1 ? "border-b border-mist-deep" : ""}`}>
           <div className="flex-1">
-            <div className="text-[13px] font-medium text-navy">{f.name}</div>
-            <div className="text-[12px] text-ink-muted">{f.meta}</div>
+            <div className="text-[15px] font-medium text-navy">{f.name}</div>
+            <div className="text-[14px] text-ink-muted">{f.meta}</div>
           </div>
-          <Soon what="Lesson file downloads" ariaLabel={`Download ${f.name}`} className="flex size-9 items-center justify-center rounded-lg bg-[#eef4e8] text-green transition-colors hover:bg-green-tint">
+          <Soon what="Lesson file downloads" ariaLabel={`Download ${f.name}`} className="flex size-9 items-center justify-center rounded-lg bg-green-wash text-green transition-colors hover:bg-green-tint">
             <Download size={16} />
           </Soon>
         </div>
@@ -353,8 +353,8 @@ function Notes({ time }: { time: number }) {
       </form>
       <div className="mt-4 space-y-2">
         {notes.map((n, i) => (
-          <div key={i} className="card flex gap-3 p-3 text-[13px]">
-            <span className="rounded-md bg-yellow-soft px-2 py-0.5 text-[11px] font-semibold text-yellow-ink">{fmtTime(n.at)}</span>
+          <div key={i} className="card flex gap-3 p-3 text-[15px]">
+            <span className="rounded-md bg-yellow-soft px-2 py-0.5 text-[13px] font-semibold text-yellow-ink">{fmtTime(n.at)}</span>
             {n.text}
           </div>
         ))}
@@ -390,11 +390,11 @@ function TaskCard({ designed }: { designed: boolean }) {
         <div className="max-w-[752px] flex-1">
           <div className="eyebrow">Your task</div>
           <h3 className="pt-1.5 text-[18px] font-semibold text-navy">{designed ? LESSON_DETAIL.task.title : "Practise what you just learned"}</h3>
-          <p className="pt-1.5 text-[14px] leading-[1.6] text-navy-soft">{designed ? LESSON_DETAIL.task.body : "Make a short piece using this lesson, upload it, and your teacher will comment on exactly what to improve."}</p>
+          <p className="pt-1.5 text-[16px] leading-[1.6] text-navy-soft">{designed ? LESSON_DETAIL.task.body : "Make a short piece using this lesson, upload it, and your teacher will comment on exactly what to improve."}</p>
         </div>
         {stage === "idle" && (
           <>
-            <button onClick={() => inputRef.current?.click()} className="inline-flex h-12 items-center gap-2 rounded-lg bg-green px-5 text-[15px] font-semibold text-white transition-colors hover:bg-green-dark">
+            <button onClick={() => inputRef.current?.click()} className="inline-flex h-12 items-center gap-2 rounded-full bg-green px-5 text-[15px] font-semibold text-white transition-colors hover:bg-green-dark">
               <Upload size={18} /> Upload your edit
             </button>
             <input ref={inputRef} type="file" className="hidden" accept="video/*,image/*,application/pdf" onChange={(e) => e.target.files?.[0] && start(e.target.files[0].name)} />
@@ -403,7 +403,7 @@ function TaskCard({ designed }: { designed: boolean }) {
       </div>
       {stage === "uploading" && (
         <div className="mt-4 rounded-xl bg-white p-4">
-          <div className="flex justify-between text-[12px]">
+          <div className="flex justify-between text-[14px]">
             <span className="font-medium">{file}</span>
             <span className="tabular-nums text-ink-muted">{Math.round(pct)}%</span>
           </div>
@@ -412,7 +412,7 @@ function TaskCard({ designed }: { designed: boolean }) {
       )}
       {stage === "done" && (
         <div className="pop-in mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-4">
-          <div className="flex items-center gap-2.5 text-[13px]">
+          <div className="flex items-center gap-2.5 text-[15px]">
             <Check size={18} className="text-green" />
             <span>
               <b>{file}</b>, version 1

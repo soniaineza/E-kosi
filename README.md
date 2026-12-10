@@ -35,6 +35,12 @@ Open http://localhost:3000. For a production-like run: `npm run build` then `npm
 | Loading screen · Cat | shown when a lesson opens, and at `/loading-demo` |
 | Logo concept C and Cat expressions | `/brand` |
 | Site map (must-have pages) | `/sitemap` |
+| Apply to teach (not in Figma) | `/teach` |
+| Teacher studio and review queue (not in Figma) | `/teach/studio` |
+
+## Visual reference
+
+The layout follows [Domestika](https://www.domestika.org/en) (chosen December 2026): a pill search in the top bar, shadowed course cards with level and running time on the cover, category pills, and a courses page with filters down the side. Colours are e-kosi's own (off-white, hill green, sun yellow, navy), not Domestika's. This departs from the Figma layout on the landing and Explore screens.
 
 ## Typography
 
@@ -63,7 +69,7 @@ Behaviour comes from the brief (section 5):
 
 ## Not designed yet (per the brief), so not in the demo
 
-Payment and subscription flow, teacher application and teacher studio, admin panel, settings, notifications, mobile layouts.
+Payment and subscription flow, teacher earnings, admin panel, settings, notifications, mobile layouts.
 
 ## Content still to come from the client
 

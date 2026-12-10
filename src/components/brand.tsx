@@ -8,10 +8,10 @@ export function LogoIcon({ size = 32, className = "" }: { size?: number; classNa
         <rect width="132" height="132" rx="35.2" />
       </clipPath>
       <g clipPath="url(#ek-logo-clip)">
-        <rect width="132" height="132" fill="#1E7A4C" />
-        <path d="M0 101.2C22 82.133 44 80.6663 66 96.7997C86.5333 83.5997 108.533 82.8663 132 94.5997V132H0V101.2Z" fill="#155C39" />
+        <rect width="132" height="132" fill="var(--color-green)" />
+        <path d="M0 101.2C22 82.133 44 80.6663 66 96.7997C86.5333 83.5997 108.533 82.8663 132 94.5997V132H0V101.2Z" fill="var(--color-green-dark)" />
         <path d="M0 114.4C26.4 102.666 52.8 102.666 79.2 114.4C98.2667 107.066 115.867 106.333 132 112.2V132H0V114.4Z" fill="#0F4A2D" />
-        <path d="M52.8 33L92.4001 57.2L52.8 81.4V33Z" fill="#FFC531" stroke="#FFC531" strokeWidth="8.8" strokeLinejoin="round" />
+        <path d="M52.8 33L92.4001 57.2L52.8 81.4V33Z" fill="var(--color-yellow)" stroke="var(--color-yellow)" strokeWidth="8.8" strokeLinejoin="round" />
       </g>
     </svg>
   );
